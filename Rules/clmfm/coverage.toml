@@ -1,0 +1,76 @@
+# clmfm's own coverage rules: clutter a fresh Mac would not have that the imported packs miss.
+# Each is found by code (Sources/CleanKit/Providers), which decides the tier per item. The tier
+# written here is what an item gets when that code says nothing: never one a one-click clean takes.
+#
+# Already covered by Rules/poo, so not repeated here: simulator devices (`simulator.devices`, same
+# provider) and device support of older OS versions (`xcode.device-support`).
+
+[[rule]]
+id = "clmfm.launch-items.broken"
+name = "Broken launch item"
+bucket = "system"
+group = "Launch items"
+kind = "provider"
+provider = "launch-items"
+tags = ["launch-agents", "leftovers"]
+stacks = ["macos"]
+cost = "none"
+tier = "review"
+# A launch agent is a few hundred bytes: list it whatever the size filter says.
+min_bytes = 0
+description = "Launch agents and daemons whose program no longer exists: macOS tries to start them at every login and fails. Yours in ~/Library/LaunchAgents can go; the ones in /Library need an administrator and are only listed."
+recommend = "Remove the ones left by apps you deleted."
+
+[rule.verification]
+evidence = "Apple's launchd guide: per-user agents are read from the LaunchAgents folder in the user's Library, system ones from /Library/LaunchAgents and /Library/LaunchDaemons, and ProgramArguments names the program to run. An item whose program is gone cannot start."
+checked = "2026-12-11"
+reference = "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html"
+
+[[rule]]
+id = "clmfm.ios-backups.older"
+name = "Older iPhone or iPad backup"
+bucket = "system"
+group = "Device backups"
+kind = "provider"
+provider = "ios-backups"
+tags = ["backups", "data", "needs-permission"]
+stacks = ["macos"]
+# Backups are data: protected unless the provider shows a newer finished backup of the same device.
+cost = "data"
+description = "Backups of an iPhone or iPad that are older than the newest finished backup of the same device. The newest one is never offered."
+recommend = "Keep an old backup only if you may need to go back to it."
+
+[rule.verification]
+evidence = "Apple Support names ~/Library/Application Support/MobileSync/Backup as where Finder keeps iPhone and iPad backups. They are data, so only one older than a newer finished backup of the same device is offered, and never in one-click."
+checked = "2026-12-11"
+reference = "https://support.apple.com/en-us/108809"
+
+[[rule]]
+id = "clmfm.downloads.installers"
+name = "Old installer in Downloads"
+bucket = "downloads"
+group = "Installers"
+kind = "provider"
+provider = "installers"
+tags = ["downloads", "installers"]
+stacks = ["macos"]
+cost = "redownload"
+tier = "review"
+rebuild = "Download it again from where you got it"
+description = "Disk images, packages and zipped apps in Downloads. A zipped app whose bundle id is already installed is safe to remove; a disk image or package named after an installed app, and older installers with no installed app, are for you to decide. Nothing else in Downloads is ever touched."
+
+[[rule]]
+id = "clmfm.macos-installers"
+name = "Old macOS installer"
+bucket = "junk"
+group = "Installers"
+kind = "provider"
+provider = "macos-installers"
+tags = ["installers", "macos"]
+stacks = ["macos"]
+cost = "redownload"
+# Never one-click: the person keeps or clears its tick in Details.
+tier = "review"
+rebuild = "Download it again from the App Store or with softwareupdate --fetch-full-installer"
+description = "Apple's own Install macOS app for a macOS older than the one this Mac runs, not open. Each is 12 GB or more."
+recommend = "Remove it unless you plan to install that older macOS on another Mac."

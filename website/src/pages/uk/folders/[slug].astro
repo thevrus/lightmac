@@ -1,0 +1,10 @@
+---
+import FolderView from "../../../views/FolderView.astro";
+import { folderPaths } from "../../../i18n/paths";
+
+export async function getStaticPaths() {
+  return folderPaths("uk");
+}
+---
+
+<FolderView {...Astro.props} />

@@ -1,0 +1,249 @@
+# Ported paths, GPL-3.0. NOTICE names the project they come from, SOURCE_COMMIT the commit:
+# the literal cache, log and temp paths its lib/clean/*.sh scripts remove, in our rule schema.
+# `source` names the upstream file and line. Paths Rules/poo already covers, upstream's protected paths and
+# paths built at run time are left out. Generated once; edit by hand from here.
+# `each = true` where upstream empties the folder (`dir/*`) instead of removing it: the folder stays.
+
+[[rule]]
+id = "ported.user.photo-analysis-cache"
+name = "Photo analysis cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Caches/com.apple.photoanalysisd"]
+cost = "rebuild"
+running_apps = ["photoanalysisd"]
+source = "upstream:user.sh:1448"
+description = "Photo analysis cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.apple-id-cache"
+name = "Apple ID cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Caches/com.apple.akd"]
+cost = "rebuild"
+running_apps = ["akd"]
+source = "upstream:user.sh:1449"
+description = "Apple ID cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.identity-caches"
+name = "Identity caches"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/IdentityCaches"]
+each = true
+files = true
+cost = "rebuild"
+source = "upstream:user.sh:1458"
+description = "Identity caches. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.siri-suggestions-cache"
+name = "Siri suggestions cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Suggestions"]
+each = true
+files = true
+cost = "rebuild"
+tier = "review"
+source = "upstream:user.sh:1459"
+description = "Siri suggestions cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.address-book-photo-cache"
+name = "Address Book photo cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/AddressBook/Sources/*/Photos.cache"]
+cost = "rebuild"
+source = "upstream:user.sh:1464"
+description = "Address Book photo cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.googleupdater-old-files"
+name = "GoogleUpdater old files"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/Google/GoogleUpdater/*.old"]
+cost = "rebuild"
+running_apps = ["GoogleUpdater"]
+source = "upstream:user.sh:2420"
+description = "GoogleUpdater old files. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.arc-code-cache"
+name = "Arc code cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/Arc/*/Code Cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Arc"]
+source = "upstream:user.sh:2437"
+description = "Arc code cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.arc-gpu-cache"
+name = "Arc GPU cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/Arc/*/GPUCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Arc"]
+source = "upstream:user.sh:2438"
+description = "Arc GPU cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.arc-dawn-cache"
+name = "Arc Dawn cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/Arc/*/DawnCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Arc"]
+source = "upstream:user.sh:2439"
+description = "Arc Dawn cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.arc-gr-shader-cache"
+name = "Arc GR shader cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/Arc/*/GrShaderCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Arc"]
+source = "upstream:user.sh:2440"
+description = "Arc GR shader cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.arc-graphite-dawn-cache"
+name = "Arc Graphite Dawn cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/Arc/*/GraphiteDawnCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Arc"]
+source = "upstream:user.sh:2441"
+description = "Arc Graphite Dawn cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.qq-browser-code-cache"
+name = "QQ Browser code cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/QQBrowser3/*/Code Cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["QQBrowser"]
+source = "upstream:user.sh:2602"
+description = "QQ Browser code cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.qq-browser-gpu-cache"
+name = "QQ Browser GPU cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/QQBrowser3/*/GPUCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["QQBrowser"]
+source = "upstream:user.sh:2603"
+description = "QQ Browser GPU cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.qq-browser-component-cache"
+name = "QQ Browser component cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Application Support/QQBrowser3/component_crx_cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["QQBrowser"]
+source = "upstream:user.sh:2607"
+description = "QQ Browser component cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.baidu-netdisk-code-cache"
+name = "Baidu Netdisk code cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Containers/com.baidu.netdisk/Data/Library/Application Support/baidunetdisk/Code Cache/js", "~/Library/Containers/com.baidu.netdisk/Data/Library/Application Support/baidunetdisk/Code Cache/wasm"]
+cost = "rebuild"
+running_apps = ["BaiduNetdisk"]
+source = "upstream:user.sh:2690"
+description = "Baidu Netdisk code cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.utm-sandbox-cache"
+name = "UTM sandbox cache"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Containers/com.utmapp.UTM/Data/Library/Caches"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["UTM"]
+source = "upstream:user.sh:2760"
+description = "UTM sandbox cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.user.utm-temporary-files"
+name = "UTM temporary files"
+bucket = "caches"
+group = "macOS user data"
+kind = "path"
+tags = ["ported", "user"]
+paths = ["~/Library/Containers/com.utmapp.UTM/Data/tmp"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["UTM"]
+source = "upstream:user.sh:2761"
+description = "UTM temporary files. Rebuilt the next time the tool or app runs."
+

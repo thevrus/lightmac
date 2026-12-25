@@ -1,0 +1,32 @@
+---
+import HomeFooter from "./HomeFooter.astro";
+import Page from "./Page.astro";
+import Prose from "./Prose.astro";
+import SiteHeader from "./SiteHeader.astro";
+
+/*
+  A page of text (About, What it cleans, the legal pages): the home page's header, container and two columns.
+  The title stands left and stays while the text scrolls on the right.
+*/
+
+interface Props {
+  title: string;
+  lede: string;
+}
+
+const { title, lede } = Astro.props;
+---
+
+<SiteHeader />
+<Page>
+  <div class="article doc">
+    <header class="doc-head">
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+    </header>
+    <Prose>
+      <slot />
+    </Prose>
+  </div>
+</Page>
+<HomeFooter />

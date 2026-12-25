@@ -1,0 +1,51 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import ArticleDrawing from "../components/ArticleDrawing.astro";
+import HomeFooter from "../components/HomeFooter.astro";
+import Page from "../components/Page.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Document from "../layouts/Document.astro";
+import { dateStamp, formatDate } from "../format";
+import { localeByCode } from "../i18n/locales";
+import { entryLocale, localeEntries } from "../i18n/paths";
+import { uiFor } from "../i18n/ui";
+
+/** The list page for articles or developer folders: one template, the collection picks words and links.
+    The same grid; articles add their drawing, folders their description. */
+interface Props {
+  kind: "articles" | "folders";
+}
+
+const { kind } = Astro.props;
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const words = kind === "articles" ? ui.articlesIndex : { ...ui.foldersIndex, metaTitle: ui.foldersIndex.title };
+const entries = await localeEntries(kind, info.path);
+---
+
+<Document title={`${words.metaTitle} · LightMac`} description={words.description}>
+  <SiteHeader />
+  <Page>
+    <h1>{words.title}</h1>
+    <p class="lede">{words.description}</p>
+    {
+      entries.length === 0 ? (
+        <p>{words.empty}</p>
+      ) : (
+        <ul class="posts">
+          {entries.map((entry) => (
+            <li>
+              <a class="post" href={getRelativeLocaleUrl(info.code, `${kind}/${entryLocale(entry.id).slug}`)}>
+                {kind === "articles" && <ArticleDrawing slug={entryLocale(entry.id).slug} />}
+                <h2>{entry.data.title}</h2>
+                {kind === "folders" && <p>{entry.data.description}</p>}
+                <time datetime={dateStamp(entry.data.date)}>{formatDate(entry.data.date, info.code)}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </Page>
+  <HomeFooter />
+</Document>

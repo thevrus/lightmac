@@ -1,0 +1,82 @@
+/*
+  The article drawings' roles (src/drawings/articles.ts), for white pages.
+  Light falls from above, so the top is always the lightest face. A stroke keeps its width at every size.
+*/
+:where(.drawing) {
+  --ground: #f5f5f7;
+  --ground-hover: #ececef;
+  --top: #ffffff;
+  --left: #ececef;
+  --right: #dcdce1;
+  --edge: #a3a3ab;
+  --etch: #c3c3ca;
+  --mark: #c6c6cd;
+  --hot-top: #55555b;
+  --hot-left: #37373c;
+  --hot-right: #1d1d1f;
+  --hot-edge: #1d1d1f;
+  --knob: #ffffff;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  background: var(--ground);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing :is(path, rect, circle) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.drawing .top {
+  fill: var(--top);
+}
+
+.drawing .left {
+  fill: var(--left);
+}
+
+.drawing .right {
+  fill: var(--right);
+}
+
+.drawing .edge {
+  stroke: var(--edge);
+}
+
+.drawing .etch {
+  stroke: var(--etch);
+}
+
+.drawing .mark {
+  fill: var(--mark);
+}
+
+.drawing .ghost {
+  stroke: var(--edge);
+  stroke-dasharray: 3 4;
+}
+
+/* Counted twice: it is there, and it is not. */
+.drawing .both .edge {
+  stroke-dasharray: 3 4;
+}
+
+.drawing .hot {
+  --top: var(--hot-top);
+  --left: var(--hot-left);
+  --right: var(--hot-right);
+  --edge: var(--hot-edge);
+}
+
+.drawing .knob {
+  fill: var(--knob);
+}
+
+.drawing .knobline {
+  stroke: var(--knob);
+  stroke-width: 2.5;
+}

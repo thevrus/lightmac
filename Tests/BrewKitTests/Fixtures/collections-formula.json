@@ -1,0 +1,6 @@
+[
+  {"name": "ffmpeg", "deprecated": false, "disabled": false},
+  {"name": "gh", "deprecated": false, "disabled": false},
+  {"name": "pandoc", "deprecated": false, "disabled": false},
+  {"name": "ripgrep", "deprecated": false, "disabled": false}
+]

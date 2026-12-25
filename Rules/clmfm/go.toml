@@ -1,0 +1,23 @@
+# clmfm's own Go rules. The imported rule names only ~/go/pkg/mod; this one finds a module cache kept elsewhere.
+
+[[rule]]
+id = "clmfm.go.mod-cache"
+name = "Go module cache"
+bucket = "caches"
+group = "Go"
+kind = "provider"
+provider = "go-modcache"
+# Besides what GOMODCACHE and GOPATH say.
+params.paths = ["~/.go/pkg/mod"]
+# Cost and ages are those of the imported ~/go/pkg/mod rule (a test compares them).
+cost = "redownload"
+warm_days = 30
+rebuild = "go mod download"
+tags = ["go", "package-cache"]
+stacks = ["go"]
+description = "Modules Go downloaded, kept outside ~/go: ~/.go/pkg/mod, or where GOMODCACHE or GOPATH point."
+
+[rule.verification]
+evidence = "Go reads GOMODCACHE and GOPATH from its env file (os.UserConfigDir()/go/env, one KEY=value a line) and downloads missing modules again. Only a folder holding cache/download is offered."
+checked = "2026-12-13"
+reference = "https://go.dev/ref/mod#module-cache"

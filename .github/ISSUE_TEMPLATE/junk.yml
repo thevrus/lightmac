@@ -1,0 +1,28 @@
+name: Junk it misses, or files it should not offer
+description: Tell us about a folder LightMac gets wrong
+labels: [rules]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which one?
+      options:
+        - It misses junk
+        - It offers something it should not
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Where is it?
+      description: Write ~ in place of your home folder.
+      placeholder: ~/Library/Caches/com.example.app
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes these files, and what happens when they are gone?
+      description: A link to the app's documentation is the best help.
+    validations:
+      required: true

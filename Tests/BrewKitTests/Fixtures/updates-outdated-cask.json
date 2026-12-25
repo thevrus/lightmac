@@ -1,0 +1,50 @@
+{
+ "formulae": [],
+ "casks": [
+  {
+   "name": "figma",
+   "installed_versions": [
+    "126.9.13"
+   ],
+   "current_version": "126.12.8",
+   "pinned": false,
+   "pinned_version": null
+  },
+  {
+   "name": "google-chrome",
+   "installed_versions": [
+    "155.0.8059.40"
+   ],
+   "current_version": "159.0.8154.59",
+   "pinned": false,
+   "pinned_version": null
+  },
+  {
+   "name": "telegram",
+   "installed_versions": [
+    "12.1,276137"
+   ],
+   "current_version": "13.5.0,283726",
+   "pinned": false,
+   "pinned_version": null
+  },
+  {
+   "name": "temurin@17",
+   "installed_versions": [
+    "17.0.20.1,1"
+   ],
+   "current_version": "17.0.21.1,2",
+   "pinned": false,
+   "pinned_version": null
+  },
+  {
+   "name": "zoom",
+   "installed_versions": [
+    "6.6.6.67409"
+   ],
+   "current_version": "7.2.5.90525",
+   "pinned": false,
+   "pinned_version": null
+  }
+ ]
+}

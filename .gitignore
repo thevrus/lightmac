@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+.DS_Store
+.playwright-mcp/
+# harness-factory: local state and backups (ledger.jsonl and installed.json are committed)
+.harness/.state/
+*.harness-bak
+# harness-factory: "don't ask again" approvals store full command lines here, inline secrets included
+.claude/settings.local.json
+
+# secrets and local settings
+.env
+
+# release bundles and appcasts (scripts/release)
+dist/

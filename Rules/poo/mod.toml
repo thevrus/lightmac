@@ -1,0 +1,504 @@
+id = "core"
+name = "poo core"
+description = "Built-in knowledge: buckets, plans, stacks, worktree homes, guards and rules for dev tools, AI agents, containers and macOS."
+priority = 0
+
+# ---------------------------------------------------------------------------
+# Buckets: top-level sections. Rename, reorder, recolor or hide them from
+# config.toml, `poo buckets`, MCP or the app.
+# ---------------------------------------------------------------------------
+
+[[bucket]]
+id = "build"
+name = "Build output"
+order = 10
+color = "#F28C28"
+symbol = "hammer"
+description = "Compiled output inside your projects and worktrees: target, .build, dist, .next and friends."
+
+[[bucket]]
+id = "xcode"
+name = "Xcode & Apple SDKs"
+order = 20
+color = "#2F7CF6"
+symbol = "hammer.circle"
+description = "DerivedData, simulators, runtimes, device support and other Apple developer data."
+
+[[bucket]]
+id = "android"
+name = "Android SDK & emulators"
+order = 25
+color = "#3DDC84"
+symbol = "smartphone"
+description = "Emulators, system images, NDKs and other Android SDK pieces."
+
+[[bucket]]
+id = "worktrees"
+name = "Worktrees"
+order = 30
+color = "#8E5CF7"
+symbol = "arrow.triangle.branch"
+description = "Linked git worktrees from Claude, Codex, Conductor and friends, beyond the build output inside them."
+
+[[bucket]]
+id = "deps"
+name = "Dependencies"
+order = 40
+color = "#34C759"
+symbol = "shippingbox"
+description = "Installed packages inside projects: node_modules, virtualenvs, Pods, vendor."
+
+[[bucket]]
+id = "caches"
+name = "Package & tool caches"
+order = 50
+color = "#14B8A6"
+symbol = "archivebox"
+description = "Global caches of package managers, compilers and toolchains."
+
+[[bucket]]
+id = "ai"
+name = "AI tools & models"
+order = 60
+color = "#EC4899"
+symbol = "sparkles"
+description = "Coding agents, editors and local model weights."
+
+[[bucket]]
+id = "containers"
+name = "Containers & VMs"
+order = 70
+color = "#06B6D4"
+symbol = "cube"
+description = "Docker build cache, images and containers."
+
+[[bucket]]
+id = "system"
+name = "Apps & system caches"
+order = 80
+color = "#8E8E93"
+symbol = "internaldrive"
+description = "App caches, browser caches and other things macOS and apps regenerate."
+
+[[bucket]]
+id = "junk"
+name = "Logs, temp & trash"
+order = 90
+color = "#EAB308"
+symbol = "trash"
+description = "Logs, crash reports, temp files, old installers and the Trash."
+
+[[bucket]]
+id = "other"
+name = "Unclassified"
+order = 100
+color = "#A1A1AA"
+symbol = "questionmark.folder"
+description = "Large git-ignored folders no rule explains yet. Teach poo about them with a mod."
+
+# ---------------------------------------------------------------------------
+# Recommended plans.
+# ---------------------------------------------------------------------------
+
+[[plan]]
+id = "quick"
+name = "Quick sweep"
+order = 10
+description = "Logs, temp files, crash reports and broken simulators. Nothing to rebuild."
+tiers = ["junk"]
+max_cost = "none"
+
+[[plan]]
+id = "stale"
+name = "Not in use"
+order = 20
+description = "Everything nothing is using right now: old or orphaned builds, landed worktrees, and builds of checkouts you moved on from. Removing a worktree also erases what git ignores in it (backup.ignored_data backs up what no rule explains); you rebuild only if you go back."
+tiers = ["junk", "cold", "idle"]
+max_cost = "redownload"
+
+[[plan]]
+id = "deep"
+name = "Deep clean"
+order = 30
+description = "Also builds and caches you used recently. Expect rebuilds and redownloads on your active projects."
+tiers = ["junk", "cold", "idle", "warm"]
+max_cost = "redownload"
+
+[[plan]]
+id = "emergency"
+name = "Emergency"
+order = 40
+description = "Out of space: frees the least regrettable items first until the target is met."
+tiers = ["junk", "cold", "idle", "warm"]
+max_cost = "redownload"
+greedy = true
+target_free_percent = 15
+
+# ---------------------------------------------------------------------------
+# Where agents and tools put worktrees. Each one is walked like a dev root.
+# ---------------------------------------------------------------------------
+
+[[worktree_home]]
+path = "~/.codex/worktrees"
+agent = "codex"
+
+[[worktree_home]]
+path = "~/.claude/worktrees"
+agent = "claude"
+
+# Antigravity keeps subagent worktrees in its app data folder (CLI and App).
+[[worktree_home]]
+path = "~/.gemini/antigravity-cli/worktrees"
+agent = "antigravity"
+
+[[worktree_home]]
+path = "~/.gemini/antigravity/worktrees"
+agent = "antigravity"
+
+[[worktree_home]]
+path = "~/conductor/workspaces"
+agent = "conductor"
+
+[[worktree_home]]
+path = "~/.cursor/worktrees"
+agent = "cursor"
+
+[[worktree_home]]
+path = "~/.t3/worktrees"
+agent = "t3code"
+
+[[worktree_home]]
+path = "~/.superset/worktrees"
+agent = "superset"
+
+[[worktree_home]]
+path = "~/.crystal/worktrees"
+agent = "crystal"
+
+[[worktree_home]]
+path = "~/.vibe-kanban/worktrees"
+agent = "vibe-kanban"
+
+[[worktree_home]]
+path = "~/.opencode/worktrees"
+agent = "opencode"
+
+[[worktree_home]]
+path = "~/.sculptor/worktrees"
+agent = "sculptor"
+
+[[worktree_home]]
+path = "~/.claude-squad/worktrees"
+agent = "claude-squad"
+
+[[worktree_home]]
+path = "~/.config/container-use/worktrees"
+agent = "container-use"
+
+# ---------------------------------------------------------------------------
+# Guards veto cleaning right before anything is deleted.
+# ---------------------------------------------------------------------------
+
+[[guard]]
+id = "core.build-processes"
+kind = "process"
+# Running builds (xcodebuild, cargo, gradle...) are always checked, whatever guards say. Coding
+# agents, editors and shells (claude, codex...) keep worktrees and in-use items unless
+# --include-in-use. This guard adds nothing until a mod lists process names here.
+description = "Skip items whose project runs one of these processes (none by default; running builds are always checked, and agents open in a worktree keep it unless --include-in-use)."
+names = []
+
+# ---------------------------------------------------------------------------
+# Stacks: marker files that tell poo what a project is built with.
+# `tools` are the build tools that write a stack's build output. While one runs, poo can
+# tell which outputs it is not using: another copy it did not name (`-derivedDataPath`,
+# `--target-dir`), or with `isolated = true` (SwiftPM) the output of a sibling package. Other
+# toolchains' output, dependencies and caches stay in use for every build in the checkout.
+# Tools that run anything (make, ninja, bazel, turbo, nx) always keep the whole checkout.
+# ---------------------------------------------------------------------------
+
+[[stack]]
+id = "rust"
+name = "Rust"
+markers = ["Cargo.toml"]
+tools = ["cargo", "rustc", "clippy-driver", "cargo-nextest"]
+
+[[stack]]
+id = "swift"
+name = "Swift package"
+markers = ["Package.swift"]
+tools = ["swift-build", "swift-test", "swift-run", "swift-package", "swift-frontend", "swift-driver", "swiftc", "clang", "clang++", "ld", "ld64"]
+isolated = true
+
+[[stack]]
+id = "xcode"
+name = "Xcode"
+markers = ["*.xcodeproj", "*.xcworkspace", "project.yml", "Project.swift"]
+tools = ["xcodebuild", "swift-frontend", "swift-driver", "swiftc", "clang", "clang++", "ld", "ld64", "ibtool", "actool", "codesign", "lipo", "dsymutil", "libtool", "xcrun", "pod", "carthage"]
+
+[[stack]]
+id = "node"
+name = "Node.js"
+markers = ["package.json"]
+tools = ["npm", "pnpm", "yarn", "tsc", "esbuild", "webpack", "rollup", "vite", "next-server", "next", "parcel", "tsup", "rspack", "rsbuild", "astro", "nuxi", "nuxt", "svelte-kit", "ng", "gatsby", "vitepress", "remix"]
+
+[[stack]]
+id = "bun"
+name = "Bun"
+markers = ["bun.lockb", "bun.lock", "bunfig.toml"]
+tools = ["bun-install", "bun-build"]
+
+[[stack]]
+id = "deno"
+name = "Deno"
+markers = ["deno.json", "deno.jsonc"]
+
+[[stack]]
+id = "python"
+name = "Python"
+markers = ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile", "uv.lock", "poetry.lock"]
+tools = ["pip", "uv", "poetry", "pdm", "hatch"]
+
+[[stack]]
+id = "go"
+name = "Go"
+markers = ["go.mod"]
+tools = ["go"]
+
+[[stack]]
+id = "gradle"
+name = "Gradle / Android"
+markers = ["build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"]
+tools = ["gradlew", "gradle"]
+
+[[stack]]
+id = "maven"
+name = "Maven"
+markers = ["pom.xml"]
+tools = ["mvn"]
+
+[[stack]]
+id = "scala"
+name = "Scala"
+markers = ["build.sbt"]
+tools = ["sbt", "mill"]
+
+[[stack]]
+id = "ruby"
+name = "Ruby"
+markers = ["Gemfile"]
+tools = ["bundle", "rake"]
+
+[[stack]]
+id = "php"
+name = "PHP"
+markers = ["composer.json"]
+tools = ["composer"]
+
+[[stack]]
+id = "elixir"
+name = "Elixir"
+markers = ["mix.exs"]
+tools = ["mix"]
+
+[[stack]]
+id = "haskell"
+name = "Haskell"
+markers = ["stack.yaml", "cabal.project", "*.cabal"]
+tools = ["cabal", "stack", "ghc"]
+
+[[stack]]
+id = "dotnet"
+name = ".NET"
+markers = ["*.csproj", "*.fsproj", "*.sln", "global.json"]
+tools = ["dotnet", "msbuild"]
+
+[[stack]]
+id = "flutter"
+name = "Dart / Flutter"
+markers = ["pubspec.yaml"]
+tools = ["flutter", "dart"]
+
+[[stack]]
+id = "zig"
+name = "Zig"
+markers = ["build.zig"]
+tools = ["zig"]
+
+[[stack]]
+id = "cmake"
+name = "C / C++"
+markers = ["CMakeLists.txt", "meson.build", "configure.ac"]
+tools = ["cmake", "clang", "clang++", "cc", "c++", "gcc", "g++", "ld", "ld64", "lld"]
+
+[[stack]]
+id = "bazel"
+name = "Bazel"
+markers = ["WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel"]
+
+[[stack]]
+id = "terraform"
+name = "Terraform"
+markers = ["*.tf"]
+tools = ["terraform"]
+
+[[stack]]
+id = "docker"
+name = "Docker"
+markers = ["Dockerfile", "docker-compose.yml", "compose.yaml", "docker-compose.yaml"]
+
+[[stack]]
+id = "unity"
+name = "Unity"
+markers = ["ProjectSettings"]
+
+[[stack]]
+id = "unreal"
+name = "Unreal"
+markers = ["*.uproject"]
+
+[[stack]]
+id = "godot"
+name = "Godot"
+markers = ["project.godot"]
+
+[[stack]]
+id = "elm"
+name = "Elm"
+markers = ["elm.json"]
+
+[[stack]]
+id = "electron"
+name = "Electron"
+markers = ["electron-builder.yml", "electron-builder.json", "electron-builder.json5", "forge.config.js", "forge.config.ts", "forge.config.cjs", "electron.vite.config.ts", "electron.vite.config.mjs"]
+tools = ["electron-builder", "electron-forge"]
+
+[[stack]]
+id = "tauri"
+name = "Tauri"
+markers = ["tauri.conf.json", "Tauri.toml"]
+
+[[stack]]
+id = "cdk"
+name = "AWS CDK"
+markers = ["cdk.json"]
+
+[[stack]]
+id = "kubernetes"
+name = "Kubernetes / Helm"
+markers = ["Chart.yaml", "skaffold.yaml", "Tiltfile", "kustomization.yaml"]
+
+[[stack]]
+id = "pulumi"
+name = "Pulumi"
+markers = ["Pulumi.yaml"]
+
+# ---------------------------------------------------------------------------
+# Launchers: how "Ask your agent" hands a prompt to a coding agent or AI app.
+# {prompt} is the brief poo writes; terminal launchers run in the item's folder.
+# Add your own in a mod, or disable one with enabled = false.
+# ---------------------------------------------------------------------------
+
+[[launcher]]
+id = "claude-code"
+name = "Claude Code"
+kind = "terminal"
+command = ["claude", "{prompt}"]
+detect = ["claude"]
+order = 10
+
+[[launcher]]
+id = "codex"
+name = "Codex CLI"
+kind = "terminal"
+command = ["codex", "{prompt}"]
+detect = ["codex"]
+order = 20
+
+[[launcher]]
+id = "cursor"
+name = "Cursor"
+kind = "url"
+url = "cursor://anysphere.cursor-deeplink/prompt?text={prompt}"
+detect_app = ["Cursor.app"]
+order = 30
+
+[[launcher]]
+id = "agy"
+name = "Antigravity CLI"
+kind = "terminal"
+command = ["agy", "-i", "{prompt}"]
+detect = ["agy"]
+order = 35
+
+[[launcher]]
+id = "gemini"
+name = "Gemini CLI"
+kind = "terminal"
+command = ["gemini", "-i", "{prompt}"]
+detect = ["gemini"]
+order = 40
+
+[[launcher]]
+id = "opencode"
+name = "OpenCode"
+kind = "terminal"
+command = ["opencode", "--prompt", "{prompt}"]
+detect = ["opencode"]
+order = 50
+
+[[launcher]]
+id = "claude-app"
+name = "Claude app"
+kind = "url"
+url = "claude://claude.ai/new?q={prompt}"
+detect_app = ["Claude.app"]
+order = 60
+
+[[launcher]]
+id = "cursor-agent"
+name = "Cursor CLI"
+kind = "terminal"
+command = ["cursor-agent", "{prompt}"]
+detect = ["cursor-agent"]
+order = 70
+
+[[launcher]]
+id = "copilot"
+name = "GitHub Copilot CLI"
+kind = "terminal"
+command = ["copilot", "-i", "{prompt}"]
+detect = ["copilot"]
+order = 80
+
+[[launcher]]
+id = "qwen"
+name = "Qwen Code"
+kind = "terminal"
+command = ["qwen", "-i", "{prompt}"]
+detect = ["qwen"]
+order = 90
+
+[[launcher]]
+id = "droid"
+name = "Factory Droid"
+kind = "terminal"
+command = ["droid", "{prompt}"]
+detect = ["droid"]
+order = 100
+
+[[launcher]]
+id = "goose"
+name = "Goose"
+kind = "terminal"
+command = ["goose", "run", "--text", "{prompt}", "--interactive"]
+detect = ["goose"]
+order = 110
+
+[[launcher]]
+id = "kiro-cli"
+name = "Kiro CLI"
+kind = "terminal"
+command = ["kiro-cli", "chat", "{prompt}"]
+detect = ["kiro-cli"]
+order = 120

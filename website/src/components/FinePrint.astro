@@ -1,0 +1,38 @@
+---
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+
+/*
+  The facts under a Download button, each led by a small mark in the text's own colour. In the string,
+  {once} and {chip} start a fact; a language without them shows as plain text.
+  The marks are decoration: the line reads whole without them.
+*/
+const MARKS: Record<string, string> = {
+  once: "M15.9 7.2A6.5 6.5 0 1 0 16.5 10.8M16.4 3.6v3.7h-3.7M7 7.4l6 6",
+  chip: "M7 5h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 2.5V5M12 2.5V5M8 15v2.5M12 15v2.5M2.5 8H5M2.5 12H5M15 8h2.5M15 12h2.5",
+};
+/** `only`: how many facts to show. The hero says only the first; the footer says them all. */
+const { only } = Astro.props as { only?: number };
+const text = uiFor(localeByCode(Astro.currentLocale).path).hero.fine;
+const facts = text
+  .split(/(?=\{\w+\} )/)
+  .map((part) => /^\{(\w+)\} ([^]*)$/.exec(part))
+  .filter((m) => m !== null)
+  .map((m) => ({ mark: MARKS[m[1]], text: m[2].trim() }))
+  .slice(0, only);
+---
+
+<p class="hero-fine">
+  {
+    facts.length
+      ? facts.map((f) => (
+          <>
+            <span class="fact">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={f.mark} /></svg>
+              {f.text}
+            </span>{" "}
+          </>
+        ))
+      : text
+  }
+</p>

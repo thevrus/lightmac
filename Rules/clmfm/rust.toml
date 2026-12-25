@@ -1,0 +1,23 @@
+# clmfm's own Rust rules. Rules/poo/rust.toml is imported as it is; additions live here.
+#
+# The checks follow jithin-sabu/purge-app purge/Services/CargoTargetDirScanPolicy.swift @ 6e0d910d (MIT), see NOTICE.
+
+[[rule]]
+id = "clmfm.rust.shared-target-dir"
+name = "Shared Rust build folder"
+bucket = "build"
+group = "Rust"
+kind = "provider"
+provider = "cargo-target-dir"
+tags = ["rust", "build-output"]
+stacks = ["rust"]
+cost = "rebuild"
+tier = "review"
+running_apps = ["cargo", "rustc"]
+rebuild = "cargo build, in each project that builds here"
+description = "The one folder Cargo builds every project into, set by CARGO_TARGET_DIR, CARGO_BUILD_TARGET_DIR or build.target-dir in ~/.cargo/config.toml. Always your call: every Rust project starts its next build from scratch."
+
+[rule.verification]
+evidence = "Cargo reads the build folder from CARGO_TARGET_DIR, then CARGO_BUILD_TARGET_DIR, then build.target-dir in its config (doc.rust-lang.org/cargo/reference/config.html#buildtarget-dir) and writes a CACHEDIR.TAG at its top. Purge (MIT) offers the same folder as a Check First row."
+checked = "2026-12-14"
+reference = "https://doc.rust-lang.org/cargo/reference/config.html#buildtarget-dir"

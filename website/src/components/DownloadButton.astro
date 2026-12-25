@@ -1,0 +1,29 @@
+---
+import AppleLogo from "./AppleLogo.astro";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+import { DOWNLOAD_URL } from "../site";
+
+/* Download, everywhere on the site. Until DOWNLOAD_URL is set it is a plain label, so no button leads nowhere. */
+interface Props {
+  small?: boolean;
+  class?: string;
+}
+const { small = false, class: className } = Astro.props;
+const ui = uiFor(localeByCode(Astro.currentLocale).path);
+const classes = ["capsule", small && "capsule-small", className];
+---
+
+{
+  DOWNLOAD_URL ? (
+    <a class:list={classes} href={DOWNLOAD_URL}>
+      <AppleLogo class="capsule-icon" />
+      {small ? ui.download : ui.downloadForMac}
+    </a>
+  ) : (
+    <span class:list={[...classes, "is-soon"]}>
+      <AppleLogo class="capsule-icon" />
+      {ui.comingSoon}
+    </span>
+  )
+}

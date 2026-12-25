@@ -1,0 +1,176 @@
+---
+import TextPage from "../components/TextPage.astro";
+import Document from "../layouts/Document.astro";
+import data from "../data/safety.json";
+import { localeByCode } from "../i18n/locales";
+import { fill, pluralize, safetyText, uiFor } from "../i18n/ui";
+
+/*
+  Everything below comes from src/data/safety.json, which `clm safety-data` writes from the rules, the tiers each
+  provider declares, and the places the remover refuses. SafetyPageTests fails when the file is stale, and
+  SafetyNeverTests when its never list differs from the remover's. Do not edit the file by hand.
+  Row words translate through src/i18n/safety/<locale>.json keyed by the English source string;
+  untranslated or untranslatable strings (file names, commands) stay English.
+*/
+
+type Row = {
+  id: string;
+  name: string;
+  category: string;
+  places: string[];
+  neverPlaces?: string[];
+  tier: string;
+  autoClean: boolean;
+  afterDays?: number;
+  minAgeDays?: number;
+  when?: string;
+  comesBack?: string;
+};
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const words = ui.safety;
+const tr = (text: string) => safetyText(info, text);
+
+const groups = [
+  "junk",
+  "cold",
+  "idle",
+  "by-age",
+  "warm",
+  "hot",
+  "review",
+  "protected",
+  "never",
+].map((tier) => ({ tier, ...words.tiers[tier] }));
+
+const all = data.rows as Row[];
+const blocked = (r: Row) => (r.neverPlaces?.length ?? 0) === r.places.length;
+const groupOf = (r: Row) => (blocked(r) ? "never" : r.tier);
+const shown = groups
+  .map((g) => ({ ...g, rows: all.filter((r) => groupOf(r) === g.tier) }))
+  .filter((g) => g.rows.length > 0);
+const oneClick = all.filter((r) => r.autoClean).length;
+const never = data.never.map((n) => tr(n.label));
+---
+
+<Document title={`${words.title} · LightMac`} description={words.description}>
+  <TextPage title={words.title} lede={words.lede}>
+    <h2>{words.neverTitle}</h2>
+    <ul>
+      {never.map((item) => <li>{item}</li>)}
+    </ul>
+    {data.exceptions.map((e) => <p>{tr(e)}</p>)}
+    <p>{words.neverFoot}</p>
+
+    <h2>{words.howTitle}</h2>
+    <p>{fill(words.howP1, { count: all.length, take: oneClick })}</p>
+    <p>{words.howP2}</p>
+
+    {
+      shown.map((g) => (
+        <section class="tier" id={g.tier}>
+          <h2>
+            {g.title} <span class="count">{g.rows.length}</span>
+          </h2>
+          <p>{g.note}</p>
+          <details>
+            <summary>{fill(words.showPlaces, { count: g.rows.length })}</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{words.tableWhat}</th>
+                    <th scope="col">{words.tableWhere}</th>
+                    <th scope="col">{words.tableOneClick}</th>
+                    <th scope="col">{g.tier === "by-age" ? words.tableUnusedFor : words.tableComesBack}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.rows.map((r) => (
+                    <tr>
+                      <th scope="row">
+                        {tr(r.name)}
+                        <span class="cat">{tr(r.category)}</span>
+                        {r.when && <span class="cat">{tr(r.when)}</span>}
+                        {r.minAgeDays && <span class="cat">{fill(words.listedOnly, { days: r.minAgeDays })}</span>}
+                      </th>
+                      <td>
+                        {r.places.map((p) => (
+                          <code>
+                            {p}
+                            {r.neverPlaces?.includes(p) && ` ${words.neverSuffix}`}
+                          </code>
+                        ))}
+                      </td>
+                      <td>{r.autoClean ? words.mayTake : words.neverWord}</td>
+                      <td>{g.tier === "by-age" ? fill(words.daysTemplate, { count: r.afterDays ?? 0, days: pluralize(info.code, r.afterDays ?? 0, words.daysWord) }) : tr(r.comesBack ?? "")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      ))
+    }
+  </TextPage>
+</Document>
+
+<style>
+  .tier {
+    margin-top: var(--space-6);
+  }
+  .count {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  details {
+    margin-top: var(--space-3);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--color-link);
+    font-size: var(--text-caption-size);
+  }
+  .scroll {
+    margin-top: var(--space-3);
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-leading);
+  }
+  th,
+  td {
+    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+    border-top: 1px solid var(--color-line);
+    text-align: start;
+    vertical-align: top;
+  }
+  thead th {
+    border-top: 0;
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  tbody th {
+    font-weight: 600;
+  }
+  /* Paths need room to read; on a phone the table scrolls by itself. */
+  :is(th, td):nth-child(2) {
+    min-width: 9rem;
+  }
+  .cat {
+    display: block;
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+</style>

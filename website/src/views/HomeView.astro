@@ -1,0 +1,61 @@
+---
+import Document from "../layouts/Document.astro";
+import Hero from "../components/Hero.astro";
+import Apps from "../components/Apps.astro";
+import Features from "../components/Features.astro";
+import WorksWith from "../components/WorksWith.astro";
+import Trust from "../components/Trust.astro";
+import HomeFooter from "../components/HomeFooter.astro";
+import Questions from "../components/Questions.astro";
+import Page from "../components/Page.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+import { DOWNLOAD_URL, SITE_URL } from "../site";
+
+/*
+  Every claim here was checked against the app's code or docs/scorecard.md on 2026-12-10.
+  Change a claim only together with the thing it describes.
+*/
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const site = Astro.site ?? SITE_URL;
+/** The name search engines print above every result from this site. */
+const siteLd = { "@context": "https://schema.org", "@type": "WebSite", name: "LightMac", url: site.href };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "LightMac",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "macOS 15 or later",
+  description: ui.meta.homeDescription,
+  url: new URL(Astro.url.pathname, site).href,
+  ...(DOWNLOAD_URL ? { downloadUrl: DOWNLOAD_URL } : {}),
+  inLanguage: info.code,
+  author: { "@type": "Organization", name: "The LightMac team", url: site.href },
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  featureList: ui.hero.facts,
+};
+---
+
+<Document title={ui.meta.homeTitle} description={ui.meta.homeDescription}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify([siteLd, jsonLd])} />
+  <SiteHeader />
+  <Page home>
+    <Hero />
+    {
+      ui.home && (
+        <>
+          <Features />
+          <WorksWith />
+          <Trust />
+        </>
+      )
+    }
+    {/* Languages without the selling sections keep the app sets, so their page is not bare. */}
+    {!ui.home && <Apps />}
+    <Questions />
+  </Page>
+  <HomeFooter />
+</Document>

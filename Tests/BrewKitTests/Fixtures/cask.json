@@ -1,0 +1,1011 @@
+[
+ {
+  "token": "firefox",
+  "full_token": "firefox",
+  "tap": "homebrew/cask",
+  "name": [
+   "Mozilla Firefox"
+  ],
+  "desc": "Web browser",
+  "homepage": "https://www.mozilla.org/firefox/",
+  "version": "162.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "google-chrome",
+  "full_token": "google-chrome",
+  "tap": "homebrew/cask",
+  "name": [
+   "Google Chrome"
+  ],
+  "desc": "Web browser",
+  "homepage": "https://www.google.com/chrome/",
+  "version": "159.0.8154.59",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "brave-browser",
+  "full_token": "brave-browser",
+  "tap": "homebrew/cask",
+  "name": [
+   "Brave"
+  ],
+  "desc": "Web browser focusing on privacy",
+  "homepage": "https://brave.com/",
+  "version": "1.100.62.0,200.62",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "zen",
+  "full_token": "zen",
+  "tap": "homebrew/cask",
+  "name": [
+   "Zen Browser"
+  ],
+  "desc": "Gecko based web browser",
+  "homepage": "https://zen-browser.app/",
+  "version": "1.25.1b",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "microsoft-edge",
+  "full_token": "microsoft-edge",
+  "tap": "homebrew/cask",
+  "name": [
+   "Microsoft Edge"
+  ],
+  "desc": "Multi-platform web browser",
+  "homepage": "https://www.microsoft.com/en-us/edge?form=",
+  "version": "158.0.4370.61,982946aa-7f5f-4124-a957-c84b783c0f64",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "vivaldi",
+  "full_token": "vivaldi",
+  "tap": "homebrew/cask",
+  "name": [
+   "Vivaldi"
+  ],
+  "desc": "Web browser with built-in email client focusing on customization and control",
+  "homepage": "https://vivaldi.com/",
+  "version": "8.3.4191.55",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "orion",
+  "full_token": "orion",
+  "tap": "homebrew/cask",
+  "name": [
+   "Orion Browser"
+  ],
+  "desc": "WebKit based web browser",
+  "homepage": "https://browser.kagi.com/",
+  "version": "1.1.4,153",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "ghostty",
+  "full_token": "ghostty",
+  "tap": "homebrew/cask",
+  "name": [
+   "Ghostty"
+  ],
+  "desc": "Terminal emulator that uses platform-native UI and GPU acceleration",
+  "homepage": "https://ghostty.org/",
+  "version": "1.4.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "iterm2",
+  "full_token": "iterm2",
+  "tap": "homebrew/cask",
+  "name": [
+   "iTerm2"
+  ],
+  "desc": "Terminal emulator as alternative to Apple's Terminal app",
+  "homepage": "https://iterm2.com/",
+  "version": "3.7.9",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "warp",
+  "full_token": "warp",
+  "tap": "homebrew/cask",
+  "name": [
+   "Warp"
+  ],
+  "desc": "Rust-based terminal",
+  "homepage": "https://www.warp.dev/terminal",
+  "version": "0.2026.12.02.08.21.stable_02",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "kitty",
+  "full_token": "kitty",
+  "tap": "homebrew/cask",
+  "name": [
+   "kitty"
+  ],
+  "desc": "GPU-based terminal emulator",
+  "homepage": "https://github.com/kovidgoyal/kitty",
+  "version": "0.51.1",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "wezterm",
+  "full_token": "wezterm",
+  "tap": "homebrew/cask",
+  "name": [
+   "WezTerm"
+  ],
+  "desc": "GPU-accelerated cross-platform terminal emulator and multiplexer",
+  "homepage": "https://wezterm.org/",
+  "version": "20240203-110809,5046fc22",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "visual-studio-code",
+  "full_token": "visual-studio-code",
+  "tap": "homebrew/cask",
+  "name": [
+   "Microsoft Visual Studio Code",
+   "VS Code"
+  ],
+  "desc": "Open-source code editor",
+  "homepage": "https://code.visualstudio.com/",
+  "version": "1.150.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "zed",
+  "full_token": "zed",
+  "tap": "homebrew/cask",
+  "name": [
+   "Zed"
+  ],
+  "desc": "Multiplayer code editor",
+  "homepage": "https://zed.dev/",
+  "version": "1.32.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "vscodium",
+  "full_token": "vscodium",
+  "tap": "homebrew/cask",
+  "name": [
+   "VSCodium"
+  ],
+  "desc": "Binary releases of VS Code without MS branding/telemetry/licensing",
+  "homepage": "https://github.com/VSCodium/vscodium",
+  "version": "1.143.17232",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "sublime-text",
+  "full_token": "sublime-text",
+  "tap": "homebrew/cask",
+  "name": [
+   "Sublime Text"
+  ],
+  "desc": "Text editor for code, markup and prose",
+  "homepage": "https://www.sublimetext.com/",
+  "version": "4215",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "jetbrains-toolbox",
+  "full_token": "jetbrains-toolbox",
+  "tap": "homebrew/cask",
+  "name": [
+   "JetBrains Toolbox"
+  ],
+  "desc": "JetBrains tools manager",
+  "homepage": "https://www.jetbrains.com/toolbox-app/",
+  "version": "3.10,3.10.0.90010",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "signal",
+  "full_token": "signal",
+  "tap": "homebrew/cask",
+  "name": [
+   "Signal"
+  ],
+  "desc": "Instant messaging application focusing on security",
+  "homepage": "https://signal.org/",
+  "version": "8.37.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "slack",
+  "full_token": "slack",
+  "tap": "homebrew/cask",
+  "name": [
+   "Slack"
+  ],
+  "desc": "Team communication and collaboration software",
+  "homepage": "https://slack.com/",
+  "version": "4.53.304",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "discord",
+  "full_token": "discord",
+  "tap": "homebrew/cask",
+  "name": [
+   "Discord"
+  ],
+  "desc": "Voice and text chat software",
+  "homepage": "https://discord.com/",
+  "version": "0.0.426",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "whatsapp",
+  "full_token": "whatsapp",
+  "tap": "homebrew/cask",
+  "name": [
+   "WhatsApp"
+  ],
+  "desc": "Native desktop client for WhatsApp",
+  "homepage": "https://www.whatsapp.com/",
+  "version": "26.49.16",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "telegram",
+  "full_token": "telegram",
+  "tap": "homebrew/cask",
+  "name": [
+   "Telegram for macOS"
+  ],
+  "desc": "Messaging app with a focus on speed and security",
+  "homepage": "https://macos.telegram.org/",
+  "version": "13.5.0,283726",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "zoom",
+  "full_token": "zoom",
+  "tap": "homebrew/cask",
+  "name": [
+   "Zoom"
+  ],
+  "desc": "Video communication and virtual meeting platform",
+  "homepage": "https://www.zoom.us/",
+  "version": "7.2.5.90525",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "microsoft-teams",
+  "full_token": "microsoft-teams",
+  "tap": "homebrew/cask",
+  "name": [
+   "Microsoft Teams"
+  ],
+  "desc": "Meet, chat, call, and collaborate in just one place",
+  "homepage": "https://www.microsoft.com/en/microsoft-teams/group-chat-software/",
+  "version": "26304.1206.5384.1209",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "obsidian",
+  "full_token": "obsidian",
+  "tap": "homebrew/cask",
+  "name": [
+   "Obsidian"
+  ],
+  "desc": "Knowledge base that works on top of a local folder of plain text Markdown files",
+  "homepage": "https://obsidian.md/",
+  "version": "1.15.1",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "notion",
+  "full_token": "notion",
+  "tap": "homebrew/cask",
+  "name": [
+   "Notion"
+  ],
+  "desc": "App to write, plan, collaborate, and get organised",
+  "homepage": "https://www.notion.com/",
+  "version": "7.46.1",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "logseq",
+  "full_token": "logseq",
+  "tap": "homebrew/cask",
+  "name": [
+   "Logseq"
+  ],
+  "desc": "Privacy-first, open-source platform for knowledge sharing and management",
+  "homepage": "https://github.com/logseq/logseq",
+  "version": "2.0.4",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "joplin",
+  "full_token": "joplin",
+  "tap": "homebrew/cask",
+  "name": [
+   "Joplin"
+  ],
+  "desc": "Note taking and to-do application with synchronisation capabilities",
+  "homepage": "https://joplinapp.org/",
+  "version": "3.7.24",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "anytype",
+  "full_token": "anytype",
+  "tap": "homebrew/cask",
+  "name": [
+   "Anytype"
+  ],
+  "desc": "Local-first and end-to-end encrypted notes app",
+  "homepage": "https://anytype.io/",
+  "version": "0.57.7",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "craft",
+  "full_token": "craft",
+  "tap": "homebrew/cask",
+  "name": [
+   "Craft"
+  ],
+  "desc": "Native document editor",
+  "homepage": "https://www.craft.do/",
+  "version": "3.7.3",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "bitwarden",
+  "full_token": "bitwarden",
+  "tap": "homebrew/cask",
+  "name": [
+   "Bitwarden"
+  ],
+  "desc": "Open source desktop password manager with encrypted vault and autofilling",
+  "homepage": "https://bitwarden.com/",
+  "version": "2026.11.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "1password",
+  "full_token": "1password",
+  "tap": "homebrew/cask",
+  "name": [
+   "1Password"
+  ],
+  "desc": "Password manager that keeps all passwords secure behind one password",
+  "homepage": "https://1password.com/",
+  "version": "8.12.48",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "keepassxc",
+  "full_token": "keepassxc",
+  "tap": "homebrew/cask",
+  "name": [
+   "KeePassXC"
+  ],
+  "desc": "Password manager app",
+  "homepage": "https://keepassxc.org/",
+  "version": "2.8.0,2.8.0-1",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "proton-pass",
+  "full_token": "proton-pass",
+  "tap": "homebrew/cask",
+  "name": [
+   "Proton Pass"
+  ],
+  "desc": "Desktop client for Proton Pass",
+  "homepage": "https://proton.me/pass",
+  "version": "1.45.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "raycast",
+  "full_token": "raycast",
+  "tap": "homebrew/cask",
+  "name": [
+   "Raycast"
+  ],
+  "desc": "Control your tools with a few keystrokes",
+  "homepage": "https://raycast.com/",
+  "version": "2.15.1.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "rectangle",
+  "full_token": "rectangle",
+  "tap": "homebrew/cask",
+  "name": [
+   "Rectangle"
+  ],
+  "desc": "Move and resize windows using keyboard shortcuts or snap areas",
+  "homepage": "https://rectangleapp.com/",
+  "version": "2.0.5",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "alt-tab",
+  "full_token": "alt-tab",
+  "tap": "homebrew/cask",
+  "name": [
+   "AltTab"
+  ],
+  "desc": "Enable Windows-like alt-tab",
+  "homepage": "https://alt-tab.app/",
+  "version": "11.11.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "stats",
+  "full_token": "stats",
+  "tap": "homebrew/cask",
+  "name": [
+   "Stats"
+  ],
+  "desc": "System monitor for the menu bar",
+  "homepage": "https://github.com/exelban/stats",
+  "version": "3.1.3",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "maccy",
+  "full_token": "maccy",
+  "tap": "homebrew/cask",
+  "name": [
+   "Maccy"
+  ],
+  "desc": "Clipboard manager",
+  "homepage": "https://maccy.app/",
+  "version": "2.8.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "keka",
+  "full_token": "keka",
+  "tap": "homebrew/cask",
+  "name": [
+   "Keka"
+  ],
+  "desc": "File archiver",
+  "homepage": "https://www.keka.io/",
+  "version": "1.6.8",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "jordanbaird-ice",
+  "full_token": "jordanbaird-ice",
+  "tap": "homebrew/cask",
+  "name": [
+   "Ice"
+  ],
+  "desc": "Menu bar manager",
+  "homepage": "https://icemenubar.app/",
+  "version": "0.11.12",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "the-unarchiver",
+  "full_token": "the-unarchiver",
+  "tap": "homebrew/cask",
+  "name": [
+   "The Unarchiver"
+  ],
+  "desc": "Unpacks archive files",
+  "homepage": "https://theunarchiver.com/",
+  "version": "4.3.9,147,1742287964",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "orbstack",
+  "full_token": "orbstack",
+  "tap": "homebrew/cask",
+  "name": [
+   "OrbStack"
+  ],
+  "desc": "Replacement for Docker Desktop",
+  "homepage": "https://orbstack.dev/",
+  "version": "2.2.5,21124",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "docker-desktop",
+  "full_token": "docker-desktop",
+  "tap": "homebrew/cask",
+  "name": [
+   "Docker Desktop",
+   "Docker Community Edition",
+   "Docker CE"
+  ],
+  "desc": "App to build and share containerised applications and microservices",
+  "homepage": "https://www.docker.com/products/docker-desktop",
+  "version": "4.102.0,247973",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "github",
+  "full_token": "github",
+  "tap": "homebrew/cask",
+  "name": [
+   "GitHub Desktop"
+  ],
+  "desc": "Desktop client for GitHub repositories",
+  "homepage": "https://desktop.github.com/",
+  "version": "3.7.2-c8f8c5f2",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "postman",
+  "full_token": "postman",
+  "tap": "homebrew/cask",
+  "name": [
+   "Postman"
+  ],
+  "desc": "Collaboration platform for API development",
+  "homepage": "https://www.postman.com/",
+  "version": "12.40.2",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "bruno",
+  "full_token": "bruno",
+  "tap": "homebrew/cask",
+  "name": [
+   "Bruno"
+  ],
+  "desc": "Open source IDE for exploring and testing APIs",
+  "homepage": "https://www.usebruno.com/",
+  "version": "4.4.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "dbeaver-community",
+  "full_token": "dbeaver-community",
+  "tap": "homebrew/cask",
+  "name": [
+   "DBeaver Community Edition"
+  ],
+  "desc": "Universal database tool and SQL client",
+  "homepage": "https://dbeaver.io/",
+  "version": "26.3.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "tableplus",
+  "full_token": "tableplus",
+  "tap": "homebrew/cask",
+  "name": [
+   "TablePlus"
+  ],
+  "desc": "Native GUI tool for relational databases",
+  "homepage": "https://tableplus.com/",
+  "version": "27.4.0,854",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "utm",
+  "full_token": "utm",
+  "tap": "homebrew/cask",
+  "name": [
+   "UTM"
+  ],
+  "desc": "Virtual machines UI using QEMU",
+  "homepage": "https://mac.getutm.app/",
+  "version": "5.0.9-2",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "iina",
+  "full_token": "iina",
+  "tap": "homebrew/cask",
+  "name": [
+   "IINA"
+  ],
+  "desc": "Free and open-source media player",
+  "homepage": "https://iina.io/",
+  "version": "1.5.2",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "vlc",
+  "full_token": "vlc",
+  "tap": "homebrew/cask",
+  "name": [
+   "VLC media player"
+  ],
+  "desc": "Multimedia player",
+  "homepage": "https://www.videolan.org/vlc/",
+  "version": "3.0.24",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "spotify",
+  "full_token": "spotify",
+  "tap": "homebrew/cask",
+  "name": [
+   "Spotify"
+  ],
+  "desc": "Music streaming service",
+  "homepage": "https://www.spotify.com/",
+  "version": "1.3.13.2972",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "handbrake-app",
+  "full_token": "handbrake-app",
+  "tap": "homebrew/cask",
+  "name": [
+   "HandBrake"
+  ],
+  "desc": "Open-source video transcoder",
+  "homepage": "https://handbrake.fr/",
+  "version": "1.11.2",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "obs",
+  "full_token": "obs",
+  "tap": "homebrew/cask",
+  "name": [
+   "OBS"
+  ],
+  "desc": "Open-source software for live streaming and screen recording",
+  "homepage": "https://obsproject.com/",
+  "version": "33.0.3",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "audacity",
+  "full_token": "audacity",
+  "tap": "homebrew/cask",
+  "name": [
+   "Audacity"
+  ],
+  "desc": "Multi-track audio editor and recorder",
+  "homepage": "https://www.audacityteam.org/",
+  "version": "4.0.2",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "gimp",
+  "full_token": "gimp",
+  "tap": "homebrew/cask",
+  "name": [
+   "GIMP",
+   "GNU Image Manipulation Program"
+  ],
+  "desc": "Free and open-source image editor",
+  "homepage": "https://www.gimp.org/",
+  "version": "3.2.8",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "inkscape",
+  "full_token": "inkscape",
+  "tap": "homebrew/cask",
+  "name": [
+   "Inkscape"
+  ],
+  "desc": "Vector graphics editor",
+  "homepage": "https://inkscape.org/",
+  "version": "1.4.4",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "ollama-app",
+  "full_token": "ollama-app",
+  "tap": "homebrew/cask",
+  "name": [
+   "Ollama"
+  ],
+  "desc": "Get up and running with large language models locally",
+  "homepage": "https://ollama.com/",
+  "version": "0.40.21",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "claude",
+  "full_token": "claude",
+  "tap": "homebrew/cask",
+  "name": [
+   "Claude"
+  ],
+  "desc": "Anthropic's official Claude AI desktop app",
+  "homepage": "https://claude.com/download",
+  "version": "18.57950.1,26d9be8bf6768a2be5278b66ded4d120ac7240a7",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "chatgpt",
+  "full_token": "chatgpt",
+  "tap": "homebrew/cask",
+  "name": [
+   "ChatGPT"
+  ],
+  "desc": "OpenAI's official ChatGPT desktop app",
+  "homepage": "https://chatgpt.com/",
+  "version": "26.1204.51411",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "lm-studio",
+  "full_token": "lm-studio",
+  "tap": "homebrew/cask",
+  "name": [
+   "LM Studio"
+  ],
+  "desc": "Discover, download, and run local LLMs",
+  "homepage": "https://lmstudio.ai/",
+  "version": "0.4.30,2",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "perplexity",
+  "full_token": "perplexity",
+  "tap": "homebrew/cask",
+  "name": [
+   "Perplexity AI"
+  ],
+  "desc": "AI-powered answer engine with Personal Computer agent",
+  "homepage": "https://www.perplexity.ai/personal-computer",
+  "version": "26.48.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "claude-code",
+  "full_token": "claude-code",
+  "tap": "homebrew/cask",
+  "name": [
+   "Claude Code"
+  ],
+  "desc": "Terminal-based AI coding assistant",
+  "homepage": "https://claude.com/product/claude-code",
+  "version": "2.1.332",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "codex",
+  "full_token": "codex",
+  "tap": "homebrew/cask",
+  "name": [
+   "Codex"
+  ],
+  "desc": "OpenAI's coding agent that runs in your terminal",
+  "homepage": "https://github.com/openai/codex",
+  "version": "0.175.0",
+  "deprecated": false,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "arc",
+  "full_token": "arc",
+  "tap": "homebrew/cask",
+  "name": [
+   "Arc"
+  ],
+  "desc": "Chromium based browser",
+  "homepage": "https://arc.net/",
+  "version": "1.176.1,92241",
+  "deprecated": true,
+  "disabled": false,
+  "installed": null,
+  "outdated": false
+ },
+ {
+  "token": "alacritty",
+  "full_token": "alacritty",
+  "tap": "homebrew/cask",
+  "name": [
+   "Alacritty"
+  ],
+  "desc": "GPU-accelerated terminal emulator",
+  "homepage": "https://github.com/alacritty/alacritty/",
+  "version": "0.17.0",
+  "deprecated": false,
+  "disabled": true,
+  "installed": null,
+  "outdated": false
+ }
+]

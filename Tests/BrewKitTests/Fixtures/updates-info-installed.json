@@ -1,0 +1,191 @@
+{
+ "formulae": [
+  {
+   "name": "git",
+   "full_name": "git",
+   "tap": "homebrew/core",
+   "versions": {
+    "stable": "2.56.1",
+    "head": "HEAD",
+    "bottle": true
+   },
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null,
+   "installed": [
+    {
+     "version": "2.56.0_2",
+     "installed_on_request": false
+    }
+   ]
+  },
+  {
+   "name": "icu4c@78",
+   "full_name": "icu4c@78",
+   "tap": "homebrew/core",
+   "versions": {
+    "stable": "78.3",
+    "head": null,
+    "bottle": true
+   },
+   "deprecated": true,
+   "deprecation_date": "2026-10-30",
+   "deprecation_reason": "versioned_formula",
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": {
+    "date": "2026-10-30",
+    "because": "versioned_formula",
+    "replacement_formula": null,
+    "replacement_cask": null
+   },
+   "disabled": false,
+   "disable_date": "2027-10-30",
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": {
+    "date": "2027-10-30",
+    "because": "versioned_formula",
+    "replacement_formula": null,
+    "replacement_cask": null
+   },
+   "installed": [
+    {
+     "version": "78.3",
+     "installed_on_request": false
+    },
+    {
+     "version": "78.3_1",
+     "installed_on_request": false
+    }
+   ]
+  },
+  {
+   "name": "node",
+   "full_name": "node",
+   "tap": "homebrew/core",
+   "versions": {
+    "stable": "26.15.0",
+    "head": "HEAD",
+    "bottle": true
+   },
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null,
+   "installed": [
+    {
+     "version": "26.13.0_2",
+     "installed_on_request": false
+    }
+   ]
+  },
+  {
+   "name": "openssl@4",
+   "full_name": "openssl@4",
+   "tap": "homebrew/core",
+   "versions": {
+    "stable": "4.1.1",
+    "head": null,
+    "bottle": true
+   },
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null,
+   "installed": [
+    {
+     "version": "4.1.0",
+     "installed_on_request": false
+    }
+   ]
+  }
+ ],
+ "casks": [
+  {
+   "token": "figma",
+   "version": "126.12.8",
+   "installed": "126.9.13",
+   "auto_updates": true,
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null
+  },
+  {
+   "token": "pine",
+   "version": "0.1.0",
+   "installed": "0.1.0",
+   "auto_updates": null,
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": true,
+   "disable_date": "2026-09-01",
+   "disable_reason": "fails_gatekeeper_check",
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": {
+    "date": "2026-09-01",
+    "because": "fails_gatekeeper_check",
+    "replacement_formula": null,
+    "replacement_cask": null
+   }
+  },
+  {
+   "token": "zoom",
+   "version": "7.2.5.90525",
+   "installed": "6.6.6.67409",
+   "auto_updates": true,
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null
+  }
+ ]
+}

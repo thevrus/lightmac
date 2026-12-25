@@ -1,0 +1,246 @@
+# Keep rules: folders in cache-like places that tools run from or keep their state in. A rule tagged "keep"
+# offers nothing: whatever other rule finds its folder, or something inside it, waits for the user at this
+# rule's tier, never below `review` (Sources/CleanKit/KeepRules.swift). Imported rules (Rules/poo) stay as
+# they are. Ported, see NOTICE: lib/core/app_protection.sh:761-789, lib/clean/dev.sh:848 and
+# lib/core/base.sh:238, read at upstream c624e5b.
+#
+# The description is the reason the app shows for the hold.
+
+[[rule]]
+id = "clmfm.keep.camoufox"
+name = "Camoufox browser"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "browsers"]
+paths = ["~/Library/Caches/camoufox"]
+cost = "redownload"
+tier = "review"
+source = "upstream:app_protection.sh:779"
+description = "Camoufox installs its browser here: every tool that drives it fails until a 1.3 GB download."
+
+[rule.verification]
+evidence = "Upstream incident I-42: removing ~/Library/Caches/camoufox, the default Camoufox install with its browser binaries and version.json, broke every Camoufox tool until a re-download. Upstream keeps the folder."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.zellij"
+name = "Zellij sessions"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "terminal"]
+paths = ["~/Library/Caches/org.Zellij-Contributors.Zellij"]
+cost = "data"
+source = "upstream:app_protection.sh:784"
+description = "Zellij keeps every session here to bring it back, and the permissions you gave its plugins."
+
+[rule.verification]
+evidence = "Upstream incident I-165 and app_protection.sh:772-774: Zellij serializes every session (contract_version_N/session_info) so an exited or crashed one can be resurrected, and keeps plugin permissions in permissions.kdl."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.docker-secrets-engine"
+name = "Docker Secrets Engine"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "containers"]
+paths = ["~/Library/Caches/docker-secrets-engine"]
+cost = "redownload"
+tier = "review"
+source = "upstream:app_protection.sh:785"
+description = "Docker's Secrets Engine listens on a socket here; its clients find it by this path."
+
+[rule.verification]
+evidence = "Upstream incident I-166 and app_protection.sh:775-777: the engine listens on engine.sock (Docker Desktop) or daemon.sock (standalone) in this folder, so removing it breaks the running engine."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.cua-driver"
+name = "Cua Driver"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "ai"]
+paths = ["~/Library/Caches/cua-driver"]
+cost = "redownload"
+tier = "review"
+source = "upstream:app_protection.sh:783"
+description = "Cua Driver's daemon listens on a socket here and records its pid; its tools find the daemon by this folder."
+
+[rule.verification]
+evidence = "Upstream app_protection.sh:768-771: the daemon listens on cua-driver.sock here and records its pid beside it; with the folder gone `cua-driver status` reports a running daemon as not running."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.tlrc"
+name = "tlrc pages"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "cli"]
+paths = ["~/Library/Caches/tlrc"]
+cost = "redownload"
+tier = "review"
+source = "upstream:base.sh:238"
+description = "tlrc, the tldr client, reads its pages from here and has none until you run it online again."
+
+[rule.verification]
+evidence = "Upstream keeps ~/Library/Caches/tlrc in its default whitelist (base.sh:238; whitelist.sh:159 calls it the tlrc tldr pages cache), beside tealdeer's pages, which the imported cache sweep already excludes."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.cotypist"
+name = "Cotypist"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "apps"]
+paths = ["~/Library/Caches/app.cotypist.cotypist"]
+cost = "redownload"
+tier = "review"
+source = "upstream:app_protection.sh:786"
+description = "Cotypist keeps what it runs on here, not a cache it rebuilds."
+
+[rule.verification]
+evidence = "Upstream app_protection.sh:786 keeps ~/Library/Caches/app.cotypist.cotypist and everything in it from every sweep, and app_protection_data.sh:510 lists app.cotypist.Cotypist among the apps whose data it protects. No incident is recorded for it in upstream's history at c624e5b."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.displaylink"
+name = "DisplayLink"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "apps"]
+paths = ["~/Library/Caches/com.displaylink.displaylinkuseragent"]
+cost = "redownload"
+tier = "review"
+source = "upstream:app_protection.sh:787"
+description = "DisplayLink's display driver keeps what it runs on here, not a cache it rebuilds."
+
+[rule.verification]
+evidence = "Upstream app_protection.sh:787 keeps ~/Library/Caches/com.displaylink.displaylinkuseragent and everything in it from every sweep, and app_protection_data.sh:577 lists com.displaylink.* among the apps whose data it protects. No incident is recorded for it in upstream's history at c624e5b."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.silverfast"
+name = "SilverFast"
+bucket = "caches"
+group = "Kept tools"
+kind = "path"
+tags = ["keep", "apps"]
+paths = ["~/Library/Caches/com.lasersoft-imaging.silverfast9", "~/Library/Caches/com.lasersoft-imaging.silverfast-9-installer"]
+cost = "redownload"
+tier = "review"
+source = "upstream:app_protection.sh:788"
+description = "SilverFast and its installer keep what they run on here, not a cache they rebuild."
+
+[rule.verification]
+evidence = "Upstream app_protection.sh:788-789 keeps both SilverFast 9 cache folders and everything in them from every sweep, and app_protection_data.sh:509 lists com.lasersoft-imaging.* among the apps whose data it protects. No incident is recorded for it in upstream's history at c624e5b."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.keep.npx"
+name = "npx packages"
+bucket = "caches"
+group = "Node"
+kind = "path"
+tags = ["keep", "node", "npm"]
+paths = ["~/.npm/_npx"]
+cost = "redownload"
+tier = "review"
+source = "upstream:dev.sh:848"
+description = "npx runs tools from here, MCP servers among them: one still running loses its modules mid-run."
+
+[rule.verification]
+evidence = "Upstream incident I-11 (#1870): cleaning removed installed npx packages while running commands still needed their resources and modules. Upstream's npm clean leaves _npx (dev.sh:848). The imported npm.cache names it; this rule holds it for review."
+checked = "2026-12-13"
+
+# Visual Intelligence and Siri: upstream stopped cleaning these and protects them, read at upstream 242c90d (#2504).
+
+[[rule]]
+id = "clmfm.keep.mediaanalysisd"
+name = "Media analysis (Visual Intelligence)"
+bucket = "caches"
+group = "Kept by macOS"
+kind = "path"
+tags = ["keep", "macos"]
+paths = ["~/Library/Containers/com.apple.mediaanalysisd"]
+cost = "rebuild"
+tier = "protected"
+source = "upstream:app_protection.sh:647"
+description = "macOS keeps the text-recognition models Visual Intelligence and Siri use here; emptied, they stop working until Siri is reset."
+
+[rule.verification]
+evidence = "Upstream #2504: wiping mediaanalysisd's Data/Library/Caches and Data/tmp left Visual Intelligence and the Siri screen shortcut failing with \"OCR models not yet compiled\" until Siri was reset or macOS updated. Upstream removed both cleanups and protects the container."
+checked = "2026-12-19"
+
+[[rule]]
+id = "clmfm.keep.visual-intelligence"
+name = "Visual Intelligence"
+bucket = "caches"
+group = "Kept by macOS"
+kind = "path"
+tags = ["keep", "macos"]
+paths = ["~/Library/Caches/com.apple.VisualIntelligenceCore", "~/Library/Caches/com.apple.visualintelligenced"]
+cost = "rebuild"
+tier = "protected"
+source = "upstream:app_protection.sh:648"
+description = "Visual Intelligence keeps its working state here and does not always rebuild it cleanly."
+
+[rule.verification]
+evidence = "Upstream #2504 protects every path containing com.apple.visualintelligence, with mediaanalysisd. Both folders exist on macOS 27 (checked on the owner's Mac, 2026-12-19)."
+checked = "2026-12-19"
+
+[[rule]]
+id = "clmfm.keep.siri-entity-cache"
+name = "Siri entity cache"
+bucket = "caches"
+group = "Kept by macOS"
+kind = "path"
+tags = ["keep", "macos"]
+paths = ["~/Library/Caches/SiriEntityCache"]
+cost = "rebuild"
+tier = "protected"
+source = "upstream:app_protection.sh:649"
+description = "Siri keeps what it knows about your contacts and apps here and does not always rebuild it cleanly."
+
+[rule.verification]
+evidence = "Upstream #2504 adds SiriEntityCache to its protected data ids and paths, with mediaanalysisd and Suggestions."
+checked = "2026-12-19"
+
+[[rule]]
+id = "clmfm.keep.suggestions"
+name = "Siri Suggestions"
+bucket = "caches"
+group = "Kept by macOS"
+kind = "path"
+tags = ["keep", "macos"]
+paths = ["~/Library/Suggestions"]
+cost = "rebuild"
+tier = "protected"
+source = "upstream:user.sh:1535"
+description = "Siri Suggestions and Visual Intelligence keep their active state here; macOS does not always rebuild it cleanly."
+
+[rule.verification]
+evidence = "Upstream #2504 removed its \"Siri suggestions cache\" clean of ~/Library/Suggestions and protects the folder: Siri Suggestions and Visual Intelligence keep active state there."
+checked = "2026-12-19"
+
+[[rule]]
+id = "clmfm.keep.apple-sign-in"
+name = "Apple Account sign-in"
+bucket = "caches"
+group = "Kept by macOS"
+kind = "path"
+tags = ["keep", "macos"]
+paths = ["~/Library/Caches/com.apple.akd"]
+cost = "rebuild"
+tier = "protected"
+source = "upstream:releases v1.26.0"
+description = "macOS's Apple Account sign-in service keeps its state here; emptied, apps and iCloud can ask you to sign in again."
+
+[rule.verification]
+evidence = "Upstream's app, v1.26.0 release notes: Clean now protects Apple sign-in, Kerberos and SSO caches. Upstream's CLI still cleans this folder as \"Apple ID cache\" (lib/clean/user.sh:1525), which our imported rule ported.user.apple-id-cache copied; this keep rule holds it."
+checked = "2026-12-20"

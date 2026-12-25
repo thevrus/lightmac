@@ -1,0 +1,50 @@
+---
+import { stamped } from "../stamped";
+import DownloadButton from "./DownloadButton.astro";
+import FinePrint from "./FinePrint.astro";
+import AppScreen from "./AppScreen.astro";
+import HeroSentence from "./HeroSentence.astro";
+import Mascot from "./Mascot.astro";
+import SplitTitle from "./SplitTitle.astro";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+import { DOWNLOAD_URL, NOTARIZED } from "../site";
+
+/*
+  The first screen: one large sentence with the mascot in it (owner, 2026-12-22) and one action, on a sky with clouds,
+  and the app, playing, rising from the bottom of it (owner, 2026-12-22). The sky is behind the header too.
+  A language without the sentence keeps the big mascot over its short title.
+  Everything is visible with no script and with Reduce Motion.
+*/
+const ui = uiFor(localeByCode(Astro.currentLocale).path);
+---
+
+<div class="scene">
+  <div class="sky" aria-hidden="true"></div>
+  <section class="hero" aria-labelledby="hero-title">
+    {
+      ui.home ? (
+        <h1 id="hero-title" class="is-sentence"><HeroSentence /></h1>
+      ) : (
+        <>
+          <Mascot size={160} lively class="hero-mascot" />
+          <h1 id="hero-title" class:list={{ "is-long": ui.hero.title.length > 40 }}><SplitTitle text={ui.hero.title} /></h1>
+        </>
+      )
+    }
+    <p class="hero-dek">{ui.home ? ui.hero.dek.split(/(?<=\.) /).map((s) => (<><span class="sentence">{s}</span>{" "}</>)) : ui.hero.dek}</p>
+    <DownloadButton />
+    <FinePrint only={1} />
+    {DOWNLOAD_URL && !NOTARIZED && <p class="hero-fine first-open">{ui.firstOpen}</p>}
+  </section>
+
+  <div class="demo">
+    <div class="clouds" aria-hidden="true">
+      <img class="cloud-left" src={stamped("/sky/left.webp")} width="1086" height="1010" alt="" decoding="async" />
+      <img class="cloud-right" src={stamped("/sky/right.webp")} width="1198" height="1230" alt="" decoding="async" />
+    </div>
+    <AppScreen />
+    {/* The selling sections say these at length; a language without them gets the short list. */}
+    {!ui.home && <ul class="hero-facts">{ui.hero.facts.map((f) => <li>{f}</li>)}</ul>}
+  </div>
+</div>

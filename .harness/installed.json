@@ -1,0 +1,222 @@
+{
+  "hf_version": "0.1.0",
+  "files": {
+    "AGENTS.md": {
+      "sha256": "4cfd114d0d8b56006548ca71846d95eafb14303f130b802f58c4fcd6a9c017f8",
+      "rung": 1,
+      "strategy": "md-section",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:08:37Z"
+    },
+    ".harness/README.md": {
+      "sha256": "368b065db925786c28603c7d150675e07f591bccce710089bf63e77b81ce2046",
+      "rung": 1,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:08:37Z"
+    },
+    "CLAUDE.md": {
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "rung": 1,
+      "strategy": "line-append",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:08:37Z"
+    },
+    ".gitignore": {
+      "sha256": "a9e03b45ac128c0737950e87dd51dbbb545ef5a533d7100175e41fc8a1f5a1b6",
+      "rung": 1,
+      "strategy": "line-append",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:08:37Z"
+    },
+    ".harness/bin/_lib.sh": {
+      "sha256": "a726bd8e528b52f22bd8d177eb5cf55861d3654620a6f3a8a7ccaadc61feebfe",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/bin/gates.sh": {
+      "sha256": "9cfa03c659d39de1bea2b84b2e9d57688789dcbff72f1ff22fae89a1467792b5",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/gates.conf": {
+      "sha256": "198e88f8a1cd76cc01364b7150c7f8cc5375074c07c86b506d3a747c1c968332",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/bin/smoke.sh": {
+      "sha256": "ae83f0fd9c14ce254f3c12bb2dbb36b8517f118b9a934bbeded5cb0bf0cc38b2",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/bin/prove-test.sh": {
+      "sha256": "b0b21f4e5d3d031d860153aadc6f29ee43e9117944a4f87a2dbca582e0e045db",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/hooks/mark-dirty.sh": {
+      "sha256": "6d339077c2feec897c34d4da788e4deffdddd6986161e54d76a2f66fb9901cb5",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/hooks/require-evidence.sh": {
+      "sha256": "f48a8a69998996f8f4e1fe19a7195c472b122708d7923c1d5a778ea1616329b5",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/docs/evidence.md": {
+      "sha256": "02d8f18268442974a0542a84ddd30e47682705ebbd2a9bb424f8fd195e253106",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".github/pull_request_template.md": {
+      "sha256": "d525f4b0108c96e7efe667454cd1c5a4fa230dd7f2c0b2623db61fc47ab1ba69",
+      "rung": 2,
+      "strategy": "md-section",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".claude/settings.json": {
+      "sha256": "29684dc4100a1e741f9602a42afef175ea411a298a59a480a75c7eb1ec1a5020",
+      "rung": 3,
+      "strategy": "json-merge",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".claude/rules/evidence.md": {
+      "sha256": "06efac5352ebf3c126b8b0a5a1b9b40209b9e2317988f4451eb0294304b53a43",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".claude/skills/verify/SKILL.md": {
+      "sha256": "adb862d957066cf9522bddcd9225d76b3717ccfccf8ce2f701d383bd6e5fa44a",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".harness/docs/agents.md": {
+      "sha256": "3ff1f374538916bfa9016613995790a77c03e5dd5435908be781af3b6d25331b",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".agents/skills/verify/SKILL.md": {
+      "sha256": "adb862d957066cf9522bddcd9225d76b3717ccfccf8ce2f701d383bd6e5fa44a",
+      "rung": 2,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:10:38Z"
+    },
+    ".codex/hooks.json": {
+      "sha256": "7fda396c8b350cd95043dd55839c50d8682e56f44b492b54f7b1e5cb1a739dcf",
+      "rung": 3,
+      "strategy": "json-merge",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".cursor/hooks.json": {
+      "sha256": "afc2b8290addb182804dade330e8172d3a6cf602c5bc2bd95e32e762c4722fc1",
+      "rung": 3,
+      "strategy": "json-merge",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/protected-paths.txt": {
+      "sha256": "d3f50d5a34d0618a6aa74a2c2a15f22c393f82dd9ea0695d9d9f13edaffac2e1",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/bin/harness_guard.py": {
+      "sha256": "72146c7d8919577d4f30f896038642a16460c7c541d13907e5d1023ff0cdab91",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/bin/diff-guard.sh": {
+      "sha256": "2de690c93bd7480d834c0aef888058f960b1ec9fa5410721084cc90acd8be2f2",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/bin/lint-agent-workflows.py": {
+      "sha256": "c231f7ca5d7833606b0462775796e58171e4ea2b946e58c4d50cea3c9ccc0c90",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/hooks/protect-paths.sh": {
+      "sha256": "71954a8f4ccc720b11ff7c349fb63af661de122c3915884bb7f626ca2566e32a",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/hooks/guard-bash.sh": {
+      "sha256": "0ee807ceb0b7bc96e63732beef13cb0dadecf638265fe499c20775c42b5dfcec",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/acceptance/README.md": {
+      "sha256": "87fb161710ab2c14f1ed9f5a3d687bf72cf6f0db46d6f67cf1f1e1baacc9b029",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".harness/docs/branch-protection.md": {
+      "sha256": "2daeb8d7cbb70f143cae3317570185c53f5c1cb0b818f6e3b51c407b9ade0f1b",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".github/workflows/harness-guard.yml": {
+      "sha256": "07c3531206617b205de8b843c4114875c0e44d37223cb59056558232981ef47e",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".codex/rules/harness.rules": {
+      "sha256": "1ab224ca834ef3323359dba599c004dbf39fa7af7239f5f05c53d849196ece12",
+      "rung": 3,
+      "strategy": "create",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    },
+    ".cursor/cli.json": {
+      "sha256": "0844bd8de5af6e47fdf4d463a4e3691d9eb682516d20e678726e64be34a508e8",
+      "rung": 3,
+      "strategy": "json-merge",
+      "hf_version": "0.1.0",
+      "ts": "2026-12-09T19:12:50Z"
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "essentials",
+      "title": "Essentials",
+      "audience": "Everyone. The apps most people want on a new Mac.",
+      "featured": "firefox",
+      "apps": [
+        { "token": "firefox", "label": "openSource", "why": "Fast browser that blocks trackers out of the box" },
+        { "token": "google-chrome", "label": "free", "why": "The browser most websites are tested on first" },
+        { "token": "slack", "label": "freemium", "why": "Team chat with channels, calls and huddles" },
+        { "token": "bitwarden", "label": "openSource", "why": "Keeps every password in sync, free on all your devices" },
+        { "token": "the-unarchiver", "label": "free", "why": "Opens RAR, 7z and other archives the Mac cannot" },
+        { "token": "iina", "name": "IINA", "label": "openSource", "why": "Plays any video file and feels like a native Mac app" },
+        { "token": "vlc", "name": "VLC", "label": "openSource", "why": "Plays almost any audio or video file, even damaged ones" },
+        { "token": "rectangle", "label": "openSource", "why": "Snap windows to halves and corners with a shortcut" },
+        { "token": "maccy", "label": "openSource", "why": "Remembers what you copied, so you can paste it again later" },
+        { "token": "signal", "label": "openSource", "why": "Private messages and calls, encrypted end to end" },
+        { "token": "zoom", "label": "freemium", "why": "Video calls; free meetings are capped at 40 minutes" },
+        { "token": "spotify", "label": "freemium", "why": "Music and podcasts; free with ads, paid without" },
+        { "token": "libreoffice", "name": "LibreOffice", "label": "openSource", "why": "Opens and edits Word, Excel and PowerPoint files for free" },
+        { "token": "google-drive", "label": "freemium", "why": "Your Google Drive files in Finder; 15 GB free" },
+        { "token": "localsend", "name": "LocalSend", "label": "openSource", "why": "Send files to nearby phones and PCs without an account" }
+      ]
+    },
+    {
+      "id": "developers",
+      "title": "Developers",
+      "audience": "People who write code.",
+      "featured": "t3-code",
+      "apps": [
+        { "token": "t3-code", "name": "T3 Code", "label": "openSource", "why": "One window for your AI coding agents and their threads" },
+        { "token": "rex-app", "name": "Rex", "label": "freemium", "why": "Terminal that keeps your sessions running after you close it" },
+        { "token": "ghostty", "label": "openSource", "why": "Fast, native terminal that needs no setup" },
+        { "token": "zed", "label": "openSource", "why": "Very fast editor with live collaboration and AI" },
+        { "token": "visual-studio-code", "label": "free", "why": "The editor with an extension for every language" },
+        { "token": "iterm2", "name": "iTerm2", "label": "openSource", "why": "Terminal with split panes, search and deep settings" },
+        { "token": "orbstack", "name": "OrbStack", "label": "freemium", "why": "Runs Docker and Linux quickly; free for personal use only" },
+        { "token": "docker-desktop", "label": "freemium", "why": "The official Docker app; larger companies must pay" },
+        { "token": "github", "name": "GitHub Desktop", "label": "openSource", "why": "Commit, branch and review GitHub work without the command line" },
+        { "token": "fork", "label": "paid", "why": "Clear Git client for history, merges and rebases" },
+        { "token": "bruno", "label": "openSource", "why": "API client that keeps requests as files in your repo" },
+        { "token": "tableplus", "name": "TablePlus", "label": "paid", "why": "Quick, tidy client for Postgres, MySQL, SQLite and more" },
+        { "token": "gh", "kind": "formula", "label": "openSource", "why": "Pull requests, issues and CI from the terminal" },
+        { "token": "utm", "name": "UTM", "label": "openSource", "why": "Run Linux, Windows or older macOS in a virtual machine" },
+        { "token": "proxyman", "label": "freemium", "why": "See and change the HTTP traffic of any app" }
+      ]
+    },
+    {
+      "id": "designers",
+      "title": "Designers",
+      "audience": "People who design screens, graphics, 3D or photos.",
+      "featured": "figma",
+      "apps": [
+        { "token": "figma", "label": "freemium", "why": "Design and prototype together; the free plan covers a few files" },
+        { "token": "sketch", "label": "paid", "why": "Native Mac design tool that works offline; buy once or subscribe" },
+        { "token": "affinity", "label": "free", "why": "Photo editing, vector drawing and page layout in one app" },
+        { "token": "blender", "label": "openSource", "why": "Full 3D suite: modeling, animation and rendering" },
+        { "token": "inkscape", "label": "openSource", "why": "Vector drawing for logos, icons and illustrations" },
+        { "token": "gimp", "name": "GIMP", "label": "openSource", "why": "Photo editing with layers, masks and plug-ins" },
+        { "token": "krita", "label": "openSource", "why": "Digital painting with many brushes and tablet support" },
+        { "token": "rawtherapee", "name": "RawTherapee", "label": "openSource", "why": "Edit photos straight from your camera's raw files" },
+        { "token": "imageoptim", "name": "ImageOptim", "label": "openSource", "why": "Shrinks images for the web without visible loss" },
+        { "token": "pika", "label": "openSource", "why": "Pick any color on screen and check its contrast" },
+        { "token": "sf-symbols", "name": "SF Symbols", "label": "free", "why": "Browse and export Apple's icon set" },
+        { "token": "lunacy", "label": "free", "why": "Free design tool that opens Sketch files" },
+        { "token": "framer", "label": "freemium", "why": "Design and publish a website from one canvas" },
+        { "token": "xscope", "name": "xScope", "label": "paid", "why": "Rulers, guides and loupes to measure anything on screen" }
+      ]
+    },
+    {
+      "id": "writers",
+      "title": "Writers and students",
+      "audience": "People who write, study or do research.",
+      "featured": "obsidian",
+      "apps": [
+        { "token": "obsidian", "label": "free", "why": "Notes as plain Markdown files that you own" },
+        { "token": "notion", "label": "freemium", "why": "Notes, wikis and task lists in one shared workspace" },
+        { "token": "logseq", "label": "openSource", "why": "Outliner that links your daily notes together" },
+        { "token": "scrivener", "label": "paid", "why": "Plan and write long work like a novel or thesis" },
+        { "token": "typora", "label": "paid", "why": "Markdown editor that shows the result as you type" },
+        { "token": "zotero", "label": "openSource", "why": "Collects sources and formats citations for you" },
+        { "token": "anki", "label": "openSource", "why": "Flashcards that come back just before you forget them" },
+        { "token": "calibre", "name": "calibre", "label": "openSource", "why": "Organize e-books and convert them between formats" },
+        { "token": "skim", "label": "openSource", "why": "PDF reader made for notes and highlights on papers" },
+        { "token": "libreoffice", "name": "LibreOffice", "label": "openSource", "why": "Full office suite that opens Word files" },
+        { "token": "languagetool-desktop", "name": "LanguageTool", "label": "freemium", "why": "Grammar and style checks in many languages" },
+        { "token": "mactex-no-gui", "name": "MacTeX", "label": "openSource", "why": "The full TeX system for papers with math" },
+        { "token": "pandoc", "kind": "formula", "label": "openSource", "why": "Convert between Markdown, Word, PDF and more" }
+      ]
+    },
+    {
+      "id": "creators",
+      "title": "Creators",
+      "audience": "People who record, edit and stream video or audio.",
+      "featured": "obs",
+      "apps": [
+        { "token": "obs", "name": "OBS", "label": "openSource", "why": "Record your screen or stream live, with scenes" },
+        { "token": "shotcut", "label": "openSource", "why": "Video editor with a timeline and no watermark" },
+        { "token": "kdenlive", "label": "openSource", "why": "Multi-track video editor with effects and titles" },
+        { "token": "capcut", "name": "CapCut", "label": "freemium", "why": "Quick edits for short videos, with auto captions" },
+        { "token": "losslesscut", "name": "LosslessCut", "label": "openSource", "why": "Trim long videos in seconds without losing quality" },
+        { "token": "handbrake-app", "name": "HandBrake", "label": "openSource", "why": "Convert videos to a smaller size or another format" },
+        { "token": "audacity", "label": "openSource", "why": "Record and edit audio, from podcasts to voice-overs" },
+        { "token": "reaper", "name": "REAPER", "label": "paid", "why": "Full music studio, cheap for personal use, long trial" },
+        { "token": "musescore", "name": "MuseScore", "label": "openSource", "why": "Write sheet music and hear it played back" },
+        { "token": "blackhole-2ch", "name": "BlackHole 2ch", "label": "openSource", "why": "Route sound between apps, for recording or streaming" },
+        { "token": "audio-hijack", "label": "paid", "why": "Record audio from any app, with effects" },
+        { "token": "loopback", "label": "paid", "why": "Combine mics and apps into one virtual audio device" },
+        { "token": "descript", "label": "freemium", "why": "Edit video and podcasts by editing the transcript" },
+        { "token": "ffmpeg", "kind": "formula", "label": "openSource", "why": "Command-line tool that converts any media" }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and security",
+      "audience": "Anyone who wants fewer leaks and safer accounts.",
+      "featured": "bitwarden",
+      "apps": [
+        { "token": "bitwarden", "label": "openSource", "why": "Strong, unique passwords everywhere, free to sync" },
+        { "token": "keepassxc", "name": "KeePassXC", "label": "openSource", "why": "Passwords in an encrypted file, no cloud needed" },
+        { "token": "ente-auth", "label": "openSource", "why": "Two-factor codes, backed up with end-to-end encryption" },
+        { "token": "lulu", "name": "LuLu", "label": "openSource", "why": "Asks before an app connects to the internet" },
+        { "token": "little-snitch", "label": "paid", "why": "Shows and controls every connection, with a live map" },
+        { "token": "blockblock", "name": "BlockBlock", "label": "openSource", "why": "Warns when something installs itself to run at login" },
+        { "token": "oversight", "name": "OverSight", "label": "openSource", "why": "Tells you when an app turns on your mic or camera" },
+        { "token": "knockknock", "name": "KnockKnock", "label": "openSource", "why": "Lists everything that starts on its own with your Mac" },
+        { "token": "mullvad-vpn", "name": "Mullvad VPN", "label": "subscription", "why": "VPN with no account email and a flat price" },
+        { "token": "protonvpn", "name": "Proton VPN", "label": "freemium", "why": "VPN with a free plan and no data cap" },
+        { "token": "mullvad-browser", "label": "openSource", "why": "Browser built to make you look like every other user" },
+        { "token": "tor-browser", "label": "openSource", "why": "Browse through the Tor network to hide where you are" },
+        { "token": "cryptomator", "label": "openSource", "why": "Encrypts files before they go to any cloud drive" },
+        { "token": "veracrypt", "name": "VeraCrypt", "label": "openSource", "why": "Encrypted disks and containers for sensitive files" },
+        { "token": "signal", "label": "openSource", "why": "Messages and calls that only you and they can read" }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Mac power tools",
+      "audience": "People who want windows, keys and the menu bar their way.",
+      "featured": "raycast",
+      "apps": [
+        { "token": "raycast", "label": "freemium", "why": "Launcher with extensions, clipboard and snippets" },
+        { "token": "cleanshot", "name": "CleanShot", "label": "paid", "why": "Screenshots and screen recordings with markup and cloud links" },
+        { "token": "shottr", "label": "freemium", "why": "Screenshots with markup; can copy text out of images" },
+        { "token": "alfred", "label": "freemium", "why": "Launcher and workflows; the Powerpack is a one-time buy" },
+        { "token": "rectangle", "label": "openSource", "why": "Move and resize windows with keyboard shortcuts" },
+        { "token": "amethyst", "label": "openSource", "why": "Arranges your windows side by side automatically" },
+        { "token": "alt-tab", "name": "AltTab", "label": "openSource", "why": "Switch between windows, not just apps, like Windows" },
+        { "token": "jordanbaird-ice", "name": "Ice", "label": "openSource", "why": "Hide menu bar icons you do not need to see" },
+        { "token": "stats", "label": "openSource", "why": "CPU, memory, disk and network in the menu bar" },
+        { "token": "maccy", "label": "openSource", "why": "Clipboard history you search from the keyboard" },
+        { "token": "karabiner-elements", "label": "openSource", "why": "Remap any key, like Caps Lock to Escape" },
+        { "token": "bettertouchtool", "name": "BetterTouchTool", "label": "paid", "why": "Custom gestures, shortcuts and window snapping" },
+        { "token": "monitorcontrol", "name": "MonitorControl", "label": "openSource", "why": "Change an external display's brightness from the Mac" },
+        { "token": "betterdisplay", "name": "BetterDisplay", "label": "freemium", "why": "Sharper scaling and more settings for any display" },
+        { "token": "aldente", "name": "AlDente", "label": "freemium", "why": "Charge the battery only to a limit to slow its aging" }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI apps",
+      "audience": "People who want AI chat, coding help or local models.",
+      "featured": "claude",
+      "apps": [
+        { "token": "claude", "label": "freemium", "why": "Anthropic's assistant for writing, analysis and code" },
+        { "token": "chatgpt", "name": "ChatGPT", "label": "freemium", "why": "OpenAI's assistant, opens with a keyboard shortcut" },
+        { "token": "ollama-app", "name": "Ollama", "label": "openSource", "why": "Run AI models on your own Mac, offline and private" },
+        { "token": "lm-studio", "name": "LM Studio", "label": "free", "why": "Find, download and chat with AI models on your Mac" },
+        { "token": "jan", "label": "openSource", "why": "Private chat app for AI models on your Mac or online" },
+        { "token": "gpt4all", "name": "GPT4All", "label": "openSource", "why": "Chat with AI models on your Mac about your own files" },
+        { "token": "perplexity", "label": "freemium", "why": "Answers questions with sources you can check" },
+        { "token": "claude-code", "label": "subscription", "why": "Coding agent in your terminal; needs a Claude plan or API key" },
+        { "token": "codex", "label": "openSource", "why": "OpenAI's coding agent for the terminal" },
+        { "token": "macwhisper", "name": "MacWhisper", "label": "freemium", "why": "Transcribe recordings on your Mac, privately" },
+        { "token": "superwhisper", "label": "freemium", "why": "Dictate into any app and have it cleaned up" },
+        { "token": "diffusionbee", "name": "DiffusionBee", "label": "openSource", "why": "Make images from a text prompt, offline on your Mac" },
+        { "token": "open-webui", "name": "Open WebUI", "label": "openSource", "why": "Chat in your browser with models running on your Mac" }
+      ]
+    }
+      ]
+}

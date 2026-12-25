@@ -1,0 +1,78 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { render, type CollectionEntry } from "astro:content";
+import Page from "../components/Page.astro";
+import Prose from "../components/Prose.astro";
+import HomeFooter from "../components/HomeFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Document from "../layouts/Document.astro";
+import { dateStamp, formatDate } from "../format";
+import { localeByCode } from "../i18n/locales";
+import { fill, uiFor } from "../i18n/ui";
+import { SITE_URL } from "../site";
+
+interface Props {
+  folder: CollectionEntry<"folders">;
+}
+
+const { folder } = Astro.props;
+const { Content } = await render(folder);
+const { title, description, date, updated, path, safe, comesBack, lightmac, measured } = folder.data;
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const labels = ui.folderLabels;
+const site = Astro.site ?? SITE_URL;
+const url = new URL(Astro.url.pathname, site).href;
+const team = {
+  "@type": "Organization",
+  name: "The LightMac team",
+  url: new URL(getRelativeLocaleUrl(info.code, "about"), site).href,
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: dateStamp(date),
+  dateModified: dateStamp(updated ?? date),
+  author: team,
+  publisher: { "@type": "Organization", name: "LightMac", url: site.href },
+  mainEntityOfPage: url,
+  inLanguage: info.code,
+};
+---
+
+<Document title={title} description={description} type="article">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <SiteHeader />
+  <Page>
+    <article class="article">
+      <a class="article-up" href={getRelativeLocaleUrl(info.code, "folders")}>{ui.foldersIndex.title}</a>
+      <h1>{title}</h1>
+      <p class="meta">
+        {ui.byline.by} <a class="text-link" href={getRelativeLocaleUrl(info.code, "about")}>{ui.byline.team}</a>.{" "}
+        <time datetime={dateStamp(date)}>{formatDate(date, info.code)}</time>{
+          updated && updated.valueOf() !== date.valueOf() && (
+            <>
+              . {ui.byline.updated} <time datetime={dateStamp(updated)}>{formatDate(updated, info.code)}</time>
+            </>
+          )
+        }.
+      </p>
+      <p class="dek">{description}</p>
+      <Prose>
+        <table aria-label={fill(labels.glance, { path })}>
+          <tbody>
+            <tr><th scope="row">{labels.path}</th><td><code>{path}</code></td></tr>
+            <tr><th scope="row">{labels.safe}</th><td>{safe}</td></tr>
+            <tr><th scope="row">{labels.comesBack}</th><td>{comesBack}</td></tr>
+            {measured && <tr><th scope="row">{labels.measured}</th><td>{measured}</td></tr>}
+            <tr><th scope="row">{labels.lightmac}</th><td>{lightmac}</td></tr>
+          </tbody>
+        </table>
+        <Content />
+      </Prose>
+    </article>
+  </Page>
+  <HomeFooter />
+</Document>

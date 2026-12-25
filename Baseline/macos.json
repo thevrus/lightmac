@@ -1,0 +1,83 @@
+{
+  "about": [
+    "What a clean macOS has in ~, ~/Library and /Library. Anything beyond this needs an owner (docs/v1.md).",
+    "How it was built:",
+    "1. /System/Library/User Template/ (Non_localized and English.lproj), which every new account is copied from:",
+    "   ~: Desktop Documents Downloads Library Movies Music Pictures Public .CFUserTextEncoding;",
+    "   ~/Library: Compositions Favorites FontCollections Input Methods Preferences.",
+    "2. Folders macOS 15, 26 and 27 create at first login or on first use of a built-in app, checked by hand",
+    "   against fresh accounts and the folders' owners (Apple daemons, frameworks, built-in apps).",
+    "3. /Library: the top-level folders a clean install ships (Apple installer receipts, no third-party software).",
+    "Names are exact, or fnmatch patterns (com.apple.*). A folder in `containers` is never a finding itself:",
+    "its entries are checked one by one (D's orphans cover per-app folders in ~/Library and /Library).",
+    "`kept` is never reported whatever else says: documents, photos, keys, keychains, cloud folders, mail,",
+    "credentials and wallets. A folder that holds a kept path is split around it; a folder that holds a file",
+    "matching `keptSuffixes` or `keptNames` (a key, a wallet, a credentials file) is split around that file.",
+    "A .pem or .key file counts only when it holds a private key.",
+    "Not checked against a fresh account on this Mac (none of them exist here), taken from Apple's documented",
+    "~/Library layout: Saved Application State, KeyBindings, Scripts, Dictionaries, SyncedPreferences, MobileDevice."
+  ],
+  "macos": ["15", "26", "27"],
+  "home": [
+    "Desktop", "Documents", "Downloads", "Library", "Movies", "Music", "Pictures", "Public", "Applications",
+    ".CFUserTextEncoding", ".DS_Store", ".Trash", ".localized", ".cups",
+    ".zsh_history", ".zsh_sessions", ".bash_history", ".bash_sessions", ".sh_history", ".lesshst",
+    ".Xauthority", ".hushlogin"
+  ],
+  "homeLibrary": [
+    "Accessibility", "Accounts", "AppleMediaServices", "Application Scripts", "Application Support", "Assistant",
+    "Assistants", "Audio", "Autosave Information", "Biome", "Caches", "Calendars", "CallServices", "CloudStorage",
+    "ColorPickers", "ColorSync", "Colors", "Compositions", "Contacts", "ContainerManager", "Containers", "Cookies",
+    "CoreFollowUp", "Daemon Containers", "DataDeliveryServices", "DoNotDisturb", "DuetExpertCenter", "Favorites",
+    "Finance", "FinanceBackup", "FontCollections", "Fonts", "FrontBoard", "GameKit", "Group Containers",
+    "HTTPStorages", "HomeKit", "IdentityServices", "Input Methods", "IntelligencePlatform", "Intents",
+    "Internet Plug-Ins", "Keyboard", "Keyboard Layouts", "KeyboardServices", "Keychains", "LanguageModeling",
+    "LaunchAgents", "LockdownMode", "Logs", "Mail", "Maps", "MediaAnalysis", "Messages", "Metadata",
+    "Mobile Documents", "News", "PPM", "Passes", "PersonalizationPortrait", "Photos", "PreferencePanes",
+    "Preferences", "Printers", "PrivateCloudCompute", "Reminders", "ResponseKit", "Safari", "SafariSafeBrowsing",
+    "Saved Application State", "KeyBindings", "Scripts", "Dictionaries", "SyncedPreferences", "MobileDevice",
+    "Screen Savers", "Services", "Sharing", "Shortcuts", "Sounds", "Spelling", "Spotlight", "StatusKit", "Stickers",
+    "Suggestions", "Translation", "Trial", "UnifiedAssetFramework", "VoiceTrigger", "Weather", "WebKit",
+    "homeenergyd", "studentd", "com.apple.*", ".localized", ".DS_Store"
+  ],
+  "library": [
+    ".localized", ".DS_Store", "AppStore", "Apple", "Application Support", "Audio", "AutoBugCapture", "Bluetooth",
+    "Caches", "Catacomb", "ColorPickers", "ColorSync", "Components", "Compositions", "Contextual Menu Items",
+    "CoreAnalytics", "CoreMediaIO", "Documentation", "DriverExtensions", "Extensions", "Filesystems", "Fonts",
+    "Frameworks", "GPUBundles", "Graphics", "Image Capture", "Input Methods", "InstallerSandboxes",
+    "Internet Plug-Ins", "Java", "KernelCollections", "Keyboard Layouts", "Keychains", "LaunchAgents",
+    "LaunchDaemons", "Logs", "Managed Preferences", "Modem Scripts", "OSAnalytics", "OpenDirectory", "Perl",
+    "PreferencePanes", "Preferences", "Printers", "PrivilegedHelperTools", "QuickLook", "Receipts", "Ruby",
+    "Sandbox", "Screen Savers", "ScriptingAdditions", "Scripts", "Security", "Speech", "StagedDriverExtensions",
+    "StagedExtensions", "StartupItems", "SystemExtensions", "SystemMigration", "SystemProfiler", "Trial",
+    "Updates", "User Pictures", "User Template", "Video", "WebServer"
+  ],
+  "containers": ["~/.config", "~/.cache", "~/.local/share", "~/.local/state"],
+  "kept": [
+    "~/Desktop", "~/Documents", "~/Downloads", "~/Movies", "~/Music", "~/Pictures", "~/Public",
+    "~/Library/Keychains", "~/Library/Mobile Documents", "~/Library/CloudStorage", "~/Library/Mail",
+    "~/Library/Messages", "~/Library/Photos", "~/Library/Safari", "~/Library/Contacts", "~/Library/Calendars",
+    "~/Library/Application Support/AddressBook", "~/Library/Application Support/MobileSync",
+    "~/Library/Application Support/Google/Chrome", "~/Library/Application Support/Firefox",
+    "~/Library/Application Support/BraveSoftware", "~/Library/Application Support/Microsoft Edge",
+    "~/Library/Application Support/Arc",
+    "~/.ssh", "~/.gnupg", "~/.password-store", "~/.aws", "~/.azure", "~/.kube", "~/.netrc", "~/.git-credentials",
+    "~/.npmrc", "~/.pypirc", "~/.gitconfig", "~/.config/gh", "~/.config/gcloud", "~/.config/git",
+    "~/.docker/config.json", "/Library/Keychains",
+    "~/.pgpass", "~/.my.cnf", "~/.vault-token", "~/.wakatime.cfg", "~/.terraformrc",
+    "~/.terraform.d/credentials.tfrc.json", "~/.config/sops", "~/.config/age", "~/.age", "~/.config/rclone",
+    "~/.config/op", "~/.op", "~/.config/1Password", "~/.electrum", "~/.bitcoin", "~/.ethereum", "~/.config/solana",
+    "~/.monero", "~/Library/Application Support/Electrum", "~/Library/Application Support/Bitcoin",
+    "~/Library/Application Support/Ethereum", "~/Library/Application Support/1Password",
+    "~/Library/Group Containers/2BUA8C4S2C.com.1password"
+  ],
+  "keptSuffixes": [
+    ".photoslibrary", ".musiclibrary", ".tvlibrary", ".imovielibrary", ".fcpbundle", ".photolibrary",
+    ".keychain", ".keychain-db", ".kdbx", ".pem", ".key", ".p12", ".pfx", ".jks", ".keystore", ".wallet"
+  ],
+  "keptNames": [
+    "*credential*", "*creds.json", "auth.json", ".vault-token", "*.tfrc.json", "wallet.dat", "id_rsa", "id_dsa",
+    "id_ecdsa", "id_ed25519", "token.json", "tokens.json", "access_token*", "keys.txt", ".netrc", ".pgpass",
+    ".env*", "*secret*", "*.keyring", "gradle.properties", "settings.xml", "credentials*", "*.token"
+  ]
+}

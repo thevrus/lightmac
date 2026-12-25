@@ -1,0 +1,7 @@
+---
+import { splitTitle } from "../i18n/titles";
+
+const [first, second] = splitTitle(Astro.props.text as string);
+---
+
+{first}{second && <span class="turn">{second}</span>}

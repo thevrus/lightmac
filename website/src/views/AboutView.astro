@@ -1,0 +1,43 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import TextPage from "../components/TextPage.astro";
+import Document from "../layouts/Document.astro";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+import { SITE_URL } from "../site";
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const about = ui.about;
+
+const site = Astro.site ?? SITE_URL;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "LightMac",
+  alternateName: "The LightMac team",
+  url: site.href,
+  description: about.description,
+  inLanguage: info.code,
+};
+---
+
+<Document title={`${about.title} · LightMac`} description={about.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <TextPage title={about.title} lede={about.lede}>
+    <h2>{about.whoTitle}</h2>
+    {about.whoParas.map((para) => <p>{para}</p>)}
+
+    <h2>{about.checkTitle}</h2>
+    <ul>
+      {about.checkItems.map((item) => <li>{item}</li>)}
+    </ul>
+    <p>{about.checkNote}</p>
+
+    <h2>{about.notTitle}</h2>
+    <p>
+      {about.notBefore}{" "}
+      <a href={getRelativeLocaleUrl(info.code, "articles/a-full-disk-is-only-one-reason-a-mac-is-slow")}>{about.notLink}</a>{about.notAfter}
+    </p>
+  </TextPage>
+</Document>

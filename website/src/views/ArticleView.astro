@@ -1,0 +1,89 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { render, type CollectionEntry } from "astro:content";
+import ArticleDrawing from "../components/ArticleDrawing.astro";
+import HomeFooter from "../components/HomeFooter.astro";
+import Page from "../components/Page.astro";
+import Prose from "../components/Prose.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Document from "../layouts/Document.astro";
+import { dateStamp, formatDate } from "../format";
+import { localeByCode } from "../i18n/locales";
+import { entryLocale } from "../i18n/paths";
+import { uiFor } from "../i18n/ui";
+import { SITE_URL } from "../site";
+
+interface Props {
+  article: CollectionEntry<"articles">;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, description, date, updated } = article.data;
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const site = Astro.site ?? SITE_URL;
+const url = new URL(Astro.url.pathname, site).href;
+const slug = entryLocale(article.id).slug;
+const image = `/og/${slug}.png`;
+const indexUrl = new URL(getRelativeLocaleUrl(info.code, "articles"), site).href;
+const team = {
+  "@type": "Organization",
+  name: "The LightMac team",
+  url: new URL(getRelativeLocaleUrl(info.code, "about"), site).href,
+};
+const articleLd = {
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, site).href,
+  // Search engines ask for a time and zone; the files hold only the day.
+  datePublished: `${dateStamp(date)}T00:00:00Z`,
+  dateModified: `${dateStamp(updated ?? date)}T00:00:00Z`,
+  author: team,
+  publisher: { "@type": "Organization", name: "LightMac", url: site.href, logo: new URL("/icon-512.png", site).href },
+  mainEntityOfPage: url,
+  inLanguage: info.code,
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    articleLd,
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: ui.articlesIndex.title, item: indexUrl },
+        { "@type": "ListItem", position: 2, name: title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+{/* No " · LightMac" here: search engines show the site name themselves, and it pushed titles past what they display. */}
+<Document title={title} description={description} type="article" image={image}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <SiteHeader />
+  <Page>
+    <article class="article">
+      <a class="article-up" href={getRelativeLocaleUrl(info.code, "articles")}>{ui.articlesIndex.title}</a>
+      <h1>{title}</h1>
+      <p class="meta">
+        {ui.byline.by} <a class="text-link" href={getRelativeLocaleUrl(info.code, "about")}>{ui.byline.team}</a>.{" "}
+        <time datetime={dateStamp(date)}>{formatDate(date, info.code)}</time>{
+          updated && updated.valueOf() !== date.valueOf() && (
+            <>
+              . {ui.byline.updated} <time datetime={dateStamp(updated)}>{formatDate(updated, info.code)}</time>
+            </>
+          )
+        }.
+      </p>
+      <ArticleDrawing slug={slug} />
+      <Prose>
+        <Content />
+      </Prose>
+    </article>
+  </Page>
+  {/* The home page's last screen closes the article: the call to download, in the home page's own words. */}
+  <HomeFooter />
+</Document>

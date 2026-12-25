@@ -1,0 +1,13 @@
+---
+import "../styles/drawings.css";
+import { FRAME, articleDrawing } from "../drawings/articles";
+
+/** An article's drawing. It says nothing the title does not, so screen readers skip it. */
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<svg class="drawing" viewBox={`0 0 ${FRAME.width} ${FRAME.height}`} aria-hidden="true" set:html={articleDrawing(slug)} />

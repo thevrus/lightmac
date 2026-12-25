@@ -1,0 +1,47 @@
+# clmfm's own cache rules: the safe part of caches whose imported rule takes the whole folder.
+# Rules/poo is imported as it is; additions live here.
+#
+# Coursier and PDM keep installed tools inside their cache folder (`jvm/`, `arc/`, `packages/`).
+# KeepSafe holds any item that contains those for review; these rules offer the rest.
+
+[[rule]]
+id = "clmfm.coursier.downloads"
+name = "Coursier downloads"
+bucket = "caches"
+group = "JVM"
+kind = "path"
+tags = ["jvm", "scala", "package-cache"]
+stacks = ["scala", "jvm"]
+# Not `jvm/` (JDKs `cs java` installed) or `arc/` (unpacked archives): JAVA_HOME may point there.
+paths = ["~/Library/Caches/Coursier/v1", "~/.cache/coursier/v1"]
+cost = "redownload"
+rebuild = "Fetched again by the next sbt, mill or coursier run"
+warm_days = 30
+description = "Libraries Coursier downloaded for sbt, mill and scala-cli. The JDKs it installed are not included."
+
+[rule.verification]
+evidence = "Coursier's cache docs give ~/Library/Caches/Coursier/v1 as the macOS cache; files there are fetched again on the next resolve. JDKs from `cs java` sit outside v1, so this rule does not reach them."
+checked = "2026-12-11"
+reference = "https://get-coursier.io/docs/cache"
+
+[[rule]]
+id = "clmfm.pdm.caches"
+name = "PDM caches"
+bucket = "caches"
+group = "Python"
+kind = "path"
+tags = ["python", "pdm", "package-cache"]
+stacks = ["python"]
+paths = ["~/Library/Caches/pdm", "~/.cache/pdm"]
+each = true
+# With PDM's install cache on, environments link into `packages/`.
+exclude = ["packages"]
+cost = "redownload"
+rebuild = "Refilled by the next pdm install"
+warm_days = 30
+description = "PDM's download, wheel and metadata caches. Its install cache (packages), which environments link to, is not included."
+
+[rule.verification]
+evidence = "PDM's docs say installs cached under cache_dir/packages are linked into projects and that deleting them by hand may break those projects. That is why packages is excluded and only the rest of the cache is offered."
+checked = "2026-12-11"
+reference = "https://pdm-project.org/latest/usage/config/"

@@ -1,0 +1,75 @@
+# clmfm's own rules for VS Code-family editors (Sources/CleanKit/Providers/EditorProviders.swift). The imported
+# `editor.workspace-storage` lists every project's state at review; the first rule here names, path by path, only the
+# ones whose project is gone, so those win (`Scanner.dedupe`). The imported `editor.extensions` runs a shell program LightMac
+# does not run; the second rule reads the editor's own lists instead. Both set their tier here, not in the provider, so an
+# open editor still holds what they find.
+
+[[rule]]
+id = "clmfm.editor.workspaces-of-deleted-projects"
+name = "Editor state of deleted projects"
+bucket = "ai"
+group = "Editors"
+kind = "provider"
+provider = "editor-workspaces"
+params.path = [
+  "~/Library/Application Support/Code/User/workspaceStorage",
+  "~/Library/Application Support/Code - Insiders/User/workspaceStorage",
+  "~/Library/Application Support/VSCodium/User/workspaceStorage",
+  "~/Library/Application Support/Positron/User/workspaceStorage",
+  "~/Library/Application Support/Cursor/User/workspaceStorage",
+  "~/Library/Application Support/Windsurf/User/workspaceStorage",
+  "~/Library/Application Support/Kiro/User/workspaceStorage",
+  "~/Library/Application Support/Trae/User/workspaceStorage",
+  "~/Library/Application Support/Antigravity/User/workspaceStorage",
+]
+# These keep AI chats inside the workspace's database, where they cannot be told apart: their folders wait for you.
+params.chats_in_database = [
+  "~/Library/Application Support/Cursor/User/workspaceStorage",
+  "~/Library/Application Support/Windsurf/User/workspaceStorage",
+  "~/Library/Application Support/Kiro/User/workspaceStorage",
+  "~/Library/Application Support/Trae/User/workspaceStorage",
+  "~/Library/Application Support/Antigravity/User/workspaceStorage",
+]
+tier = "cold"
+cost = "none"
+running_apps = ["Code", "Code - Insiders", "VSCodium", "Positron", "Cursor", "Windsurf", "Kiro", "Trae", "Antigravity", "Electron"]
+tags = ["editor", "vscode", "orphans"]
+stacks = ["vscode"]
+description = "What a VS Code-family editor saved for a project (open tabs, layout) after that project's folder was deleted or moved. Ones with AI chats wait for you."
+
+[[rule]]
+id = "clmfm.editor.old-extension-versions"
+name = "Old editor extension versions"
+bucket = "ai"
+group = "Editors"
+kind = "provider"
+provider = "editor-extensions"
+params.path = [
+  "~/.vscode/extensions",
+  "~/.vscode-insiders/extensions",
+  "~/.vscode-oss/extensions",
+  "~/.positron/extensions",
+  "~/.cursor/extensions",
+  "~/.windsurf/extensions",
+  "~/.kiro/extensions",
+  "~/.trae/extensions",
+  "~/.antigravity/extensions",
+]
+# Each editor's other profiles, in the same order: a profile may load an older version than the default one.
+params.profiles = [
+  "~/Library/Application Support/Code/User/profiles",
+  "~/Library/Application Support/Code - Insiders/User/profiles",
+  "~/Library/Application Support/VSCodium/User/profiles",
+  "~/Library/Application Support/Positron/User/profiles",
+  "~/Library/Application Support/Cursor/User/profiles",
+  "~/Library/Application Support/Windsurf/User/profiles",
+  "~/Library/Application Support/Kiro/User/profiles",
+  "~/Library/Application Support/Trae/User/profiles",
+  "~/Library/Application Support/Antigravity/User/profiles",
+]
+tier = "junk"
+cost = "none"
+running_apps = ["Code", "Code - Insiders", "VSCodium", "Positron", "Cursor", "Windsurf", "Kiro", "Trae", "Antigravity", "Electron"]
+tags = ["editor", "vscode", "extensions", "old-versions"]
+stacks = ["vscode"]
+description = "Extension versions a VS Code-family editor no longer loads: a newer version replaced them, or the editor marked them for removal."

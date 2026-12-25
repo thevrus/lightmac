@@ -1,0 +1,100 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import "../styles/global.css";
+import "../styles/home.css";
+import "../styles/articles.css";
+import alloLatin from "../fonts/allo-latin.woff2?url";
+import alloCyrillic from "../fonts/allo-cyrillic.woff2?url";
+import { LANG_STORAGE_KEY, LOCALES, localeByCode } from "../i18n/locales";
+import { routeFromPathname, routeLocales } from "../i18n/paths";
+import { uiFor } from "../i18n/ui";
+import { SITE_URL } from "../site";
+
+/*
+  Shell only. Pages compose SiteHeader, Page, and HomeFooter: one header, one white design, one container on every page
+  (owner, 2026-12-23). Color, type, and space live in src/styles/: global.css, home.css (tokens), articles.css (text pages).
+  The language comes from the URL (Astro.currentLocale); hreflang alternates cover every locale
+  that has the page, plus x-default to English, for the same route.
+*/
+
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  /** The share image, from the site root. The default shows the app. */
+  image?: string;
+}
+
+const { title, description, type = "website", image = "/og.png" } = Astro.props;
+const site = Astro.site ?? SITE_URL;
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL(image, site).href;
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const fonts = info.path === "uk" ? [alloLatin, alloCyrillic] : [alloLatin];
+const route = routeFromPathname(Astro.url.pathname);
+const isHome = route === "";
+const locales = await routeLocales(route);
+const alternates = locales.map((l) => ({
+  code: l.code,
+  href: new URL(getRelativeLocaleUrl(l.code, route), site).href,
+}));
+const xDefault = new URL(getRelativeLocaleUrl("en", route), site).href;
+---
+
+<!doctype html>
+<html lang={info.code}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    {/* functions/index.ts sent this visitor here by browser language (#auto): a saved pick wins. */}
+    {isHome && (
+      <script is:inline define:vars={{ paths: LOCALES.map((l) => l.path), here: info.path, storageKey: LANG_STORAGE_KEY }}>
+        if (location.hash === "#auto") {
+          var saved = null;
+          try { saved = localStorage.getItem(storageKey); } catch (e) {}
+          if (saved && saved !== here && paths.indexOf(saved) !== -1) location.replace("/" + saved + "/" + location.search);
+          else history.replaceState(null, "", location.pathname + location.search);
+        }
+      </script>
+    )}
+    {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical.href} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.code} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <!-- Keep in sync with --color-canvas in src/styles/home.css -->
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="LightMac" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={image === "/og.png" ? "Every clean can be undone. LightMac, the free Mac cleaner" : title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta property="og:locale" content={info.ogLocale} />
+    {locales.filter((l) => l.path !== info.path).map((l) => (
+      <meta property="og:locale:alternate" content={l.ogLocale} />
+    ))}
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{ui.skip}</a>
+    <div class="frame">
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+# clmfm's own Xcode rules. The imported rules stay as they are; these narrow what they keep.
+
+# The imported `xcode.device-support` keeps the two newest OS versions per platform, so a Mac that saw one
+# iOS upgrade keeps both. This one keeps only the newest per platform (each `*DeviceSupport` folder is
+# one platform). An older version written within the last 60 days (`idle_days` = `warm_days`) waits for
+# you instead of going in the one-click clean. A folder whose names have no version keeps everything.
+[[rule]]
+id = "clmfm.xcode.device-support-older"
+name = "Device support older than the newest OS version"
+bucket = "xcode"
+group = "Device support"
+kind = "provider"
+provider = "versions"
+tags = ["xcode", "device-support"]
+stacks = ["xcode"]
+params.path = ["~/Library/Developer/Xcode/*DeviceSupport"]
+params.sort = "version"
+params.keep = 1
+# Counted in OS versions, not folders: two device models, or a beta and a release, of the newest version all stay.
+params.keep_distinct = true
+cost = "redownload"
+rebuild = "Copied again (slowly) when a device with that OS version connects"
+warm_days = 60
+idle_days = 60
+description = "Symbols Xcode copied from each device OS version you connected, except the newest per platform (iOS, watchOS, tvOS, visionOS, macOS)."
+
+# The part of a simulator iOS makes again by itself. The device, its apps, photos and settings stay with the imported
+# `simulator.devices`, which waits for you. Sources/CleanKit/Providers/SimulatorSystemData.swift says which folders.
+[[rule]]
+id = "clmfm.simulator.system-data"
+name = "Simulator system data"
+bucket = "xcode"
+group = "Simulators"
+kind = "provider"
+provider = "simulator-system-data"
+tags = ["xcode", "simulator"]
+stacks = ["xcode"]
+# A booted simulator, with or without Simulator.app, runs launchd_sim.
+running_apps = ["launchd_sim", "Simulator", "Xcode", "xcodebuild", "xctest", "XCTRunner"]
+cost = "redownload"
+rebuild = "The simulator makes it again the next time it starts"
+description = "System assets, logs and caches inside each simulator that is shut down. Its apps, photos and settings stay."

@@ -1,0 +1,41 @@
+---
+import SplitTitle from "./SplitTitle.astro";
+import { FRAME } from "../drawings/kit";
+import { ask, piles, store } from "../drawings/works";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+
+/*
+  What LightMac works with, in three isometric drawings (owner, 2026-12-22): AI assistants asking through the skill
+  (skills/lightmac), the app store (Install) and what AI tools keep (AI Tools). Computed when the site is built
+  (src/drawings/works.ts); the words beside them say the same, so they are hidden from screen readers.
+*/
+const t = uiFor(localeByCode(Astro.currentLocale).path).home!.works;
+// The best known of the agents that take the skill: Codex (ChatGPT's icon), Claude Code, and Grok, which reads ~/.agents/skills
+// (docs.grok.com/build/agents-window/skills, 2026-12-22). Grok's icon is from grok.com; the rest are the catalog's.
+const agents = ["chatgpt", "claude", "grok"];
+// Real icons (Catalog/icons); the first one is on its way in.
+const apps = ["spotify", "google-chrome", "slack", "notion", "whatsapp", "visual-studio-code", "figma", "obsidian", "zoom"];
+const box = `0 0 ${FRAME.width} ${FRAME.height}`;
+---
+
+<section class="home-band works" aria-labelledby="works-title">
+  <h2 id="works-title" class="band-title"><SplitTitle text={t.title} /></h2>
+  <ul class="three">
+    <li>
+      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={ask(agents)} /></div>
+      <h3>{t.agent.title}</h3>
+      <p>{t.agent.body}</p>
+    </li>
+    <li>
+      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={store(apps)} /></div>
+      <h3>{t.store.title}</h3>
+      <p>{t.store.body}</p>
+    </li>
+    <li>
+      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={piles(["ollama-app", "claude", "chatgpt"])} /></div>
+      <h3>{t.leftovers.title}</h3>
+      <p>{t.leftovers.body}</p>
+    </li>
+  </ul>
+</section>

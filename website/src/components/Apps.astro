@@ -1,0 +1,65 @@
+---
+import { APP_ICONS, COLLECTIONS, type CatalogApp as App } from "../build-data";
+import { localeByCode } from "../i18n/locales";
+import { pluralize, uiFor } from "../i18n/ui";
+
+/*
+  The app installer: the eight hand-picked sets from Catalog/collections.json (our own wording),
+  each with the real icons of its first apps. Icons: CaskFlow, MIT (Catalog/icons/LICENSE), made
+  into public/apps/*.png; app names and logos belong to their makers.
+*/
+
+// How each app writes its own name, where the token read as words would be wrong.
+const names: Record<string, string> = {
+  obs: "OBS",
+  iterm2: "iTerm2",
+  orbstack: "OrbStack",
+  "lm-studio": "LM Studio",
+  gpt4all: "GPT4All",
+  "ollama-app": "Ollama",
+  capcut: "CapCut",
+  losslesscut: "LosslessCut",
+  keepassxc: "KeePassXC",
+  lulu: "LuLu",
+  "alt-tab": "AltTab",
+  iina: "IINA",
+};
+const nameOf = (a: App) =>
+  a.name ?? names[a.token] ?? a.token.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const sets = COLLECTIONS.map((c) => {
+  const withIcon = c.apps.filter((a) => APP_ICONS.has(a.token));
+  const ordered = [
+    ...withIcon.filter((a) => a.token === c.featured),
+    ...withIcon.filter((a) => a.token !== c.featured),
+  ];
+  const words = ui.collections[c.id] ?? { title: c.title, audience: c.audience };
+  return { ...c, ...words, shown: ordered.slice(0, 5), count: c.apps.length };
+});
+---
+
+<section class="apps" id="apps" aria-labelledby="apps-title">
+  <h2 id="apps-title" class="band-title">{ui.apps.title1}<br /><span class="turn">{ui.apps.title2}</span></h2>
+  <p class="apps-dek">{ui.apps.dek}</p>
+  <ul class="apps-grid">
+    {
+      sets.map((s) => (
+        <li class="set">
+          <div class="set-icons">
+            {s.shown.map((a) => (
+              <img src={`/apps/${a.token}.png`} width="44" height="44" alt={nameOf(a)} title={nameOf(a)} loading="lazy" decoding="async" />
+            ))}
+          </div>
+          <div class="set-text">
+            <h3>{s.title}</h3>
+            <p>{s.audience}</p>
+            <p class="set-count">{s.count} {pluralize(info.code, s.count, ui.apps.countWord)}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="apps-note">{ui.apps.note}</p>
+</section>

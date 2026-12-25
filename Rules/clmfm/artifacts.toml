@@ -1,0 +1,23 @@
+# clmfm's own artifact rules: project build folders that the imported rules do not name.
+# Rules/poo is imported as it is; additions live here.
+
+[[rule]]
+id = "clmfm.xcode.derived-data-folder"
+name = "DerivedData folder in a project"
+bucket = "xcode"
+group = "DerivedData in projects"
+kind = "artifact"
+tags = ["xcode", "swift", "build-output"]
+stacks = ["xcode", "swift"]
+names = ["DerivedData"]
+children_any = ["Build", "Logs", "Index.noindex", "ModuleCache.noindex", "info.plist"]
+children_none = [".git", "*.xcodeproj", "*.xcworkspace", "Package.swift"]
+cost = "rebuild"
+rebuild = "Build in Xcode or xcodebuild"
+warm_days = 14
+description = "A folder named DerivedData inside a project or worktree: Xcode build products, indexes and logs."
+source = "upstream:purge_shared.sh:48"
+
+[rule.verification]
+evidence = "xcodebuild(1): -derivedDataPath overrides the folder used for derived data, which is how a DerivedData folder ends up inside a project. Upstream's purge removes such folders too. Its contents are build output that the next build writes again."
+checked = "2026-12-11"

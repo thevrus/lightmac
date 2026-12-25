@@ -1,0 +1,27 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import DownloadButton from "./DownloadButton.astro";
+import LanguageMenu from "./LanguageMenu.astro";
+import Mascot from "./Mascot.astro";
+import { localeByCode } from "../i18n/locales";
+import { routeFromPathname } from "../i18n/paths";
+import { uiFor } from "../i18n/ui";
+
+// The same on every page: the logo home, the language switcher, and Download. Page links live in the footer.
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const isHome = routeFromPathname(Astro.url.pathname) === "";
+---
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="nav-link wordmark" href={getRelativeLocaleUrl(info.code)} aria-current={isHome ? "page" : undefined}>
+      <Mascot size={36} class="wordmark-mark" />
+      LightMac
+    </a>
+    <div class="nav-actions">
+      <LanguageMenu />
+      <DownloadButton small class="nav-download" />
+    </div>
+  </nav>
+</header>

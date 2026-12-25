@@ -1,0 +1,11 @@
+---
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+---
+
+<main id="content" class:list={["page", { home }]}>
+  <slot />
+</main>

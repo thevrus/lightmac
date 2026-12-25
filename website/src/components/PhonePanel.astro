@@ -1,0 +1,190 @@
+---
+import { stamped } from "../stamped";
+
+/*
+  System Data and Uninstall at a phone's own size. The Mac window is too wide for a phone: whole, its words are 4px;
+  cropped, the sizes and the ticks fall off. Wider than tall, like the window. The sizes and icons are those of the captures (public/app).
+  Wider screens show the film instead (FeatureFilm.astro).
+*/
+interface Props {
+  shot: "space" | "apps";
+  alt: string;
+}
+const { shot, alt } = Astro.props;
+const capture = stamped(`/app/${shot}.webp`);
+/** `y`: the icon's top in the 2360 × 1520 capture. `tint`: the capture's own colour behind the icon, so no square shows. */
+const parts = [
+  { name: "AI models", size: "50 GB", y: 551, tint: "#f4e7fe" },
+  { name: "Xcode", size: "41 GB", y: 677, tint: "#eef2e8" },
+  { name: "Docker", size: "38 GB", y: 803, tint: "#e7f1f9" },
+  { name: "App caches", size: "12 GB", y: 929, tint: "#fde7ef" },
+];
+const apps = [
+  { name: "Xcode", size: "12.4 GB", y: 316 },
+  { name: "Slack", size: "512 MB", y: 576 },
+  { name: "Firefox", size: "412 MB", y: 706, picked: true },
+  { name: "Raycast", size: "268 MB", y: 836 },
+];
+---
+
+<div class="phone-panel" role="img" aria-label={alt}>
+  {
+    shot === "space" ? (
+      <>
+        <p class="panel-title">141 GB here can be freed</p>
+        <div class="panel-bar" />
+        <div class="panel-parts">
+          {parts.map((x) => (
+            <div class="panel-part" style={`--tint:${x.tint}`}>
+              <svg viewBox={`516 ${x.y} 40 40`}><image href={capture} width="2360" height="1520" /></svg>
+              <span class="panel-name">{x.size}<small>{x.name}</small></span>
+            </div>
+          ))}
+        </div>
+      </>
+    ) : (
+      <>
+        <div class="panel-apps">
+          {apps.map((x) => (
+            <div class:list={["panel-app", x.picked && "is-picked"]}>
+              <svg viewBox={`495 ${x.y} 66 66`}><image href={capture} width="2360" height="1520" /></svg>
+              <span class="panel-name">{x.name}<small>{x.size}</small></span>
+              <svg class="panel-tick" viewBox="0 0 20 20">
+                <rect x="1" y="1" width="18" height="18" rx="5" />
+                {x.picked && <path d="M5.8 10.4l2.9 3 5.4-7" />}
+              </svg>
+            </div>
+          ))}
+        </div>
+        <div class="panel-foot">
+          <span>1 app, 1.4 GB</span>
+          <span class="panel-go">Uninstall</span>
+        </div>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .phone-panel {
+    display: none;
+  }
+
+  @media (max-width: 599px) {
+    .phone-panel {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      background: #f7f7f8;
+      color: #1d1d1f;
+      font: 600 1rem/1.25 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phone-panel .panel-title {
+      max-width: none;
+      padding: 0;
+      color: #1d1d1f;
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    /* The disk: 433 of 494 GB used. */
+    .panel-bar {
+      height: 1.125rem;
+      background: linear-gradient(90deg, #165dfc 87.6%, #dedee1 0);
+      mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px);
+    }
+
+    .panel-parts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .panel-part {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.75rem;
+      border-radius: 0.625rem;
+      background: var(--tint);
+    }
+
+    .panel-part svg {
+      flex: none;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .panel-name small {
+      display: block;
+      color: #5a5a5f;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .panel-apps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .panel-app {
+      display: grid;
+      justify-items: center;
+      gap: 0.375rem;
+      padding-block: 0.625rem;
+      border-radius: 0.625rem;
+      text-align: center;
+    }
+
+    .panel-app.is-picked {
+      background: #efefef;
+    }
+
+    .panel-app > svg:first-child {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+
+    .panel-tick {
+      width: 1.125rem;
+      height: 1.125rem;
+      fill: none;
+      stroke: #8a8a8a;
+      stroke-width: 1.5;
+    }
+
+    .is-picked .panel-tick rect {
+      fill: #165dfc;
+      stroke: #165dfc;
+    }
+
+    .panel-tick path {
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 0.625rem;
+      font-weight: 500;
+    }
+
+    .panel-go {
+      padding: 0.625rem 1.25rem;
+      border-radius: 999px;
+      background: #1d1d1f;
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+</style>

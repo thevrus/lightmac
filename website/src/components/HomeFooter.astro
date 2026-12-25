@@ -1,0 +1,51 @@
+---
+import Mascot from "./Mascot.astro";
+import SplitTitle from "./SplitTitle.astro";
+import DownloadButton from "./DownloadButton.astro";
+import FinePrint from "./FinePrint.astro";
+import PathField from "./PathField.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { localeByCode } from "../i18n/locales";
+import { routeFromPathname } from "../i18n/paths";
+import { uiFor } from "../i18n/ui";
+import { BREW_COMMAND, DOWNLOAD_URL, NOTARIZED, REPO_PUBLIC, REPO_URL } from "../site";
+
+/*
+  Every page's last screen: one big line, Download, and the links. Behind it, faint, are real paths LightMac cleans
+  (PathField.astro), so the texture is the product, not filler. They are gone when they reach the mascot.
+*/
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+// Only what a visitor needs at the very end (owner, 2026-12-23). The rest is linked where it is talked about; who owns the
+// app icons and the licence are on Terms. Privacy and Terms join these once the owner's legal name and address are filled in.
+const links = [
+  { href: getRelativeLocaleUrl(info.code, "articles"), label: ui.homeFooter.linkArticles },
+  { href: getRelativeLocaleUrl(info.code, "about"), label: ui.homeFooter.linkAbout },
+  ...(REPO_PUBLIC ? [{ href: REPO_URL, label: "GitHub" }] : []),
+];
+// The legal pages link each other. They are English-only until translated.
+if (["privacy", "terms", "cookies"].includes(routeFromPathname(Astro.url.pathname))) {
+  links.push(
+    { href: "/en/privacy/", label: ui.footer.privacy },
+    { href: "/en/terms/", label: ui.footer.terms },
+    { href: "/en/cookies/", label: ui.footer.cookies },
+  );
+}
+---
+
+<footer class="home-footer">
+  <PathField />
+  <div class="home-footer-copy">
+    <Mascot size={150} lively />
+    <h2 class="footer-line"><SplitTitle text={ui.homeFooter.line} /></h2>
+    <DownloadButton />
+    {REPO_PUBLIC && DOWNLOAD_URL && NOTARIZED && <code class="brew-command">{BREW_COMMAND}</code>}
+    <FinePrint />
+    {DOWNLOAD_URL && !NOTARIZED && <p class="hero-fine first-open">{ui.firstOpen}</p>}
+  </div>
+  <nav class="home-footer-nav" aria-label="More">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <span>© 2026 LightMac</span>
+  </nav>
+</footer>

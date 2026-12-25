@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>ja</string>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>LightMac</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.lightmac.LightMac</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>LightMac</string>
+	<key>CFBundleDisplayName</key>
+	<string>LightMac</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<!-- make-release.sh replaces both version strings. Sparkle compares CFBundleVersion. -->
+	<key>CFBundleShortVersionString</key>
+	<string>0.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>0.0.0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<!-- Empty Trash asks Finder through osascript. Without this string macOS refuses Apple Events silently, with no prompt. -->
+	<key>NSAppleEventsUsageDescription</key>
+	<string>LightMac asks Finder to empty the Trash, the same way Finder’s own Empty Trash does.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<!-- The only update feed. HTTPS, GitHub Releases. generate_appcast names the file from this URL. -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/thevrus/lightmac/releases/latest/download/appcast.xml</string>
+	<!-- The public half of the update key. The private half stays in the login Keychain. -->
+	<key>SUPublicEDKey</key>
+	<string>asQY/g4bqi8QoL8O3CQuX5CsaSb1TgrMb6nuIacY3qI=</string>
+	<!-- On by default, once a day. The Settings toggle can turn checks off. -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<!-- Never download or install without the Install and relaunch click. -->
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
+	<key>SUShowReleaseNotes</key>
+	<true/>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
+</dict>
+</plist>

@@ -1,0 +1,212 @@
+# Ported paths, GPL-3.0. NOTICE names the project they come from, SOURCE_COMMIT the commit.
+# Checked against upstream's main at 52eef2b, whose lib/clean/*.sh is identical to that commit.
+# These are the targets the first port missed: paths upstream builds at run time, plus ~/.lesshst.
+# `source` names the upstream file and line.
+# Written by hand. Stricter than upstream: what may hold offline data, history or a download someone can
+# still resume is `review`; upstream's 7-day log age is `min_age_days`.
+
+# Logs and crash dumps: nothing to rebuild once they are a week old.
+
+[[rule]]
+id = "ported.parity.cursor-agent-worker-logs"
+name = "Cursor Agent worker logs"
+bucket = "junk"
+group = "Logs"
+kind = "path"
+tags = ["ported", "logs"]
+paths = ["~/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-agent-worker/cursor-agent-worker-*.log"]
+cost = "none"
+min_age_days = 7
+running_apps = ["Cursor"]
+source = "upstream:dev.sh:7384"
+description = "Logs of Cursor's agent worker, a week old or more. Cursor writes new ones."
+
+[[rule]]
+id = "ported.parity.cursor-agent-logs"
+name = "cursor-agent logs"
+bucket = "junk"
+group = "Logs"
+kind = "path"
+tags = ["ported", "logs"]
+# Top level only: Upstream's `find -maxdepth 5` also reaches into versions/, which `cursor-agent.versions` owns.
+# The CLI may run as `node`, so the hold below can miss it: the 7-day floor is what keeps a live log.
+paths = ["~/.local/share/cursor-agent/*.log"]
+cost = "none"
+min_age_days = 7
+running_apps = ["cursor-agent"]
+source = "upstream:dev.sh:7376"
+description = "Logs of the cursor-agent CLI, a week old or more. It writes new ones."
+
+[[rule]]
+id = "ported.parity.codex-crashpad-pending"
+name = "Codex crash reports not sent"
+bucket = "junk"
+group = "Logs"
+kind = "path"
+tags = ["ported", "logs", "crash-reports"]
+paths = ["~/Library/Application Support/Codex/Crashpad/pending"]
+each = true
+files = true
+cost = "none"
+min_age_days = 7
+running_apps = ["Codex"]
+source = "upstream:dev.sh:6290"
+description = "Codex crash reports that waited a week or more to be sent. The folder stays."
+
+[[rule]]
+id = "ported.parity.user-diagnostic-reports"
+name = "Diagnostic reports"
+bucket = "junk"
+group = "Logs"
+kind = "path"
+tags = ["ported", "logs", "crash-reports"]
+# Report files only, by glob: subfolders such as Retired/ are never offered.
+paths = ["~/Library/DiagnosticReports/*.{ips,crash,diag,spin}"]
+cost = "none"
+min_age_days = 7
+source = "upstream:user.sh:1451"
+description = "Crash and hang reports a week old or more. The folder and its subfolders stay."
+
+[[rule]]
+id = "ported.parity.wechat-wecom-logs"
+name = "WeChat and WeCom logs"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches", "logs"]
+paths = [
+  "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/log",
+  "~/Library/Containers/com.tencent.WeWorkMac/Data/Library/Application Support/WXWork/Log",
+]
+each = true
+files = true
+cost = "none"
+min_age_days = 7
+running_apps = ["WeChat", "企业微信", "WeCom", "WeWorkMac"]
+source = "upstream:app_caches.sh:1116"
+description = "WeChat and WeCom logs a week old or more. Chats are elsewhere and never touched."
+
+# Caches: rebuilt by the app. Tier comes from age, as for every other cache.
+
+[[rule]]
+id = "ported.parity.oh-my-zsh-cache"
+name = "Oh My Zsh cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev", "shell"]
+paths = ["~/.oh-my-zsh/cache"]
+each = true
+files = true
+# completions/ is on fpath: an open shell autoloads from it on the next Tab (upstream #2110).
+# dotenv-*.list holds the user's yes/no for each project's .env; last-working-dir and
+# .zsh-update* are small state the user would notice losing. Upstream takes them; we do not.
+exclude = ["completions", "dotenv-*.list", "last-working-dir*", ".zsh-update*"]
+cost = "rebuild"
+source = "upstream:dev.sh:7411"
+description = "Oh My Zsh's cache. Rebuilt by the next shell. Completions stay."
+
+[[rule]]
+id = "ported.parity.ardia-caches"
+name = "Ardia caches"
+bucket = "caches"
+group = "Browsers"
+kind = "path"
+tags = ["ported", "browsers"]
+paths = [
+  "~/Library/Application Support/com.ardia.browser/Chromium/{Default,Profile *}/{GPUCache,DawnGraphiteCache,DawnWebGPUCache}",
+  "~/Library/Application Support/com.ardia.browser/Chromium/{GraphiteDawnCache,component_crx_cache,extensions_crx_cache}",
+]
+each = true
+files = true
+cost = "rebuild"
+# The process name is not verified on a real install, so a 3-day floor keeps a live cache.
+min_age_days = 3
+running_apps = ["Ardia"]
+source = "upstream:user.sh:2340"
+description = "Ardia's GPU, shader and extension download caches. Rebuilt by the browser. Profiles, logins and Service Worker storage stay."
+
+[[rule]]
+id = "ported.parity.figma-desktop-profile-caches"
+name = "Figma profile caches"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/Figma/DesktopProfile/*/{Cache,Code Cache,GPUCache,DawnGraphiteCache,DawnWebGPUCache}"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Figma"]
+source = "upstream:app_caches.sh:1269"
+description = "Figma Desktop's web, code and GPU caches. Rebuilt by Figma. Cookies, local storage and settings stay."
+
+[[rule]]
+id = "ported.parity.wechat-wecom-web-caches"
+name = "WeChat and WeCom web caches"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = [
+  "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/web/profiles/*/Cache",
+  "~/Library/Containers/com.tencent.WeWorkMac/Data/Documents/cefcache/{Default,wew_*}/{Cache,Code Cache,GPUCache}",
+]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["WeChat", "企业微信", "WeCom", "WeWorkMac"]
+source = "upstream:app_caches.sh:1117"
+description = "The web, code and GPU caches of WeChat's and WeCom's built-in browser. Rebuilt by the app."
+
+# Needs your decision: Upstream takes these in one go, we do not.
+
+[[rule]]
+id = "ported.parity.messaging-service-worker-storage"
+name = "Lark, WeChat and WeCom Service Worker storage"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = [
+  "~/Library/Application Support/{LarkShell,LarkInternational}/aha/users/*/profile_explorer/Service Worker/CacheStorage",
+  "~/Library/Application Support/{LarkShell,LarkInternational}/iron/users/*/profile_main/Service Worker/CacheStorage",
+  "~/Library/Containers/com.bytedance.macos.feishu/Data/Library/Application Support/LarkShell/{aha/users/*/profile_explorer,iron/users/*/profile_main}/Service Worker/CacheStorage",
+  "~/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/web/profiles/*/Service Worker/CacheStorage",
+  "~/Library/Containers/com.tencent.WeWorkMac/Data/Documents/cefcache/{Default,wew_*}/Service Worker/CacheStorage",
+]
+cost = "rebuild"
+tier = "review"
+running_apps = ["Lark", "Feishu", "WeChat", "企业微信", "WeCom", "WeWorkMac"]
+source = "upstream:app_caches.sh:731"
+description = "Storage the built-in web apps of Lark, Feishu, WeChat and WeCom keep for themselves. Often large, but it can hold documents those web apps saved for offline use."
+
+[[rule]]
+id = "ported.parity.neatdm-stale-segments"
+name = "Neat Download Manager unfinished downloads"
+bucket = "junk"
+group = "Downloads"
+kind = "path"
+tags = ["ported", "downloads"]
+paths = ["~/Library/Application Support/com.NeatDownloadManager/[0-9]*"]
+cost = "redownload"
+tier = "review"
+min_age_days = 30
+running_apps = ["NeatDM", "Neat Download Manager"]
+source = "upstream:app_caches.sh:2156"
+description = "Downloads Neat Download Manager started and has not touched for a month. You may still want to resume them. Its history database stays."
+
+[[rule]]
+id = "ported.parity.less-history"
+name = "less search history"
+bucket = "junk"
+group = "Shell history"
+kind = "path"
+tags = ["ported", "shell"]
+paths = ["~/.lesshst"]
+files = true
+cost = "none"
+tier = "review"
+min_bytes = 0
+source = "upstream:app_caches.sh:2283"
+description = "What you searched for in less. A few kilobytes; removing it forgets that history."

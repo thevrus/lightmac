@@ -1,0 +1,51 @@
+# clmfm's own AI tool rules: old builds that tools bundle and the imported rules do not reach.
+# Rules/poo is imported as it is; additions live here.
+#
+# Both are ported, see NOTICE: lib/clean/dev.sh:5177-5185 (`clean_dev_ai_agents`, the
+# Cursor bundled agent spec) and lib/clean/dev.sh:4427-4456, 4580-4630 (`clean_claude_desktop_bundled_versions`,
+# the active version read from `claude-code-vm/.sdk-version`).
+
+[[rule]]
+id = "clmfm.cursor.bundled-agent-versions"
+name = "Old Cursor Agent versions"
+bucket = "ai"
+group = "Agent CLIs"
+kind = "provider"
+provider = "versions"
+params.path = "~/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-agent-worker/agent-cli/.local/share/cursor-agent/versions"
+params.active = ["~/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-agent-worker/agent-cli/.local/bin/cursor-agent"]
+params.keep = 1
+cost = "none"
+action = "delete"
+running_apps = ["Cursor", "cursor-agent"]
+rebuild = "Cursor downloads the agent again when it needs it"
+tags = ["ai", "agent", "cursor", "old-versions"]
+stacks = ["ai", "cursor"]
+description = "Superseded builds of the agent Cursor keeps inside its own app data; the active one and the newest other are kept."
+
+[rule.verification]
+evidence = "Upstream's clean_dev_ai_agents lists this folder beside ~/.local/share/cursor-agent/versions, with the launcher link in agent-cli/.local/bin/cursor-agent marking the version in use. Without that link everything is kept."
+checked = "2026-12-13"
+
+[[rule]]
+id = "clmfm.claude.desktop-code-vm-versions"
+name = "Claude app's bundled Claude Code (VM)"
+bucket = "ai"
+group = "Agent CLIs"
+kind = "provider"
+provider = "versions"
+params.path = "~/Library/Application Support/Claude/claude-code-vm"
+params.active_file = "~/Library/Application Support/Claude/claude-code-vm/.sdk-version"
+params.pattern = "[0-9]*"
+params.keep = 1
+cost = "none"
+action = "delete"
+running_apps = ["Claude"]
+rebuild = "the Claude app downloads the version it needs on the next Code session"
+tags = ["ai", "agent", "claude", "old-versions"]
+stacks = ["ai", "claude"]
+description = "Older Claude Code builds the Claude app keeps for its sandbox; the one named in .sdk-version and the newest other are kept."
+
+[rule.verification]
+evidence = "Upstream's clean_claude_desktop_bundled_versions reads the version in use from claude-code-vm/.sdk-version and keeps every version when that file is missing, unsafe, or names a link or nothing."
+checked = "2026-12-13"

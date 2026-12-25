@@ -1,0 +1,96 @@
+[
+  {
+    "token": "ace-link",
+    "version": "2.1.0",
+    "depends_on": {
+      "cask": [
+        "docker"
+      ],
+      "macos": {}
+    },
+    "variations": {}
+  },
+  {
+    "token": "aptible",
+    "version": "1.0.8",
+    "depends_on": {
+      "formula": [
+        "libfido2"
+      ],
+      "macos": {}
+    },
+    "variations": {}
+  },
+  {
+    "token": "godot-mono",
+    "version": "4.8",
+    "depends_on": {
+      "cask": [
+        "dotnet-sdk"
+      ],
+      "macos": {
+        ">=": [
+          "13"
+        ]
+      }
+    },
+    "variations": {
+      "x86_64_linux": {
+        "depends_on": {
+          "formula": [
+            "dotnet"
+          ]
+        }
+      },
+      "arm64_linux": {
+        "depends_on": {
+          "formula": [
+            "dotnet"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "token": "neovide-app",
+    "version": "0.17.7",
+    "depends_on": {
+      "macos": {
+        ">=": [
+          "12"
+        ]
+      },
+      "formula": [
+        "neovim"
+      ]
+    },
+    "variations": {
+      "x86_64_linux": {
+        "depends_on": {
+          "arch": [
+            {
+              "type": "intel",
+              "bits": 64
+            }
+          ],
+          "formula": [
+            "neovim"
+          ]
+        }
+      },
+      "arm64_linux": {
+        "depends_on": {
+          "arch": [
+            {
+              "type": "intel",
+              "bits": 64
+            }
+          ],
+          "formula": [
+            "neovim"
+          ]
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,249 @@
+/*
+  Every page but the home page, on its paper (src/styles/home.css):
+  the same white, ink, type steps, and tile corners as the landing page.
+  A plain grid for a list, one centred column to read, and two columns for About, What it cleans and the legal pages.
+*/
+
+.page:not(.home) {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  /* No bottom padding: the closing screen brings its own room (home.css). */
+  padding-block: clamp(2.5rem, 5vw, 5rem) 0;
+}
+
+.page:not(.home) h1 {
+  font-size: var(--type-heading);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: var(--track-display);
+}
+
+.page > .lede {
+  max-width: 37rem;
+  margin-top: var(--space-5);
+  color: var(--color-muted);
+  font-size: var(--type-lead);
+  line-height: 1.5;
+}
+
+/* The list */
+
+.posts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-5);
+  margin-top: var(--room-title);
+}
+
+@media (min-width: 40rem) {
+  .posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .posts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-9);
+  }
+}
+
+/* The date stands above the title for the eye; the title comes first in the document. */
+.post {
+  /* A path in a title or description breaks before it widens the page. */
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--tile-radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.post .drawing {
+  border-radius: var(--tile-radius);
+  transition: background-color var(--motion) var(--ease-settle);
+}
+
+.post:is(:hover, :focus-visible) .drawing {
+  --ground: var(--ground-hover);
+}
+
+.post time {
+  order: 1;
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--type-small);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.post p {
+  order: 3;
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--type-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.post h2 {
+  order: 2;
+  margin-top: var(--space-1);
+  font-size: var(--type-sub);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: var(--track-sub);
+  text-wrap: pretty;
+}
+
+/* One article */
+
+.article {
+  max-width: 43rem;
+  margin-inline: auto;
+}
+
+.article-up {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--type-small);
+  text-decoration: none;
+  transition: color var(--motion) var(--ease-settle);
+}
+
+.article-up:hover {
+  color: var(--color-ink);
+}
+
+.article h1 {
+  margin-top: var(--space-2);
+}
+
+.article .meta {
+  margin-top: var(--space-5);
+  color: var(--color-muted);
+  font-size: var(--type-small);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.article .dek {
+  margin-top: var(--space-5);
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.article .drawing {
+  margin-top: var(--space-7);
+  border-radius: var(--tile-radius);
+}
+
+/* Long reading runs a looser line than the landing page's short paragraphs. */
+.article .prose {
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+/* Links as on the landing page: ink under a pale rule that darkens when touched. */
+.article :is(.prose a, .text-link) {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: #b4b6c6;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--motion) var(--ease-settle);
+}
+
+.article :is(.prose a, .text-link):hover {
+  text-decoration-color: currentColor;
+}
+
+.article :is(.prose a, .text-link):visited {
+  color: var(--color-ink);
+}
+
+.article .prose :where(p, ul, ol, pre, table, blockquote) {
+  margin-top: var(--space-5);
+}
+
+.article .prose h2 {
+  margin-top: var(--space-9);
+  font-size: var(--type-area);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: var(--track-sub);
+}
+
+.article .prose h3 {
+  margin-top: var(--space-6);
+  font-size: var(--type-sub);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: var(--track-sub);
+}
+
+.article .prose table {
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+
+/* A page of text: the home page's two columns. The title stays in view while the text scrolls. */
+
+.article.doc {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: var(--column-gap);
+  max-width: none;
+}
+
+.doc-head {
+  position: sticky;
+  top: var(--space-7);
+  align-self: start;
+}
+
+.doc h1 {
+  margin-top: 0;
+}
+
+.doc .lede {
+  margin-top: var(--space-5);
+  color: var(--color-muted);
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.doc .prose {
+  min-width: 0;
+  max-width: 43rem;
+  margin-top: 0;
+}
+
+.doc .prose > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .article.doc {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-8);
+  }
+
+  .doc-head {
+    position: static;
+  }
+}
+
+/* CJK glyphs have no word shapes to tighten (as on the landing page). */
+:is(:lang(ja), :lang(ko), :lang(zh)) :is(.page h1, .post h2, .article .prose :is(h2, h3)) {
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post .drawing,
+  .article-up {
+    transition: none;
+  }
+}

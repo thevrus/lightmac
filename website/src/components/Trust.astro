@@ -1,0 +1,35 @@
+---
+import SplitTitle from "./SplitTitle.astro";
+import { FRAME } from "../drawings/kit";
+import { inside, limits, week } from "../drawings/trust";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+
+/*
+  Why it is safe to press Clean, in three drawings (owner, 2026-12-22). The drawings are computed
+  when the site is built (src/drawings/); the words beside them say the same, so they are hidden from screen readers.
+*/
+const t = uiFor(localeByCode(Astro.currentLocale).path).home!.trust;
+const box = `0 0 ${FRAME.width} ${FRAME.height}`;
+---
+
+<section class="home-band trust" aria-labelledby="trust-title">
+  <h2 id="trust-title" class="band-title"><SplitTitle text={t.title} /></h2>
+  <ul class="three">
+    <li>
+      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={week()} /></div>
+      <h3>{t.week.title}</h3>
+      <p>{t.week.body}</p>
+    </li>
+    <li>
+      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={limits(t.limits.sheets)} /></div>
+      <h3>{t.limits.title}</h3>
+      <p>{t.limits.body}</p>
+    </li>
+    <li>
+      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={inside()} /></div>
+      <h3>{t.inside.title}</h3>
+      <p>{t.inside.body}</p>
+    </li>
+  </ul>
+</section>

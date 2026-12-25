@@ -1,0 +1,69 @@
+---
+import { LANG_STORAGE_KEY, LOCALES } from "../i18n/locales";
+
+/*
+  No localized 404: the address has no language in it. Point the home link at the
+  visitor's own language (same pick as the root redirector), with every language
+  one click away. English copy is the fallback when there is no script.
+*/
+const paths = LOCALES.map((l) => l.path);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>404 · LightMac</title>
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ paths, storageKey: LANG_STORAGE_KEY }}>
+      (function () {
+        var pick = "en";
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (saved && paths.indexOf(saved) !== -1) pick = saved;
+          else {
+            var languages = navigator.languages || [];
+            for (var i = 0; i < languages.length; i++) {
+              var tag = String(languages[i]).toLowerCase().replace(/_/g, "-");
+              if (!tag) continue;
+              if (tag === "zh" || tag.indexOf("zh-") === 0) {
+                var parts = tag.split("-");
+                var traditional = parts.indexOf("hant") !== -1;
+                if (!traditional) {
+                  for (var j = 0; j < parts.length; j++) {
+                    if (["tw", "hk", "mo"].indexOf(parts[j]) !== -1) { traditional = true; break; }
+                  }
+                }
+                pick = traditional ? "zh-tw" : "zh-cn";
+                break;
+              }
+              if (paths.indexOf(tag) !== -1) { pick = tag; break; }
+              var primary = tag.split("-")[0];
+              if (paths.indexOf(primary) !== -1) { pick = primary; break; }
+            }
+          }
+        } catch (e) {}
+        var home = document.querySelector("[data-home]");
+        if (home) home.setAttribute("href", "/" + pick + "/");
+        var current = document.querySelector(".lang-current");
+        if (current) current.textContent = pick;
+      })();
+    </script>
+  </head>
+  <body>
+    <h1>404</h1>
+    <p>
+      This page does not exist. <a data-home href="/en/">LightMac home</a>
+    </p>
+    <nav aria-label="Language">
+      <ul>
+        {LOCALES.map((l) => (
+          <li>
+            <a href={`/${l.path}/`} hreflang={l.code} lang={l.code}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </body>
+</html>

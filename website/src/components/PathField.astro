@@ -1,0 +1,20 @@
+---
+import { RULE_PATH_ROWS } from "../build-data";
+
+/*
+  Real paths LightMac cleans, read from Rules/ at build time, drifting in faintly from both sides: the ground of the
+  home page's last screen. CSS only; still with Reduce Motion. The parent is positioned and clips it.
+*/
+
+const half = RULE_PATH_ROWS.length / 2;
+const sides = [RULE_PATH_ROWS.slice(0, half), RULE_PATH_ROWS.slice(half)];
+/** Each row has its own pace and starting point, so the rows never march in step. */
+const pace = (i: number) => {
+  const seconds = 160 + ((i * 37) % 80);
+  return `--t:${seconds}s;--from:-${(i * 53) % seconds}s`;
+};
+---
+
+<div class="path-field" aria-hidden="true">
+  {sides.map((side) => <div>{side.map((row, i) => <p data-row={row} style={pace(i)} />)}</div>)}
+</div>

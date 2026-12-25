@@ -1,0 +1,18 @@
+name: Something is wrong
+description: A crash, a wrong number, a page that looks broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you saw, and what you expected. A picture helps. Hide private names first.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: LightMac and macOS versions
+      placeholder: LightMac 1.0.0, macOS 15.6, Apple silicon
+    validations:
+      required: true

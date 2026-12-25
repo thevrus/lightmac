@@ -1,0 +1,47 @@
+# clmfm's own log rules. The imported `junk.crash-reports` (Rules/poo/system.toml) names the folder
+# ~/Library/Logs/DiagnosticReports itself; the scanner never takes that folder whole
+# (KeepSafe.onlyFileByFile), so the reports in it are offered here, one file at a time.
+
+[[rule]]
+id = "clmfm.crash-reports"
+name = "Crash reports"
+bucket = "junk"
+group = "Logs"
+kind = "path"
+tags = ["logs", "crash-reports"]
+stacks = ["macos"]
+# Report files only, by glob: the folder, its subfolders (Retired/) and anything else in it stay.
+paths = ["~/Library/Logs/DiagnosticReports/*.{ips,crash,diag,spin,hang,panic}"]
+cost = "none"
+min_age_days = 7
+description = "Crash and hang reports a week old or more. The folder and its subfolders stay, so macOS can write the next one."
+
+# Crash dumps apps built on Chromium or Electron wrote and never sent. Apps that cannot send them keep every one (9.8 GB
+# of Codex's on one Mac). The imported `junk.crash-reports` takes the sent ones (`completed`); Codex's unsent ones have
+# `ported.parity.codex-crashpad-pending`. Sources/CleanKit/Providers/CrashpadProvider.swift ties each dump to its app.
+[[rule]]
+id = "clmfm.crashpad-pending"
+name = "App crash reports not sent"
+bucket = "junk"
+group = "Logs"
+kind = "provider"
+provider = "crashpad-pending"
+params.paths = [
+  "~/Library/Application Support/*/Crashpad/pending",
+  "~/Library/Application Support/*/*/Crashpad/pending",
+  "~/Library/Application Support/*/*/*/Crashpad/pending",
+]
+# Codex has its own rule. In a browser's data folder the remover takes known caches only, so a dump there is not promised.
+params.except = [
+  "~/Library/Application Support/Codex",
+  "~/Library/Application Support/Google/Chrome*",
+  "~/Library/Application Support/{Arc,BraveSoftware,Chromium,Dia,Vivaldi,Yandex}",
+  "~/Library/Application Support/Microsoft Edge*",
+  "~/Library/Application Support/com.operasoftware.*",
+  "~/Library/Application Support/{Comet,Naver,Thorium,com.openai.atlas,net.imput.helium}",
+]
+tags = ["logs", "crash-reports"]
+stacks = ["macos"]
+cost = "none"
+min_age_days = 7
+description = "Crash reports an app saved a week ago or more and never sent. They wait while that app is open. The folder stays. Chrome, Edge, Brave, Arc and similar browsers are left out."

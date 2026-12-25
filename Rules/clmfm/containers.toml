@@ -1,0 +1,43 @@
+# clmfm's own rule for caches inside sandboxed apps' containers. The imported `system.sandbox-caches` names
+# the same places but is off by default and only lists folders over 50 MB; this one is found by code
+# (Sources/CleanKit/Providers/ContainerCaches.swift), which holds the cache of a running app.
+# The exclude list is the one the imported `system.app-caches` uses for ~/Library/Caches.
+
+[[rule]]
+id = "clmfm.container-caches"
+name = "Sandboxed app cache"
+bucket = "system"
+group = "App caches"
+kind = "provider"
+provider = "container-caches"
+exclude = [
+  # password managers and keychains
+  "*1password*", "*1Password*", "*agilebits*", "*bitwarden*", "*Bitwarden*", "*lastpass*", "*LastPass*",
+  "*dashlane*", "*Dashlane*", "*keepass*", "*KeePass*", "*enpass*", "*Enpass*", "*strongbox*", "*Strongbox*",
+  "*outercorner*", "*proton*", "*Proton*", "*keychain*", "*Keychain*",
+  # VPNs and proxies
+  "*tailscale*", "*Tailscale*", "*wireguard*", "*WireGuard*", "*nordvpn*", "*NordVPN*", "*expressvpn*", "*ExpressVPN*",
+  "*mullvad*", "*Mullvad*", "*surfshark*", "*windscribe*", "*privateinternetaccess*", "*openvpn*", "*OpenVPN*",
+  "*anyconnect*", "*globalprotect*", "*GlobalProtect*", "*zscaler*", "*Zscaler*", "*surge*", "*clash*", "*Clash*",
+  "*mihomo*", "*v2ray*", "*shadowrocket*", "*Shadowrocket*",
+  # sync clients
+  "*dropbox*", "*Dropbox*", "*OneDrive*", "*GoogleDrive*", "*box.desktop*", "*backblaze*",
+  "*synology*", "*nextcloud*", "*Nextcloud*", "*owncloud*", "*pcloud*", "*pCloud*",
+  # device management and security agents
+  "*jamf*", "*Jamf*", "*kandji*", "*Kandji*", "*mosyle*", "*munki*", "*crowdstrike*", "*CrowdStrike*",
+  "*sentinelone*", "*SentinelOne*", "*kolide*",
+  # owned by other rules or keeping state there
+  "com.docker.*", "*orbstack*", "com.utmapp.*",
+]
+cost = "rebuild"
+warm_days = 30
+idle_days = 30
+tags = ["cache", "apps", "sandboxed"]
+stacks = ["macos"]
+description = "The Caches folder inside an App Store or other sandboxed app's container, one per app. Apps rebuild it; a running app's cache, or one of an app installed in an Applications folder, waits for you; Apple's and password manager, VPN and sync caches are never taken."
+recommend = "Caches untouched for a month are the easy win."
+
+[rule.verification]
+evidence = "Apple's File System Programming Guide: a sandboxed app's Library/Caches lives inside its container, holds data the app can recreate, and the system may delete it. Containers of Apple's own apps are skipped."
+checked = "2026-12-15"
+reference = "https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html"

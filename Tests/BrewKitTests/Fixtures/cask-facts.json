@@ -1,0 +1,569 @@
+[
+ {
+  "token": "4k-slideshow-maker",
+  "full_token": "4k-slideshow-maker",
+  "old_tokens": [],
+  "tap": "homebrew/cask",
+  "name": [
+   "4K Slideshow Maker"
+  ],
+  "desc": "Slideshow maker",
+  "homepage": "https://www.4kdownload.com/products/product-slideshowmaker",
+  "url": "https://dl.4kdownload.com/app/4kslideshowmaker_2.0.1.dmg",
+  "url_specs": {},
+  "version": "2.0.1",
+  "autobump": true,
+  "no_autobump_message": null,
+  "skip_livecheck": false,
+  "installed": null,
+  "installed_time": null,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "pinned": false,
+  "pinned_version": null,
+  "outdated": false,
+  "sha256": "4761cf9ebfde489f5aef14a2f6f28064111f0729d15246a97fb06fcde8666e67",
+  "artifacts": [
+   {
+    "app": [
+     "4K Slideshow Maker.app"
+    ],
+    "target": "/Applications/4K Slideshow Maker.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Support/4kdownload.com",
+       "~/Library/Preferences/com.4kdownload.4K Slideshow Maker.plist",
+       "~/Library/Saved Application State/com.openmedia.4kslideshowmaker.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "caveats": null,
+  "caveats_rosetta": true,
+  "depends_on": {
+   "macos": {}
+  },
+  "conflicts_with": null,
+  "container": null,
+  "rename": [],
+  "auto_updates": null,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "deprecation_replacement_formula": null,
+  "deprecation_replacement_cask": null,
+  "deprecate_args": null,
+  "disabled": false,
+  "disable_date": null,
+  "disable_reason": null,
+  "disable_replacement_formula": null,
+  "disable_replacement_cask": null,
+  "disable_args": null,
+  "tap_git_head": "7b66bfc76250b36cccadcbcf9ad65b89d5a657a8",
+  "languages": [],
+  "ruby_source_path": "Casks/4/4k-slideshow-maker.rb",
+  "ruby_source_checksum": {
+   "sha256": "b94a2f125f198c1deb5b409f1173ebed2fe5c93d5a03216a3abb37a73eb83a27"
+  },
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ]
+ },
+ {
+  "token": "amd-power-gadget",
+  "full_token": "amd-power-gadget",
+  "old_tokens": [],
+  "tap": "homebrew/cask",
+  "name": [
+   "AMD Power Gadget"
+  ],
+  "desc": "Power management, monitoring and VirtualSMC plugin for AMD processors",
+  "homepage": "https://github.com/trulyspinach/SMCAMDProcessor",
+  "url": "https://github.com/trulyspinach/SMCAMDProcessor/releases/download/0.7.2f1/AMD.Power.Gadget.app.zip",
+  "url_specs": {},
+  "version": "0.7.2f1",
+  "autobump": true,
+  "no_autobump_message": null,
+  "skip_livecheck": false,
+  "installed": null,
+  "installed_time": null,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "pinned": false,
+  "pinned_version": null,
+  "outdated": false,
+  "sha256": "bb7779aa295ab00c8609f438c80028c5f0ca9c63e13ab768bae21876793b0674",
+  "artifacts": [
+   {
+    "app": [
+     "AMD Power Gadget.app"
+    ],
+    "target": "/Applications/AMD Power Gadget.app"
+   }
+  ],
+  "caveats": null,
+  "caveats_rosetta": null,
+  "depends_on": {
+   "arch": [
+    {
+     "type": "intel",
+     "bits": 64
+    }
+   ],
+   "macos": {}
+  },
+  "conflicts_with": null,
+  "container": null,
+  "rename": [],
+  "auto_updates": null,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "deprecation_replacement_formula": null,
+  "deprecation_replacement_cask": null,
+  "deprecate_args": null,
+  "disabled": true,
+  "disable_date": "2026-09-01",
+  "disable_reason": "fails_gatekeeper_check",
+  "disable_replacement_formula": null,
+  "disable_replacement_cask": null,
+  "disable_args": {
+   "date": "2026-09-01",
+   "because": "fails_gatekeeper_check",
+   "replacement_formula": null,
+   "replacement_cask": null
+  },
+  "tap_git_head": "7b66bfc76250b36cccadcbcf9ad65b89d5a657a8",
+  "languages": [],
+  "ruby_source_path": "Casks/a/amd-power-gadget.rb",
+  "ruby_source_checksum": {
+   "sha256": "18dda98899c4c4d06604cdaed74e266b01aaed4439eb4fe883cd16b8c94c3cb5"
+  },
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "tahoe",
+   "sequoia",
+   "sonoma",
+   "ventura",
+   "monterey",
+   "big_sur"
+  ]
+ },
+ {
+  "token": "apple-hewlett-packard-printer-drivers",
+  "full_token": "apple-hewlett-packard-printer-drivers",
+  "old_tokens": [],
+  "tap": "homebrew/cask",
+  "name": [
+   "HP Printer Drivers"
+  ],
+  "desc": "HP printing and scanning software",
+  "homepage": "https://support.apple.com/kb/DL1888",
+  "url": "https://updates.cdn-apple.com/2021/macos/071-46903-20211101-0BD2764A-901C-41BA-9573-C17B8FDC4D90/HewlettPackardPrinterDrivers.dmg",
+  "url_specs": {},
+  "version": "5.1.1,2021,071-46903-20211101-0BD2764A-901C-41BA-9573-C17B8FDC4D90",
+  "autobump": true,
+  "no_autobump_message": null,
+  "skip_livecheck": false,
+  "installed": null,
+  "installed_time": null,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "pinned": false,
+  "pinned_version": null,
+  "outdated": false,
+  "sha256": "523836b630431bc39b0170a17099099d6f821ef62ff29e6ec64ebb69b9954133",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": [
+       "com.hp.aio.faxarchive",
+       "com.hp.customer.uploader",
+       "com.hp.devicemodel.hpdot4d",
+       "com.hp.devicemonitor.*",
+       "com.hp.dm.hpdot4d",
+       "com.hp.event.status.handler.generic",
+       "com.hp.events.*",
+       "com.hp.HP-Scanner",
+       "com.hp.HP_LaserJet_Professional_Utility",
+       "com.hp.HPAiOScan",
+       "com.hp.HPAiOTulip",
+       "com.hp.hpalerts.plugin.*",
+       "com.hp.HPDOT4Scan",
+       "com.hp.HPM1210_1130.HP_LaserJet_Professional_Utility",
+       "com.hp.HPSOAPScan",
+       "com.hp.LEDMScan",
+       "com.hp.printerutility.*",
+       "com.hp.productresearch.*",
+       "com.hp.scan.*",
+       "com.hp.scanModule.*",
+       "com.hp.ScanService"
+      ],
+      "signal": [
+       "TERM",
+       "com.hp.printerutility"
+      ],
+      "kext": "com.hp.kext.io.enabler.compound",
+      "pkgutil": [
+       "com.apple.pkg.HewlettPackardPrinterDrivers",
+       "com.apple.pkg.HewlettPackardPrinterDriversPreInstall"
+      ],
+      "delete": [
+       "/Library/Extensions/hp_io_enabler_compound.kext",
+       "/Library/Printers/hp/hpio"
+      ],
+      "rmdir": "/Library/Printers/hp"
+     }
+    ]
+   },
+   {
+    "pkg": [
+     "HewlettPackardPrinterDrivers.pkg"
+    ]
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Support/HP/Product Improvement Study",
+       "~/Library/Logs/hp/HP Product Research.log",
+       "~/Library/Preferences/com.hp.HP-Scanner.plist",
+       "~/Library/Preferences/com.hp.printerutility.plist",
+       "~/Library/Preferences/com.hp.scanModule.plist",
+       "~/Library/Preferences/com.hp.scanModule3.plist",
+       "~/Library/Saved Application State/com.hp.printerutility.savedState"
+      ],
+      "rmdir": [
+       "~/Library/Application Support/HP",
+       "~/Library/Logs/hp"
+      ]
+     }
+    ]
+   }
+  ],
+  "caveats": "apple-hewlett-packard-printer-drivers requires a kernel extension to work.\nIf the installation fails, retry after you enable it in:\n  System Settings → Privacy & Security\n\nFor more information, refer to vendor documentation or this Apple Technical Note:\n  https://developer.apple.com/library/content/technotes/tn2459/_index.html\n\nYou must reboot for the installation of apple-hewlett-packard-printer-drivers to take effect.\n",
+  "caveats_rosetta": null,
+  "depends_on": {
+   "maximum_macos": {
+    "<=": [
+     "14"
+    ]
+   }
+  },
+  "conflicts_with": null,
+  "container": null,
+  "rename": [],
+  "auto_updates": null,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "deprecation_replacement_formula": null,
+  "deprecation_replacement_cask": null,
+  "deprecate_args": null,
+  "disabled": true,
+  "disable_date": "2026-11-11",
+  "disable_reason": "unmaintained",
+  "disable_replacement_formula": null,
+  "disable_replacement_cask": null,
+  "disable_args": {
+   "date": "2026-11-11",
+   "because": "unmaintained",
+   "replacement_formula": null,
+   "replacement_cask": null
+  },
+  "tap_git_head": "7b66bfc76250b36cccadcbcf9ad65b89d5a657a8",
+  "languages": [],
+  "ruby_source_path": "Casks/a/apple-hewlett-packard-printer-drivers.rb",
+  "ruby_source_checksum": {
+   "sha256": "52c13fa9ee86a72bfea7d50b11ebf6b89f8ac15cd583b7c9d5bbaa74968d93cf"
+  },
+  "variations": {},
+  "supported_platforms": [
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ]
+ },
+ {
+  "token": "basictex",
+  "full_token": "basictex",
+  "old_tokens": [],
+  "tap": "homebrew/cask",
+  "name": [
+   "BasicTeX"
+  ],
+  "desc": "Compact TeX distribution as alternative to the full TeX Live / MacTeX",
+  "homepage": "https://www.tug.org/mactex/morepackages.html",
+  "url": "https://mirror.ctan.org/systems/mac/mactex/mactex-basictex-20260301.pkg",
+  "url_specs": {},
+  "version": "2026.0301",
+  "autobump": true,
+  "no_autobump_message": null,
+  "skip_livecheck": false,
+  "installed": null,
+  "installed_time": null,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "pinned": false,
+  "pinned_version": null,
+  "outdated": false,
+  "sha256": "19164fbfef08c30fd433f59203c8804abbbd685d3a344ef7f0ba8c1fd4157cb3",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "pkgutil": "org.tug.mactex.basictex2026",
+      "delete": [
+       "/etc/manpaths.d/TeX",
+       "/etc/paths.d/TeX",
+       "/Library/TeX",
+       "/usr/local/texlive/2026basic"
+      ]
+     }
+    ]
+   },
+   {
+    "pkg": [
+     "mactex-basictex-20260301.pkg"
+    ]
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "/usr/local/texlive/texmf-local",
+       "~/Library/texlive/2026basic"
+      ],
+      "rmdir": [
+       "/usr/local/texlive",
+       "~/Library/texlive"
+      ]
+     }
+    ]
+   }
+  ],
+  "caveats": "You must restart your terminal window for the installation of MacTeX CLI\ntools to take effect.\n\nAlternatively, Bash and Zsh users can run the command:\n\n  eval \"$(/usr/libexec/path_helper)\"\n",
+  "caveats_rosetta": null,
+  "depends_on": {
+   "macos": {}
+  },
+  "conflicts_with": {
+   "cask": [
+    "mactex",
+    "mactex-no-gui"
+   ]
+  },
+  "container": null,
+  "rename": [],
+  "auto_updates": null,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "deprecation_replacement_formula": null,
+  "deprecation_replacement_cask": null,
+  "deprecate_args": null,
+  "disabled": false,
+  "disable_date": null,
+  "disable_reason": null,
+  "disable_replacement_formula": null,
+  "disable_replacement_cask": null,
+  "disable_args": null,
+  "tap_git_head": "7b66bfc76250b36cccadcbcf9ad65b89d5a657a8",
+  "languages": [],
+  "ruby_source_path": "Casks/b/basictex.rb",
+  "ruby_source_checksum": {
+   "sha256": "fa15140583ab72777a6bbb9bf1aacd47d515aab7415d2a386151e2c1a7195f10"
+  },
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ]
+ },
+ {
+  "token": "obsidian",
+  "full_token": "obsidian",
+  "old_tokens": [],
+  "tap": "homebrew/cask",
+  "name": [
+   "Obsidian"
+  ],
+  "desc": "Knowledge base that works on top of a local folder of plain text Markdown files",
+  "homepage": "https://obsidian.md/",
+  "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.dmg",
+  "url_specs": {},
+  "version": "1.15.1",
+  "autobump": true,
+  "no_autobump_message": null,
+  "skip_livecheck": false,
+  "installed": null,
+  "installed_time": null,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "pinned": false,
+  "pinned_version": null,
+  "outdated": false,
+  "sha256": "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4",
+  "artifacts": [
+   {
+    "app": [
+     "Obsidian.app"
+    ],
+    "target": "/Applications/Obsidian.app"
+   },
+   {
+    "binary": [
+     "$APPDIR/Obsidian.app/Contents/MacOS/obsidian-cli",
+     {
+      "target": "obsidian"
+     }
+    ],
+    "target": "$HOMEBREW_PREFIX/bin/obsidian"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/md.obsidian.sfl*",
+       "~/Library/Application Support/obsidian",
+       "~/Library/Preferences/md.obsidian.plist",
+       "~/Library/Saved Application State/md.obsidian.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "caveats": null,
+  "caveats_rosetta": null,
+  "depends_on": {
+   "macos": {
+    ">=": [
+     "12"
+    ]
+   }
+  },
+  "conflicts_with": null,
+  "container": null,
+  "rename": [],
+  "auto_updates": true,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "deprecation_replacement_formula": null,
+  "deprecation_replacement_cask": null,
+  "deprecate_args": null,
+  "disabled": false,
+  "disable_date": null,
+  "disable_reason": null,
+  "disable_replacement_formula": null,
+  "disable_replacement_cask": null,
+  "disable_args": null,
+  "tap_git_head": "7b66bfc76250b36cccadcbcf9ad65b89d5a657a8",
+  "languages": [],
+  "ruby_source_path": "Casks/o/obsidian.rb",
+  "ruby_source_checksum": {
+   "sha256": "35b2ceebb7e997817b496b54c0e0f14b2f8a9c097163fab38179c587fcd95d5a"
+  },
+  "variations": {
+   "x86_64_linux": {
+    "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.AppImage",
+    "sha256": "515ff49bb263d08841069adc46002dae94562e5041fb7762b3a1dcb7be10a51a",
+    "artifacts": [
+     {
+      "app_image": [
+       "Obsidian-1.15.1.AppImage",
+       {
+        "target": "Obsidian.AppImage"
+       }
+      ],
+      "target": "/$HOME/Applications/Obsidian.AppImage"
+     },
+     {
+      "zap": [
+       {
+        "trash": "~/.config/obsidian"
+       }
+      ]
+     }
+    ],
+    "depends_on": {}
+   },
+   "arm64_linux": {
+    "url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1-arm64.AppImage",
+    "sha256": "2a0c0cae8329c708035c8aff905ba6bdec4153be300657cccb5a94ff0bbba898",
+    "artifacts": [
+     {
+      "app_image": [
+       "Obsidian-1.15.1-arm64.AppImage",
+       {
+        "target": "Obsidian.AppImage"
+       }
+      ],
+      "target": "/$HOME/Applications/Obsidian.AppImage"
+     },
+     {
+      "zap": [
+       {
+        "trash": "~/.config/obsidian"
+       }
+      ]
+     }
+    ],
+    "depends_on": {}
+   }
+  },
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "x86_64_linux",
+   "arm64_linux"
+  ]
+ }
+]

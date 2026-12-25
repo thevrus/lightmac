@@ -1,0 +1,926 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+/*
+  LightMac's Clean window, live, right under the hero. It is laid out in the app's own points, measured from a real
+  capture of `CLM_DEMO=found CLM_APPEARANCE=light CLM_SIZE=1180x760` (SHOT_KEEP in scripts/capture-app.sh takes it);
+  `scanning`, `cleaning` and `cleaned` gave the other steps. CSS alone scales it to the column;
+  its words are the app's (CleanModel+Result.swift, CleanView.swift, Shell.swift).
+  It plays Scan → number → Clean → Undo once, then waits on the number with Clean ready: Clean, Undo and Scan again work,
+  a click during the scan skips it, and a sidebar row with a section below goes there. The other rows are part of the
+  picture: they do not react. Empty Trash, beside Undo in the app, is left out, as it would have nothing to empty.
+  With no script the result stands still with no buttons. With Reduce Motion each press changes the state at once.
+*/
+const d = ui.demo;
+const sections = new Set((ui.home?.features.items ?? []).map((x) => x.id));
+type Row = { name: string; tint: string; icon: string; to?: string };
+/** The rows in view at this height; Tidy Up and Tools are a scroll away, as in the app. */
+const groups: { title?: string; rows: Row[] }[] = [
+  {
+    rows: [
+      { name: d.navOverview, tint: "graphite", icon: "overview" },
+      { name: d.navClean, tint: "blue", icon: "clean" },
+      { name: d.navAsk, tint: "purple", icon: "ask" },
+    ],
+  },
+  {
+    title: d.navStorage,
+    rows: [
+      { name: d.navFolders, tint: "teal", icon: "folders" },
+      { name: d.navDuplicates, tint: "purple", icon: "duplicates" },
+      { name: d.navSystemData, tint: "gray", icon: "system", to: "space" },
+      { name: d.navDeveloper, tint: "green", icon: "developer" },
+    ],
+  },
+  {
+    title: d.navApps,
+    rows: [
+      { name: d.navUninstall, tint: "blue", icon: "uninstall", to: "apps" },
+      { name: d.navUpdates, tint: "green", icon: "updates" },
+      { name: d.navExtensions, tint: "purple", icon: "extensions" },
+      { name: d.navInstall, tint: "orange", icon: "install" },
+      { name: "Homebrew", tint: "graphite", icon: "homebrew" },
+    ],
+  },
+  {
+    title: "Mac",
+    rows: [
+      { name: d.navStatus, tint: "teal", icon: "status", to: "status" },
+      { name: d.navChanges, tint: "green", icon: "changes" },
+      { name: d.navPermissions, tint: "blue", icon: "permissions" },
+      { name: d.navStartup, tint: "purple", icon: "startup" },
+    ],
+  },
+];
+/** Drawn for this window on the app's 20-point tile. */
+const icons: Record<string, string> = {
+  overview: "M3.4 9.9 10 4.2l6.6 5.7M14.7 6.2V5M5.2 8.7v6.1q0 1.1 1.1 1.1h7.4q1.1 0 1.1-1.1V8.7M8.9 15.6v-3.2h2.2v3.2",
+  clean: "m5 11.6 5.7-5.9q.9-.9 1.8 0l2.4 2.4q.9.9 0 1.8l-5.7 5.6q-.9.9-1.8 0L5 13.4q-.9-.9 0-1.8Zm1.8-1.8 4.2 4.1",
+  ask: "M5.8 4.6h8.4q2.1 0 2.1 2.1v4.7q0 2.1-2.1 2.1h-4.1L7.3 16v-2.5H5.8q-2.1 0-2.1-2.1V6.7q0-2.1 2.1-2.1Z",
+  folders: "M3.8 6.7q0-1.7 1.7-1.7h2.1l1.4 1.1h5.5q1.7 0 1.7 1.7v5.7q0 1.7-1.7 1.7h-9q-1.7 0-1.7-1.7ZM5.7 8.3h8.6",
+  duplicates: "M4.2 7.2q0-1.2 1.2-1.2h2.8l4.3 4.3v5.5q0 1.2-1.2 1.2H5.4q-1.2 0-1.2-1.2ZM8.2 6.1v3.1q0 1.1 1.1 1.1h3.1M7.5 5.9V4.2q0-1.2 1.2-1.2h3.2l4 4v5.7q0 1.2-1.2 1.2h-2.1M11.9 3.1v3q0 1 1 1h2.9",
+  system: "M3.5 12.2 5.9 6.7q.4-1 1.5-1h5.2q1.1 0 1.5 1l2.4 5.5M5.4 11h9.2q1.9 0 1.9 1.9t-1.9 1.9H5.4q-1.9 0-1.9-1.9T5.4 11ZM8.6 12.9h.1m1.4 0h.1m1.4 0h.1m1.4 0h.1",
+  developer: "m10.6 7.3-7.5 7.3q-.5.6 0 1.2l.7.7q.6.5 1.2 0l7.3-7.5M8.4 4.5q2.5-1.5 4.9.1l1.3 1.3q.5.8.3 1.7l.6.5.9-.5 1 1-2 2-1-1 .3-.9-.6-.5q-1.3.2-2-.4l-1.5-1.5q0-1.3-2.2-1.8Z",
+  uninstall: "M5.7 4.8h2.5q.9 0 .9.9v2.3q0 .9-.9.9H5.7q-.9 0-.9-.9V5.7q0-.9.9-.9Zm6.1 0h2.5q.9 0 .9.9v2.3q0 .9-.9.9h-2.5q-.9 0-.9-.9V5.7q0-.9.9-.9ZM5.7 10.8h2.5q.9 0 .9.9V14q0 .9-.9.9H5.7q-.9 0-.9-.9v-2.3q0-.9.9-.9Zm6.1 0h2.5q.9 0 .9.9V14q0 .9-.9.9h-2.5q-.9 0-.9-.9v-2.3q0-.9.9-.9Z",
+  updates: "M15.2 11.2a5 5 0 1 1-5-5h2.3M10.3 4.1l2.3 2.1-2.2 2.3",
+  extensions: "M4.9 5.1h7.3q1.2 0 1.2 1.2v1.9q0 .6.5.4 1.2-.9 2.1 0 1 1.3 0 2.7-.9.9-2.1 0-.5-.2-.5.4v2.4q0 1.2-1.2 1.2H4.9q-1.2 0-1.2-1.2v-2.3q0-.6.6-.4 1.1.7 2-.1.9-1.2 0-2.5-.9-.8-2-.1-.6.2-.6-.4v-2q0-1.2 1.2-1.2Z",
+  install: "M7.7 8H6.6Q4.9 8 4.9 9.7v4.9q0 1.7 1.7 1.7h6.2q1.7 0 1.7-1.7V9.7Q14.5 8 12.8 8h-1.1M9.7 4.7v7.6M7.5 10.3l2.2 2.2 2.2-2.2",
+  homebrew: "M5.1 4.8h9.8q1.7 0 1.7 1.7v7q0 1.7-1.7 1.7H5.1q-1.7 0-1.7-1.7v-7q0-1.7 1.7-1.7ZM5.8 7.2l1.5 1.1-1.5 1.1M8.5 9.8h2",
+  status: "M4.2 10.5h2.5l1.7-5.7 2 10.7 1.9-7.7 1 2.7h2.5",
+  changes: "M5.7 4.7h8.6q1.6 0 1.6 1.6v7.2q0 1.6-1.6 1.6H5.7q-1.6 0-1.6-1.6V6.3q0-1.6 1.6-1.6ZM4.5 5.7h11M4.5 6.5h11M9 9.3h.1m1.7 0h.1m1.7 0h.1M7.2 11h.1M9 11h.1m1.7 0h.1m1.7 0h.1M7.2 12.7h.1m1.7 0h.1m1.7 0h.1",
+  permissions: "M7.3 11.7V6.2q0-.9-.8-.9t-.8.9V12q0 4.9 4.3 4.9 2.7 0 3.8-2.6l1.5-3.8q.3-.9-.4-1.2-.7-.2-1.2.7l-.9 1.9V5.9q0-.9-.8-.9t-.8.9v4.7M7.3 10V5.1q0-.9.8-.9t.8.9V10M8.9 9.9V4.5q0-.9.8-.9t.8.9v5.4m0-.1V5.1q0-.9.7-.9t.8.9",
+  startup: "M10 4.5v5.3M6.4 5.9a5.7 5.7 0 1 0 7.2 0",
+};
+---
+
+<div class="app-screen" data-step="rest" role="group" aria-label="LightMac" data-number-locale={info.code} data-demo={JSON.stringify(d)}>
+  <div class="app-win">
+    <div class="app-side">
+      <span class="app-search" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="5" /><path d="m10.5 10.5 4 4" /></svg>{d.search}</span>
+      {
+        groups.map((g) => (
+          <>
+            {g.title && <p aria-hidden="true">{g.title}</p>}
+            {g.rows.map((r) => {
+              const inside = (
+                <>
+                  <svg class={`tint-${r.tint}`} viewBox="0 0 20 20" aria-hidden="true"><path d={icons[r.icon]} /></svg>
+                  <span class="app-row-name">{r.name}</span>
+                  {r.icon === "clean" && <span class="app-row-size">57.2 GB</span>}
+                </>
+              );
+              return r.to && sections.has(r.to) ? (
+                <a class="app-row" href={`#${r.to}`}>{inside}</a>
+              ) : (
+                <span class:list={["app-row", r.icon === "clean" && "is-lit"]} aria-hidden="true">{inside}</span>
+              );
+            })}
+          </>
+        ))
+      }
+    </div>
+    <span class="app-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="app-bar" aria-hidden="true">
+      <span class="app-steps"><svg viewBox="0 0 70 33"><path d="m19.3 11.7-5 5 5 5M50.5 11.7l5 5-5 5" /><path d="M35 8.5v16" /></svg></span>
+      <b>{d.navClean}</b>
+    </div>
+
+    <div class="app-page">
+      <div class="app-ball" aria-hidden="true"><i></i><i></i><svg viewBox="12 12 76 76"><path d="M43 55.2Q50 59.8 57 55.2" /></svg></div>
+      <p class="app-head">
+        <span class="app-bytes">57.2 GB</span>{" "}<span class="app-words">{d.movedWords}</span>
+      </p>
+      <p class="app-status">{d.cleanedStatus}</p>
+      <p class="app-links"><a href={getRelativeLocaleUrl(info.code, "safety")}>{d.seeIncluded}</a><button type="button" class="app-again">{d.scanAgain}</button></p>
+      <div class="app-button-row">
+        <button type="button" class="app-button app-primary"><span class="app-fill"></span><span class="app-label">{d.clean}</span></button>
+        <span class="app-spinner"><i></i><span>{d.scanningShort}</span></span>
+        <button type="button" class="app-button app-quiet">{d.undo}</button>
+      </div>
+      <p class="app-more">{d.moreTemplate.replace("{size}", "49.6 GB")}</p>
+      <p class="app-fine">{d.fine}</p>
+    </div>
+
+    <svg class="app-cursor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 2.5v17.2l4.3-4.1 2.8 6.4 2.6-1.1-2.8-6.3h6z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+  <p class="app-said" role="status"></p>
+</div>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const FOUND = 57.2;
+  const gb = (n: number) => `${n.toFixed(1)} GB`;
+  const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+  function start(el: HTMLElement) {
+    // The demo's words ride on the element (data attributes), so this script stays a processed
+    // module where TypeScript is stripped; a define:vars script would ship its types to the browser.
+    const demo = JSON.parse(el.dataset.demo!) as Record<string, string>;
+    const get = (name: string) => el.querySelector<HTMLElement>(name)!;
+    const bytes = get(".app-bytes");
+    const words = get(".app-words");
+    const status = get(".app-status");
+    const label = get(".app-label");
+    const fill = get(".app-fill");
+    const said = get(".app-said");
+    const clean = get(".app-primary");
+    const undo = get(".app-quiet");
+    const ball = get(".app-ball");
+    const win = get(".app-win");
+    const again = get(".app-again");
+    const parts = el.querySelectorAll<HTMLElement>(".app-head, .app-status, .app-button-row");
+
+    // One run at a time. A press starts a new one, and whatever the old one was waiting for never comes.
+    let run = 0;
+    const wait = (ms: number) => {
+      const mine = run;
+      return new Promise<void>((done) => setTimeout(() => mine === run && done(), ms));
+    };
+    const tween = (ms: number, each: (t: number) => void) => {
+      const mine = run;
+      return new Promise<void>((done) => {
+        if (reduce.matches) {
+          each(1);
+          return done();
+        }
+        const from = performance.now();
+        const tick = (now: number) => {
+          if (mine !== run) return;
+          const t = Math.min(1, Math.max(0, (now - from) / ms));
+          each(t);
+          if (t < 1) requestAnimationFrame(tick);
+          else done();
+        };
+        requestAnimationFrame(tick);
+      });
+    };
+
+    // New words come in softly instead of snapping; without this they are simply there.
+    // The page stays centred as lines come and go, so the ball glides to its new place, as in the app.
+    const set = (step: string, soft = false) => {
+      const from = ball.offsetTop;
+      el.dataset.step = step;
+      const by = from - ball.offsetTop;
+      if (by && !reduce.matches) ball.animate({ transform: [`translateY(${by}px)`, "none"] }, { duration: 420, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+      if (soft && !reduce.matches) parts.forEach((p) => p.animate({ opacity: [0, 1] }, { duration: 420, easing: "ease-out" }));
+    };
+
+    async function scan() {
+      set("scanning");
+      bytes.textContent = "";
+      words.textContent = demo.scanning;
+      await tween(2600, (t) => {
+        const count = Math.round(ease(t) * 48213).toLocaleString(el.dataset.numberLocale);
+        status.textContent = demo.scanningStatus.replace("{count}", count);
+      });
+    }
+
+    async function found(roll = 0) {
+      set("found", true);
+      label.textContent = demo.clean;
+      clean.removeAttribute("aria-disabled");
+      fill.style.setProperty("--p", "0");
+      words.textContent = demo.foundWords;
+      status.textContent = demo.foundStatus;
+      bytes.textContent = gb(roll ? 0 : FOUND);
+      if (roll) await tween(roll, (t) => (bytes.textContent = gb(FOUND * ease(t))));
+    }
+
+    async function cleaning(ms: number) {
+      bytes.textContent = gb(FOUND);
+      set("cleaning");
+      clean.setAttribute("aria-disabled", "true");
+      await tween(ms, (t) => {
+        fill.style.setProperty("--p", ease(t).toFixed(3));
+        label.textContent = demo.moving.replace("{done}", (FOUND * ease(t)).toFixed(1)).replace("{total}", gb(FOUND));
+      });
+      // In the Trash, with Undo one click away.
+      const held = document.activeElement === clean;
+      set("cleaned", true);
+      if (held) undo.focus({ preventScroll: true });
+      words.textContent = demo.movedWords;
+      status.textContent = demo.cleanedStatus;
+    }
+
+    // The film's pointer goes to a button and presses it, unless the visitor is already on one: then it is theirs.
+    async function point() {
+      const theirs = () => el.querySelector("button:hover, button:focus-visible");
+      if (theirs()) return false;
+      const to = (el.dataset.step === "found" ? clean : undo).getBoundingClientRect();
+      const box = win.getBoundingClientRect();
+      const k = box.width / win.offsetWidth;
+      win.style.setProperty("--aim-x", `${((to.x + to.width / 2 - box.x) / k).toFixed(1)}px`);
+      win.style.setProperty("--aim-y", `${((to.y + to.height / 2 - box.y) / k).toFixed(1)}px`);
+      el.dataset.pointer = "aim";
+      await wait(1100);
+      if (theirs()) {
+        delete el.dataset.pointer;
+        return false;
+      }
+      el.dataset.pointer = "press";
+      await wait(220);
+      delete el.dataset.pointer;
+      return true;
+    }
+
+    async function film() {
+      await scan();
+      await found(1400);
+      await wait(1500);
+      if (!(await point())) return;
+      await cleaning(2200);
+      await wait(2200);
+      if (await point()) found();
+    }
+
+    // A visitor's press. The button they pressed may leave, so the keyboard moves to the one that took its place.
+    async function press(act: () => Promise<void>, next: HTMLElement) {
+      const from = document.activeElement;
+      const held = from instanceof HTMLElement && el.contains(from);
+      run++;
+      delete el.dataset.pointer;
+      said.textContent = "";
+      await act();
+      if (held && (document.activeElement === from || document.activeElement === document.body)) next.focus({ preventScroll: true });
+      said.textContent = `${bytes.textContent} ${words.textContent}`;
+    }
+
+    clean.addEventListener("click", () => el.dataset.step === "found" && press(() => cleaning(1400), undo));
+    undo.addEventListener("click", () => press(() => found(), clean));
+    again.addEventListener("click", (e) => {
+      // Or the same click would skip the scan it just started.
+      e.stopPropagation();
+      press(async () => {
+        await scan();
+        await found(1000);
+      }, clean);
+    });
+    // Impatient: a click anywhere in the window ends the scan.
+    el.addEventListener("click", (e) => {
+      if (el.dataset.step === "scanning" && !(e.target as Element).closest("a")) press(() => found(500), clean);
+    });
+
+    if (reduce.matches) {
+      found();
+      return;
+    }
+    // Starts once the window is in view, so the first thing seen is the scan, not the middle of a loop.
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          seen.disconnect();
+          film();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    seen.observe(el);
+  }
+
+  const screen = document.querySelector<HTMLElement>(".app-screen");
+  if (screen) start(screen);
+</script>
+
+<style>
+  .app-screen {
+    position: relative;
+    aspect-ratio: 1180 / 760;
+    border-radius: var(--window-radius);
+    background: #f7f7f8;
+    overflow: hidden;
+    container-type: inline-size;
+    /* An app window, not an article: no text cursor, no selection. */
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .app-win {
+    /* A length over a length is a plain number: how much of the window's 1180 points fits the column. */
+    --k: tan(atan2(100cqw, 1180px));
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1180px;
+    height: 760px;
+    transform: scale(var(--k));
+    transform-origin: 0 0;
+    color: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The sidebar: a panel standing clear of the window's edge. */
+  .app-side {
+    position: absolute;
+    left: 7px;
+    top: 7px;
+    width: 209px;
+    height: 745px;
+    padding: 45px 8px 0;
+    border: 0.5px solid #c2c2c2;
+    border-radius: 18px;
+    background: #e8e8eb;
+    font-size: 13px;
+    overflow: hidden;
+  }
+
+  .app-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 30px;
+    margin: 0 1px 13px;
+    padding-left: 8px;
+    border-radius: 15px;
+    background: #f9f9f9;
+    color: #6e6e73;
+  }
+
+  .app-search svg {
+    width: 14px;
+    fill: none;
+    stroke: #58585c;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .app-side p {
+    margin: 0;
+    padding: 16px 8px 3px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 17px;
+    color: #76767a;
+  }
+
+  .app-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    margin-bottom: 2px;
+    padding: 0 8px;
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .app-row.is-lit {
+    background: #d4d4d7;
+  }
+
+  .app-row svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: linear-gradient(rgb(255 255 255 / 0.17), rgb(255 255 255 / 0)), var(--tint);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tint-graphite {
+    --tint: #454545;
+  }
+
+  .tint-blue {
+    --tint: #337dd4;
+  }
+
+  .tint-purple {
+    --tint: #8563e8;
+  }
+
+  .tint-teal {
+    --tint: #36b0bf;
+  }
+
+  .tint-gray {
+    --tint: #8c8c8c;
+  }
+
+  .tint-green {
+    --tint: #75c94a;
+  }
+
+  .tint-orange {
+    --tint: #f2a333;
+  }
+
+  .app-row-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-row-size {
+    margin-left: auto;
+    flex: none;
+    font-size: 10.5px;
+    color: #6e6e73;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .app-lights {
+    position: absolute;
+    left: 19px;
+    top: 19px;
+    display: flex;
+    gap: 9px;
+  }
+
+  .app-lights i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+
+  .app-lights i:nth-child(2) {
+    background: #febc2e;
+  }
+
+  .app-lights i:nth-child(3) {
+    background: #28c840;
+  }
+
+  .app-bar {
+    position: absolute;
+    left: 227.5px;
+    top: 9.5px;
+    display: flex;
+    align-items: center;
+    gap: 11.5px;
+    font-size: 14.5px;
+  }
+
+  .app-steps {
+    width: 70px;
+    height: 33px;
+    border: 0.5px solid #d3d3d5;
+    border-radius: 17px;
+    background: #f4f4f4;
+  }
+
+  .app-steps svg {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: #55555a;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .app-steps path:last-child {
+    stroke: #dfdfdf;
+    stroke-width: 1;
+  }
+
+  /* What Clean says: one centred column, in the middle of the page under the bar. */
+  .app-page {
+    position: absolute;
+    inset: 62px 0 0 216px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 24px;
+    text-align: center;
+  }
+
+  .app-page p {
+    margin: 0;
+  }
+
+  .app-ball {
+    position: relative;
+    flex: none;
+    width: 185px;
+    height: 185px;
+    transition: scale 700ms var(--ease-settle);
+  }
+
+  /* The app's plush ball: the fur picture is 768/460 wider than the body, so the hairs spill past it. */
+  .app-ball::before {
+    content: "";
+    position: absolute;
+    inset: -33.5%;
+    background: url("/plush-fur-light.webp") center / contain no-repeat;
+  }
+
+  .app-ball i {
+    position: absolute;
+    top: 53px;
+    width: 17px;
+    height: 35px;
+    border-radius: 8.5px;
+    /* A glossy eye: a dark dome lit from the upper left, seated in a soft shadow (Mascot.astro has the measures). */
+    background: radial-gradient(ellipse 95% 95% at 35% 28%, #3b3b3b, #060606);
+    box-shadow: 0 2px 7px rgba(41, 38, 46, 0.5);
+    transform-origin: 50% 60%;
+    animation: app-blink 7s infinite;
+  }
+
+  .app-ball i:first-of-type {
+    left: 62px;
+  }
+
+  .app-ball i:last-of-type {
+    left: 106px;
+  }
+
+  .app-ball i::after {
+    content: "";
+    position: absolute;
+    left: 4.3px;
+    top: 5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .app-ball svg {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 58%;
+    transition: scale 300ms;
+  }
+
+  .app-ball path {
+    fill: none;
+    stroke: #3d383d;
+    stroke-opacity: 0.85;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  @keyframes app-blink {
+    0%,
+    95%,
+    100% {
+      scale: 1 1;
+    }
+    96.5% {
+      scale: 1 0.1;
+    }
+  }
+
+  .app-page .app-head {
+    margin-top: 39px;
+    font-size: 26.5px;
+    font-weight: 700;
+    line-height: 33px;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    text-wrap: balance;
+  }
+
+  .app-bytes:empty {
+    display: none;
+  }
+
+  .app-bytes {
+    margin-right: 0.05em;
+  }
+
+  .app-page .app-status {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 18px;
+    color: #6e6e73;
+    font-variant-numeric: tabular-nums;
+    text-wrap: balance;
+  }
+
+  .app-page .app-links {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 8.5px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .app-links > * {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #58585c;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--motion) var(--ease-settle);
+  }
+
+  /* The window is drawn smaller on a phone; what a finger can hit stays 44 real pixels tall. */
+  .app-button::after,
+  .app-row[href]::after,
+  .app-links > ::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - 44px / var(--k)) / 2)) 0;
+  }
+
+  /* Clean is right under these two, so their room goes up. */
+  .app-links > ::after {
+    inset: min(0px, calc(100% + 1px - 44px / var(--k))) -4px -1px;
+  }
+
+  .app-button-row {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 42px;
+    margin-top: 10.5px;
+  }
+
+  .app-button {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 208px;
+    height: 42px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition:
+      background-color var(--motion) var(--ease-settle),
+      scale 160ms ease;
+  }
+
+  .app-primary {
+    background: #1d1d1f;
+    color: #fff;
+  }
+
+  .app-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+
+  .app-fill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #3b3b3d;
+    transform: scaleX(var(--p, 0));
+    transform-origin: 0 50%;
+  }
+
+  .app-quiet {
+    background: #f4f4f4;
+    box-shadow: inset 0 0 0 0.5px #d3d3d5;
+    color: #1d1d1f;
+  }
+
+  .app-spinner {
+    display: none;
+  }
+
+  .app-spinner i {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #d3d3d5;
+    border-top-color: #1d1d1f;
+    border-radius: 50%;
+    animation: app-spin 0.8s linear infinite;
+  }
+
+  @keyframes app-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  .app-page :is(.app-more, .app-fine) {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 16px;
+    color: #6e6e73;
+    text-wrap: balance;
+  }
+
+  .app-page .app-more {
+    margin-top: 11px;
+    color: #58585c;
+  }
+
+  .app-cursor {
+    position: absolute;
+    left: calc(var(--aim-x, 698px) + 260px);
+    top: calc(var(--aim-y, 545px) + 150px);
+    width: 26px;
+    height: 26px;
+    opacity: 0;
+    transition:
+      left 1000ms cubic-bezier(0.45, 0, 0.2, 1),
+      top 1000ms cubic-bezier(0.45, 0, 0.2, 1),
+      opacity 300ms,
+      scale 120ms;
+  }
+
+  /* For screen readers: what a press did, and what the spinner means. */
+  .app-said,
+  .app-spinner span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* One step at a time. Only what differs from the found state is written. */
+  .app-screen[data-step="scanning"] {
+    cursor: pointer;
+  }
+
+  .app-screen[data-step="scanning"] :is(.app-links, .app-more, .app-primary, .app-row-size),
+  .app-screen[data-step="cleaning"] :is(.app-links, .app-more) {
+    display: none;
+  }
+
+  .app-screen[data-step="scanning"] .app-spinner {
+    display: inline-flex;
+  }
+
+  .app-screen:not([data-step="cleaned"], [data-step="rest"]) .app-quiet,
+  .app-screen:is([data-step="cleaned"], [data-step="rest"]) :is(.app-primary, .app-links, .app-more) {
+    display: none;
+  }
+
+  /* Before the script, or without it, no button could answer. */
+  .app-screen[data-step="rest"] .app-button-row {
+    visibility: hidden;
+  }
+
+  .app-screen[data-step="cleaning"] .app-primary {
+    min-width: 248px;
+    cursor: default;
+  }
+
+  .app-screen[data-pointer] .app-cursor {
+    left: calc(var(--aim-x) + 17px);
+    top: calc(var(--aim-y) - 2px);
+    opacity: 1;
+  }
+
+  .app-screen[data-pointer="press"] .app-cursor {
+    scale: 0.94;
+  }
+
+  .app-screen[data-pointer="press"] .app-button,
+  .app-screen:not([data-step="cleaning"]) .app-button:active {
+    scale: 0.985;
+  }
+
+  @media (hover: hover) {
+    /* One pointer is enough: the visitor's. */
+    .app-screen:hover .app-cursor {
+      opacity: 0;
+    }
+
+    .app-row[href]:hover {
+      background: rgb(0 0 0 / 0.05);
+    }
+
+    .app-links > :hover {
+      color: #1d1d1f;
+    }
+
+    .app-screen[data-step="found"] .app-primary:hover {
+      background: #3a3a3d;
+    }
+
+    .app-quiet:hover {
+      background: #e9e9eb;
+    }
+  }
+
+  .app-screen:is([data-step="cleaned"], [data-step="rest"]) .app-ball {
+    scale: 1.02;
+  }
+
+  .app-screen:is([data-step="cleaned"], [data-step="rest"]) .app-ball svg {
+    /* Pleased: the same smile, a little wider. */
+    scale: 1.12;
+  }
+
+  /* Phones: the page without its sidebar, as a Mac window with the sidebar put away, so its words stay large enough
+     to read and its buttons to press. */
+  @media (max-width: 720px) {
+    .app-screen {
+      aspect-ratio: 344 / 512;
+    }
+
+    .app-win {
+      --k: tan(atan2(100cqw, 344px));
+      width: 344px;
+      height: 512px;
+    }
+
+    .app-side {
+      display: none;
+    }
+
+    .app-bar {
+      left: 95px;
+    }
+
+    /* Close to the phone's own size: nothing under 13px. The line about more things to remove waits for the app. */
+    .app-page {
+      inset: 48px 0 0;
+      padding-inline: 16px;
+    }
+
+    .app-page .app-more {
+      display: none;
+    }
+
+    /* Room for the longest languages, where every line under it takes two. */
+    .app-ball {
+      zoom: 0.72;
+    }
+
+    .app-page .app-head {
+      margin-top: 30px;
+    }
+
+    .app-page .app-status,
+    .app-button {
+      font-size: 15px;
+      line-height: 20px;
+      letter-spacing: 0;
+    }
+
+    .app-page :is(.app-links, .app-fine) {
+      font-size: 13px;
+      line-height: 18px;
+      letter-spacing: 0;
+    }
+
+    .app-page .app-links {
+      gap: 16px;
+    }
+
+    .app-cursor {
+      left: calc(var(--aim-x, 172px) + 120px);
+      top: calc(var(--aim-y, 370px) + 90px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app-ball i {
+      animation: none;
+    }
+  }
+</style>

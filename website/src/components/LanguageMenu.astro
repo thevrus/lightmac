@@ -1,0 +1,80 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { LANG_STORAGE_KEY, localeByCode } from "../i18n/locales";
+import { routeFromPathname, routeLocales } from "../i18n/paths";
+import { uiFor } from "../i18n/ui";
+
+/*
+  The header language switcher: a globe, the current language's own name, and a chevron.
+  A native <details> keeps it working with no script; the script only remembers the pick
+  (the root redirector reads it) and closes the panel on outside click or Escape.
+  Every entry is a real link to the same page in that language; a language without the page is not offered.
+*/
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const route = routeFromPathname(Astro.url.pathname);
+const shown = await routeLocales(route);
+---
+
+<details class="lang-menu">
+  <summary class="lang-button" aria-label={`${ui.languageLabel}: ${info.label}`}>
+    <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="8.5"></circle>
+      <path d="M3.5 12h17"></path>
+      <path d="M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5S9.4 5.8 12 3.5Z"></path>
+    </svg>
+    <span class="lang-current" lang={info.code}>{info.label}</span>
+    <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </summary>
+  <div class="lang-panel">
+    <ul>
+      {
+        shown.map((other) => (
+          <li>
+            <a
+              href={getRelativeLocaleUrl(other.code, route)}
+              hreflang={other.code}
+              lang={other.code}
+              class:list={[{ active: other.path === info.path }]}
+              aria-current={other.path === info.path ? "true" : undefined}
+              data-lang-link={other.path}
+            >
+              {other.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</details>
+
+<script define:vars={{ storageKey: LANG_STORAGE_KEY }}>
+  // Plain JS on purpose: define:vars scripts are emitted as written, with no TypeScript stripping.
+  // Delegated, so the one header script per page wires every menu exactly once.
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest("[data-lang-link]") : null;
+    if (link && link.dataset.langLink) {
+      try {
+        localStorage.setItem(storageKey, link.dataset.langLink);
+      } catch (e) {}
+      return;
+    }
+    var menus = document.querySelectorAll("details.lang-menu[open]");
+    for (var i = 0; i < menus.length; i++) {
+      if (!menus[i].contains(target)) menus[i].open = false;
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    var menus = document.querySelectorAll("details.lang-menu[open]");
+    for (var i = 0; i < menus.length; i++) {
+      menus[i].open = false;
+      var summary = menus[i].querySelector("summary");
+      if (summary) summary.focus();
+    }
+  });
+</script>

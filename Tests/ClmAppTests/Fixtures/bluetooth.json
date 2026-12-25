@@ -1,0 +1,53 @@
+{
+  "SPBluetoothDataType": [
+    {
+      "controller_properties": {
+        "controller_address": "5C:9B:A6:71:13:B4",
+        "controller_state": "attrib_on"
+      },
+      "device_connected": [
+        {
+          "AirPods Pro": {
+            "device_address": "F8:D3:F0:5C:88:78",
+            "device_batteryLevelCase": "40%",
+            "device_batteryLevelLeft": "80%",
+            "device_batteryLevelRight": "75%",
+            "device_minorType": "Headphones"
+          }
+        },
+        {
+          "Magic Trackpad": {
+            "device_address": "3C:A6:F6:BB:04:42",
+            "device_batteryLevelMain": "64%",
+            "device_minorType": "Magic Trackpad"
+          }
+        },
+        {
+          "Magic Keyboard": {
+            "device_address": "AA:BB:CC:DD:EE:FF",
+            "device_batteryLevelMain": "88%",
+            "device_minorType": "Keyboard",
+            "Charging": true
+          }
+        },
+        {
+          "Litra Beam LX": {
+            "device_address": "F9:51:62:EE:4E:C9",
+            "device_minorType": "Light"
+          }
+        }
+      ],
+      "device_not_connected": [
+        {
+          "Old AirPods": {
+            "device_address": "11:22:33:44:55:66",
+            "device_batteryLevelCase": "95%",
+            "device_batteryLevelLeft": "79%",
+            "device_batteryLevelRight": "80%",
+            "device_minorType": "Headphones"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# clmfm's own rules for gaps a fixed path cannot name. The checks are in
+# Sources/CleanKit/Providers/AppDataProviders.swift and VersionsProvider.swift. The Claude app's VM builds have their
+# own rule in ai.toml.
+
+[[rule]]
+id = "clmfm.dotfolder.rotated-logs"
+name = "Rotated app logs"
+bucket = "junk"
+group = "Logs"
+kind = "provider"
+provider = "rotated-logs"
+cost = "none"
+action = "delete"
+tags = ["logs"]
+stacks = ["macos"]
+description = "Old rotated copies of logs that apps keep in their hidden folders in your home, next to the log being written, which stays."
+
+[[rule]]
+id = "clmfm.claude.desktop-code-versions"
+name = "Claude app's bundled Claude Code"
+bucket = "ai"
+group = "Agent CLIs"
+kind = "provider"
+provider = "versions"
+params.path = "~/Library/Application Support/Claude/claude-code"
+params.pattern = "[0-9]*"
+params.sort = "version"
+params.keep = 1
+params.keep_running = true
+cost = "none"
+tier = "review"
+action = "delete"
+running_apps = ["Claude"]
+rebuild = "the Claude app downloads the version it needs on the next Code session"
+tags = ["ai", "agent", "claude", "old-versions"]
+stacks = ["ai", "claude"]
+description = "Older Claude Code builds the Claude app keeps. Nothing on disk says which one the app uses, so you decide; the newest one and any a running program uses are not offered."
+
+[[rule]]
+id = "clmfm.apps.ai-models"
+name = "AI models inside apps"
+bucket = "ai"
+group = "Models"
+kind = "provider"
+provider = "app-models"
+cost = "redownload"
+tier = "review"
+action = "delete"
+rebuild = "the app may download the file again, but a model you added yourself will not come back"
+tags = ["ai", "models"]
+stacks = ["ai"]
+description = "Large model files that apps downloaded into their own folders. Ollama and LM Studio models are on the AI Tools page."

@@ -1,0 +1,32 @@
+{
+ "formulae": [
+  {
+   "name": "git",
+   "installed_versions": [
+    "2.56.0_2"
+   ],
+   "current_version": "2.56.1",
+   "pinned": false,
+   "pinned_version": null
+  },
+  {
+   "name": "node",
+   "installed_versions": [
+    "26.13.0_2"
+   ],
+   "current_version": "26.15.0",
+   "pinned": false,
+   "pinned_version": null
+  },
+  {
+   "name": "openssl@4",
+   "installed_versions": [
+    "4.1.0"
+   ],
+   "current_version": "4.1.1",
+   "pinned": false,
+   "pinned_version": null
+  }
+ ],
+ "casks": []
+}

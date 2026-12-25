@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "default_branch": "main",
+  "agents": [
+    "claude",
+    "codex",
+    "cursor"
+  ],
+  "commands": {
+    "setup": "swift package resolve",
+    "build": "swift build",
+    "test": "swift test",
+    "lint": "swift format lint --strict --recursive Sources Tests",
+    "typecheck": "",
+    "run": "swift run clm scan"
+  },
+  "core_flow": {
+    "description": "clm scan finds and sizes known caches and gives each the right tier, without reading outside the given home",
+    "smoke_command": "scripts/smoke.sh"
+  },
+  "protected_paths": [
+    "Sources/CleanKit/Model.swift",
+    "Rules/poo/**",
+    "/Package.swift",
+    "/LICENSE",
+    "/NOTICE",
+    "scripts/smoke.sh",
+    "Sources/CleanExec/RemovalGuard.swift",
+    "Sources/CleanExec/TrashService.swift",
+    "Sources/CleanExec/Journal.swift",
+    "Sources/CleanExec/CleanExec.swift"
+  ],
+  "human_only_areas": [],
+  "max_diff_lines": 800,
+  "maintainers": [],
+  "first_loop": {
+    "review": "",
+    "triage": ""
+  },
+  "max_open_agent_prs": 3,
+  "max_fix_attempts": 2
+}

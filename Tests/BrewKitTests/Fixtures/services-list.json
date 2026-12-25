@@ -1,0 +1,23 @@
+[
+  {
+    "name": "atuin",
+    "status": "none",
+    "user": null,
+    "file": "/opt/homebrew/opt/atuin/sh.brew.atuin.plist",
+    "exit_code": null
+  },
+  {
+    "name": "cloudflared",
+    "status": "none",
+    "user": null,
+    "file": "/opt/homebrew/opt/cloudflared/sh.brew.cloudflared.plist",
+    "exit_code": null
+  },
+  {
+    "name": "ollama",
+    "status": "none",
+    "user": null,
+    "file": "/opt/homebrew/opt/ollama/sh.brew.ollama.plist",
+    "exit_code": null
+  }
+]

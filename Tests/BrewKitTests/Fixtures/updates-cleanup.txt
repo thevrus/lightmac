@@ -1,0 +1,3 @@
+Would remove: /opt/homebrew/Cellar/ada-url/4.0.0_1 (56 files, 1.1MB)
+Would remove: /opt/homebrew/Cellar/ca-certificates/2026-10-20 (5 files, 196.1KB)
+==> This operation would free approximately 1.9GB of disk space.

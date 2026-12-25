@@ -1,0 +1,300 @@
+# Ported paths, GPL-3.0. NOTICE names the project they come from, SOURCE_COMMIT the commit:
+# the literal cache, log and temp paths its lib/clean/*.sh scripts remove, in our rule schema.
+# `source` names the upstream file and line. Paths Rules/poo already covers, upstream's protected paths and
+# paths built at run time are left out. Generated once; edit by hand from here.
+# `each = true` where upstream empties the folder (`dir/*`) instead of removing it: the folder stays.
+
+[[rule]]
+id = "ported.dev.pytest-cache"
+name = "Pytest cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.pytest_cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["pytest"]
+source = "upstream:dev.sh:1143"
+description = "Pytest cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.cpan-build-artifacts"
+name = "CPAN build artifacts"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.cpan/build"]
+each = true
+files = true
+cost = "redownload"
+running_apps = ["cpan"]
+source = "upstream:dev.sh:1870"
+description = "CPAN build artifacts. Downloaded again when the tool or app needs it."
+
+[[rule]]
+id = "ported.dev.kubernetes-cache"
+name = "Kubernetes cache"
+bucket = "containers"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.kube/cache/discovery", "~/.kube/cache/http"]
+cost = "rebuild"
+source = "upstream:dev.sh:2127"
+description = "Kubernetes cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.node-gyp-build-cache"
+name = "Node-gyp build cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.node-gyp"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["node-gyp"]
+source = "upstream:dev.sh:2179"
+description = "node-gyp build cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.turbo-cache"
+name = "Turbo cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.turbo/cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["turbo"]
+source = "upstream:dev.sh:2180"
+description = "Turbo cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.vite-cache"
+name = "Vite cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.vite/cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["vite"]
+source = "upstream:dev.sh:2181"
+description = "Vite cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.parcel-cache"
+name = "Parcel cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.parcel-cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["parcel"]
+source = "upstream:dev.sh:2184"
+description = "Parcel cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.simulator-runtime-cache"
+name = "Simulator runtime cache"
+bucket = "xcode"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/Library/Developer/CoreSimulator/Profiles/Runtimes/*/Contents/Resources/RuntimeRoot/System/Library/Caches"]
+each = true
+files = true
+cost = "redownload"
+running_apps = ["Simulator", "Xcode", "xcodebuild", "swift-frontend", "swift-build", "clang", "sourcekit-lsp", "SourceKitService"]
+source = "upstream:dev.sh:3742"
+description = "Simulator runtime cache. Downloaded again when the tool or app needs it."
+
+[[rule]]
+id = "ported.dev.expo-go-cache"
+name = "Expo Go cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.expo/expo-go"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["expo"]
+source = "upstream:dev.sh:3757"
+description = "Expo Go cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.expo-native-modules-cache"
+name = "Expo native modules cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.expo/native-modules-cache"]
+each = true
+files = true
+cost = "redownload"
+running_apps = ["expo"]
+source = "upstream:dev.sh:3760"
+description = "Expo native modules cache. Downloaded again when the tool or app needs it."
+
+[[rule]]
+id = "ported.dev.expo-schema-cache"
+name = "Expo schema cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.expo/schema-cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["expo"]
+source = "upstream:dev.sh:3761"
+description = "Expo schema cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.expo-template-cache"
+name = "Expo template cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.expo/template-cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["expo"]
+source = "upstream:dev.sh:3762"
+description = "Expo template cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.expo-versions-cache"
+name = "Expo versions cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.expo/versions-cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["expo"]
+source = "upstream:dev.sh:3763"
+description = "Expo versions cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.grafana-cache"
+name = "Grafana cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.grafana/cache"]
+each = true
+files = true
+cost = "rebuild"
+source = "upstream:dev.sh:5382"
+description = "Grafana cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.github-actions-cache"
+name = "GitHub Actions cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.github/cache"]
+each = true
+files = true
+cost = "rebuild"
+source = "upstream:dev.sh:5387"
+description = "GitHub Actions cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.circleci-cache"
+name = "CircleCI cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.circleci/cache"]
+each = true
+files = true
+cost = "rebuild"
+source = "upstream:dev.sh:5388"
+description = "CircleCI cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.filo-cache"
+name = "Filo cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/Library/Application Support/Filo/production/Cache", "~/Library/Application Support/Filo/production/Code Cache", "~/Library/Application Support/Filo/production/GPUCache", "~/Library/Application Support/Filo/production/DawnGraphiteCache", "~/Library/Application Support/Filo/production/DawnWebGPUCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Filo"]
+source = "upstream:dev.sh:7317"
+description = "Filo cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.qoder-cache"
+name = "Qoder cache"
+bucket = "ai"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/Library/Application Support/Qoder/CachedData", "~/Library/Application Support/Qoder/CachedExtensionVSIXs", "~/Library/Application Support/Qoder/logs"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Qoder", "Electron"]
+source = "upstream:dev.sh:7338"
+description = "Qoder cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.dev.wondershare-installer-payload"
+name = "Wondershare installer payload"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/Library/Application Support/com.wondershare.Installer"]
+each = true
+files = true
+cost = "redownload"
+running_apps = ["Wondershare Installer"]
+source = "upstream:dev.sh:7401"
+description = "Wondershare installer payload. Downloaded again when the tool or app needs it."
+
+[[rule]]
+id = "ported.dev.hex-cache"
+name = "Hex cache"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["ported", "dev"]
+paths = ["~/.hex/cache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["mix"]
+source = "upstream:dev.sh:7431"
+description = "Hex cache. Rebuilt the next time the tool or app runs."
+

@@ -1,0 +1,68 @@
+---
+import { LANG_STORAGE_KEY, LOCALES } from "../i18n/locales";
+
+/*
+  The front door (/): a visitor's own saved pick wins, then their browser's languages
+  (uk-UA lands on /uk/), then English. On lightmac.app functions/index.ts answers / first with a
+  real redirect; this page is the fallback where that does not run (astro dev, preview, another
+  host). The inline script redirects before anything paints; the links are the no-script path. Keep pick() in sync with detectLocalePath in
+  src/i18n/locales.ts; the storage key comes from LANG_STORAGE_KEY there.
+*/
+const paths = LOCALES.map((l) => l.path);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>LightMac</title>
+    <link rel="canonical" href="https://lightmac.app/en/" />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l.code} href={`https://lightmac.app/${l.path}/`} />)}
+    <link rel="alternate" hreflang="x-default" href="https://lightmac.app/en/" />
+    <meta http-equiv="refresh" content="4;url=/en/" />
+    <script is:inline define:vars={{ paths, storageKey: LANG_STORAGE_KEY }}>
+      (function () {
+        var pick = "en";
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (saved && paths.indexOf(saved) !== -1) pick = saved;
+          else {
+            var languages = navigator.languages || [];
+            for (var i = 0; i < languages.length; i++) {
+              var tag = String(languages[i]).toLowerCase().replace(/_/g, "-");
+              if (!tag) continue;
+              if (tag === "zh" || tag.indexOf("zh-") === 0) {
+                var parts = tag.split("-");
+                var traditional = parts.indexOf("hant") !== -1;
+                if (!traditional) {
+                  for (var j = 0; j < parts.length; j++) {
+                    if (["tw", "hk", "mo"].indexOf(parts[j]) !== -1) { traditional = true; break; }
+                  }
+                }
+                pick = traditional ? "zh-tw" : "zh-cn";
+                break;
+              }
+              if (paths.indexOf(tag) !== -1) { pick = tag; break; }
+              var primary = tag.split("-")[0];
+              if (paths.indexOf(primary) !== -1) { pick = primary; break; }
+            }
+          }
+        } catch (e) {}
+        location.replace("/" + pick + "/" + location.search + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>LightMac</p>
+    <nav aria-label="Language">
+      <ul>
+        {LOCALES.map((l) => (
+          <li>
+            <a href={`/${l.path}/`} hreflang={l.code} lang={l.code}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </body>
+</html>

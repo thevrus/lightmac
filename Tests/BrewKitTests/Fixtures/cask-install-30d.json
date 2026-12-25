@@ -1,0 +1,249 @@
+{
+ "category": "cask_install",
+ "total_items": 40,
+ "start_date": "2026-11-09",
+ "end_date": "2026-12-09",
+ "total_count": 4258755,
+ "items": [
+  {
+   "number": 1,
+   "cask": "codex",
+   "count": "545,217",
+   "percent": "12.80"
+  },
+  {
+   "number": 2,
+   "cask": "claude-code",
+   "count": "211,137",
+   "percent": "4.96"
+  },
+  {
+   "number": 4,
+   "cask": "visual-studio-code",
+   "count": "89,162",
+   "percent": "2.09"
+  },
+  {
+   "number": 6,
+   "cask": "google-chrome",
+   "count": "68,347",
+   "percent": "1.60"
+  },
+  {
+   "number": 7,
+   "cask": "claude",
+   "count": "63,849",
+   "percent": "1.50"
+  },
+  {
+   "number": 8,
+   "cask": "chatgpt",
+   "count": "61,941",
+   "percent": "1.45"
+  },
+  {
+   "number": 10,
+   "cask": "docker-desktop",
+   "count": "50,440",
+   "percent": "1.18"
+  },
+  {
+   "number": 11,
+   "cask": "postman",
+   "count": "47,215",
+   "percent": "1.11"
+  },
+  {
+   "number": 15,
+   "cask": "firefox",
+   "count": "40,924",
+   "percent": "0.96"
+  },
+  {
+   "number": 16,
+   "cask": "iterm2",
+   "count": "39,575",
+   "percent": "0.93"
+  },
+  {
+   "number": 20,
+   "cask": "discord",
+   "count": "35,266",
+   "percent": "0.83"
+  },
+  {
+   "number": 21,
+   "cask": "stats",
+   "count": "34,748",
+   "percent": "0.82"
+  },
+  {
+   "number": 22,
+   "cask": "whatsapp",
+   "count": "33,690",
+   "percent": "0.79"
+  },
+  {
+   "number": 23,
+   "cask": "spotify",
+   "count": "31,884",
+   "percent": "0.75"
+  },
+  {
+   "number": 24,
+   "cask": "zed",
+   "count": "31,349",
+   "percent": "0.74"
+  },
+  {
+   "number": 25,
+   "cask": "obsidian",
+   "count": "29,171",
+   "percent": "0.68"
+  },
+  {
+   "number": 33,
+   "cask": "dbeaver-community",
+   "count": "21,821",
+   "percent": "0.51"
+  },
+  {
+   "number": 34,
+   "cask": "ghostty",
+   "count": "21,243",
+   "percent": "0.50"
+  },
+  {
+   "number": 35,
+   "cask": "notion",
+   "count": "19,993",
+   "percent": "0.47"
+  },
+  {
+   "number": 36,
+   "cask": "raycast",
+   "count": "19,979",
+   "percent": "0.47"
+  },
+  {
+   "number": 37,
+   "cask": "rectangle",
+   "count": "19,260",
+   "percent": "0.45"
+  },
+  {
+   "number": 38,
+   "cask": "utm",
+   "count": "18,282",
+   "percent": "0.43"
+  },
+  {
+   "number": 40,
+   "cask": "telegram",
+   "count": "17,614",
+   "percent": "0.41"
+  },
+  {
+   "number": 42,
+   "cask": "slack",
+   "count": "17,376",
+   "percent": "0.41"
+  },
+  {
+   "number": 43,
+   "cask": "iina",
+   "count": "17,359",
+   "percent": "0.41"
+  },
+  {
+   "number": 45,
+   "cask": "ollama-app",
+   "count": "16,569",
+   "percent": "0.39"
+  },
+  {
+   "number": 46,
+   "cask": "github",
+   "count": "16,370",
+   "percent": "0.38"
+  },
+  {
+   "number": 47,
+   "cask": "obs",
+   "count": "15,454",
+   "percent": "0.36"
+  },
+  {
+   "number": 48,
+   "cask": "warp",
+   "count": "15,419",
+   "percent": "0.36"
+  },
+  {
+   "number": 49,
+   "cask": "orbstack",
+   "count": "15,273",
+   "percent": "0.36"
+  },
+  {
+   "number": 55,
+   "cask": "1password",
+   "count": "14,320",
+   "percent": "0.34"
+  },
+  {
+   "number": 56,
+   "cask": "lm-studio",
+   "count": "13,612",
+   "percent": "0.32"
+  },
+  {
+   "number": 65,
+   "cask": "microsoft-edge",
+   "count": "11,838",
+   "percent": "0.28"
+  },
+  {
+   "number": 66,
+   "cask": "kitty",
+   "count": "11,678",
+   "percent": "0.27"
+  },
+  {
+   "number": 71,
+   "cask": "bitwarden",
+   "count": "10,743",
+   "percent": "0.25"
+  },
+  {
+   "number": 74,
+   "cask": "vlc",
+   "count": "10,504",
+   "percent": "0.25"
+  },
+  {
+   "number": 76,
+   "cask": "signal",
+   "count": "10,325",
+   "percent": "0.24"
+  },
+  {
+   "number": 79,
+   "cask": "bruno",
+   "count": "9,756",
+   "percent": "0.23"
+  },
+  {
+   "number": 84,
+   "cask": "alt-tab",
+   "count": "9,367",
+   "percent": "0.22"
+  },
+  {
+   "number": 85,
+   "cask": "zen",
+   "count": "8,826",
+   "percent": "0.21"
+  }
+ ]
+}

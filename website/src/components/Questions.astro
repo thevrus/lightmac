@@ -1,0 +1,60 @@
+---
+/*
+  Home questions. Native <details>: opens with no script, keyboard and screen readers for free.
+  Answers were checked against the app's code on 2026-12-10 (see git history of index.astro);
+  the network answer follows AGENTS.md (Homebrew's API, the update feed, opt-in usage counts).
+  Change an answer only together with the thing it describes.
+*/
+
+import SplitTitle from "./SplitTitle.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const items = ui.questions.items;
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((i) => ({
+    "@type": "Question",
+    name: i.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: i.linkLabel ? `${i.a} ${i.linkLabel}${i.after}` : i.a,
+    },
+  })),
+};
+---
+
+<section class="questions" id="questions" aria-labelledby="questions-title">
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <h2 id="questions-title" class="band-title"><SplitTitle text={ui.questions.title} /></h2>
+  <div class="qa-list">
+    {
+      items.map((i) => (
+        <details class="qa">
+          <summary>
+            <span>{i.q}</span>
+            <svg class="qa-sign" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path class="qa-h" d="M3 10h14" />
+              <path class="qa-v" d="M10 3v14" />
+            </svg>
+          </summary>
+          <p>
+            {i.a}
+            {i.linkLabel && (
+              <>
+                {" "}
+                <a href={getRelativeLocaleUrl(info.code, i.linkRoute)}>{i.linkLabel}</a>
+                {i.after}
+              </>
+            )}
+          </p>
+        </details>
+      ))
+    }
+  </div>
+</section>

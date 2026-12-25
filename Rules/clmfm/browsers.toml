@@ -1,0 +1,25 @@
+# clmfm's own browser rules. The imported rule covers Google Chrome only; this one covers other Chromium browsers.
+
+[[rule]]
+id = "clmfm.chromium.ai-models"
+name = "Browser on-device AI model"
+bucket = "system"
+group = "Browsers"
+kind = "provider"
+provider = "chromium-models"
+params.paths = [
+    "~/Library/Application Support/*/OptGuideOnDeviceModel",
+    "~/Library/Application Support/*/*/OptGuideOnDeviceModel",
+]
+cost = "redownload"
+# Never auto-clean a model fetched in the last month.
+warm_days = 30
+idle_days = 30
+rebuild = "The browser downloads the model again when it needs it"
+tags = ["browser", "ai-models"]
+description = "The AI model a Chromium browser downloads to run on this Mac. Google Chrome has its own rule."
+
+[rule.verification]
+evidence = "OptGuideOnDeviceModel is Chromium's component folder for its on-device model, kept in the browser's user data folder beside Local State; the component updater installs it again."
+checked = "2026-12-13"
+reference = "https://developer.chrome.com/docs/ai/understand-built-in-model-management"

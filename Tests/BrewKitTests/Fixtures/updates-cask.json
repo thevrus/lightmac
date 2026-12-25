@@ -1,0 +1,1169 @@
+[
+ {
+  "token": "figma",
+  "version": "126.12.8",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "launchctl": "com.figma.Desktop.ShipIt",
+      "quit": "com.figma.agent"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Figma.app"
+    ],
+    "target": "/Applications/Figma.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.figma.desktop.sfl*",
+       "~/Library/Application Support/Figma",
+       "~/Library/Application Support/figma-desktop",
+       "~/Library/Caches/com.figma.agent",
+       "~/Library/Caches/com.figma.Desktop",
+       "~/Library/HTTPStorages/com.figma.agent",
+       "~/Library/HTTPStorages/com.figma.Desktop",
+       "~/Library/Preferences/ByHost/com.figma.Desktop.ShipIt.*.plist",
+       "~/Library/Preferences/com.figma.Desktop.plist",
+       "~/Library/Saved Application State/com.figma.Desktop.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ],
+  "name": [
+   "Figma"
+  ]
+ },
+ {
+  "token": "google-chrome",
+  "version": "159.0.8154.59",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "com.google.Chrome"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Google Chrome.app"
+    ],
+    "target": "/Applications/Google Chrome.app"
+   },
+   {
+    "zap": [
+     {
+      "launchctl": [
+       "com.google.keystone.agent",
+       "com.google.keystone.daemon"
+      ],
+      "trash": [
+       "/Library/Caches/com.google.SoftwareUpdate.*",
+       "/Library/Google/Google Chrome Brand.plist",
+       "/Library/Google/GoogleSoftwareUpdate",
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.google.chrome.app.*.sfl*",
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.google.chrome.sfl*",
+       "~/Library/Application Support/Google/Chrome",
+       "~/Library/Caches/com.google.Chrome",
+       "~/Library/Caches/com.google.Chrome.helper.*",
+       "~/Library/Caches/com.google.Keystone",
+       "~/Library/Caches/com.google.Keystone.Agent",
+       "~/Library/Caches/com.google.SoftwareUpdate",
+       "~/Library/Caches/Google/Chrome",
+       "~/Library/Google/Google Chrome Brand.plist",
+       "~/Library/Google/GoogleSoftwareUpdate",
+       "~/Library/LaunchAgents/com.google.keystone.agent.plist",
+       "~/Library/LaunchAgents/com.google.keystone.xpcservice.plist",
+       "~/Library/Logs/GoogleSoftwareUpdateAgent.log",
+       "~/Library/Preferences/com.google.Chrome.plist",
+       "~/Library/Preferences/com.google.Keystone.Agent.plist",
+       "~/Library/Saved Application State/com.google.Chrome.app.*.savedState",
+       "~/Library/Saved Application State/com.google.Chrome.savedState",
+       "~/Library/WebKit/com.google.Chrome"
+      ],
+      "rmdir": [
+       "/Library/Google",
+       "~/Library/Application Support/Google",
+       "~/Library/Caches/Google",
+       "~/Library/Google"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura"
+  ],
+  "name": [
+   "Google Chrome"
+  ]
+ },
+ {
+  "token": "telegram",
+  "version": "13.5.0,283726",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "ru.keepcoder.Telegram"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Telegram.app"
+    ],
+    "target": "/Applications/Telegram.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Scripts/*.ru.keepcoder.Telegram",
+       "~/Library/Application Scripts/*.ru.keepcoder.Telegram.TelegramShare",
+       "~/Library/Application Scripts/ru.keepcoder.Telegram*",
+       "~/Library/Application Support/ru.keepcoder.Telegram",
+       "~/Library/Application Support/Telegram*",
+       "~/Library/Caches/com.plausiblelabs.crashreporter.data/ru.keepcoder.Telegram",
+       "~/Library/Caches/ru.keepcoder.Telegram",
+       "~/Library/Containers/ru.keepcoder.Telegram*",
+       "~/Library/Cookies/ru.keepcoder.Telegram.binarycookies",
+       "~/Library/Group Containers/*.ru.keepcoder.Telegram",
+       "~/Library/Group Containers/*.ru.keepcoder.Telegram.TelegramShare",
+       "~/Library/HTTPStorages/ru.keepcoder.Telegram",
+       "~/Library/Preferences/ru.keepcoder.Telegram.plist",
+       "~/Library/Saved Application State/ru.keepcoder.Telegram.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ],
+  "name": [
+   "Telegram for macOS"
+  ]
+ },
+ {
+  "token": "zoom",
+  "version": "7.2.5.90525",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "launchctl": [
+       "us.zoom.updater",
+       "us.zoom.updater.login.check",
+       "us.zoom.ZoomDaemon"
+      ],
+      "signal": [
+       "KILL",
+       "us.zoom.xos"
+      ],
+      "pkgutil": "us.zoom.pkg.videomeeting",
+      "delete": [
+       "/Applications/zoom.us.app",
+       "/Library/Internet Plug-Ins/ZoomUsPlugIn.plugin",
+       "/Library/Logs/DiagnosticReports/zoom.us*",
+       "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
+      ]
+     }
+    ]
+   },
+   {
+    "pkg": [
+     "zoomusInstallerFull.pkg"
+    ]
+   },
+   {
+    "postflight_steps": [
+     {
+      "steps": [
+       {
+        "name": "/Applications/zoom.us.app",
+        "match": "full",
+        "attempts": 3,
+        "notices": [
+         "The Zoom package postinstall script launches the Zoom app",
+         "Attempting to close zoom.us.app to avoid unwanted user intervention"
+        ],
+        "failure_message": "Unable to forcibly close zoom.us.app",
+        "type": "terminate_process"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "zap": [
+     {
+      "delete": "/Library/Logs/zoomusinstall.log",
+      "trash": [
+       "~/.zoomus",
+       "~/Desktop/Zoom",
+       "~/Documents/Zoom",
+       "~/Library/Application Scripts/*.ZoomClient3rd",
+       "~/Library/Application Support/CloudDocs/session/containers/iCloud.us.zoom.videomeetings",
+       "~/Library/Application Support/CloudDocs/session/containers/iCloud.us.zoom.videomeetings.plist",
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/us.zoom*.sfl*",
+       "~/Library/Application Support/CrashReporter/zoom.us*",
+       "~/Library/Application Support/zoom.us",
+       "~/Library/Application Support/ZoomUpdater",
+       "~/Library/Caches/us.zoom.xos",
+       "~/Library/Cookies/us.zoom.xos.binarycookies",
+       "~/Library/Group Containers/*.ZoomClient3rd",
+       "~/Library/HTTPStorages/us.zoom.xos",
+       "~/Library/HTTPStorages/us.zoom.xos.binarycookies",
+       "~/Library/Internet Plug-Ins/ZoomUsPlugIn.plugin",
+       "~/Library/Logs/zoom.us",
+       "~/Library/Logs/zoominstall.log",
+       "~/Library/Logs/ZoomPhone",
+       "~/Library/Preferences/us.zoom.*.plist",
+       "~/Library/Preferences/ZoomChat.plist",
+       "~/Library/Saved Application State/us.zoom.xos.savedState",
+       "~/Library/WebKit/us.zoom.xos"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {
+   "x86_64_linux": {
+    "version": "7.2.5.6661",
+    "artifacts": [
+     {
+      "binary": [
+       "zoom/ZoomLauncher",
+       {
+        "target": "zoom"
+       }
+      ],
+      "target": "$HOMEBREW_PREFIX/bin/zoom"
+     },
+     {
+      "zap": [
+       {
+        "trash": [
+         "~/.config/zoom",
+         "~/.config/zoom.conf",
+         "~/.config/zoomus.conf",
+         "~/.zoom"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "arm64_linux": {
+    "version": "7.2.5.6661",
+    "artifacts": [
+     {
+      "binary": [
+       "zoom/ZoomLauncher",
+       {
+        "target": "zoom"
+       }
+      ],
+      "target": "$HOMEBREW_PREFIX/bin/zoom"
+     },
+     {
+      "zap": [
+       {
+        "trash": [
+         "~/.config/zoom",
+         "~/.config/zoom.conf",
+         "~/.config/zoomus.conf",
+         "~/.zoom"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur",
+   "x86_64_linux"
+  ],
+  "name": [
+   "Zoom"
+  ]
+ },
+ {
+  "token": "slack",
+  "version": "4.53.304",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "com.tinyspeck.slackmacgap"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Slack.app"
+    ],
+    "target": "/Applications/Slack.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "/Library/Logs/DiagnosticReports/Slack_*",
+       "~/Library/Application Scripts/com.tinyspeck.slackmacgap",
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.tinyspeck.slackmacgap.sfl*",
+       "~/Library/Application Support/Slack",
+       "~/Library/Caches/com.tinyspeck.slackmacgap*",
+       "~/Library/Containers/com.tinyspeck.slackmacgap*",
+       "~/Library/Cookies/com.tinyspeck.slackmacgap.binarycookies",
+       "~/Library/Group Containers/*.com.tinyspeck.slackmacgap",
+       "~/Library/Group Containers/*.slack",
+       "~/Library/HTTPStorages/com.tinyspeck.slackmacgap*",
+       "~/Library/Logs/Slack",
+       "~/Library/Preferences/ByHost/com.tinyspeck.slackmacgap.ShipIt.*.plist",
+       "~/Library/Preferences/com.tinyspeck.slackmacgap*",
+       "~/Library/Saved Application State/com.tinyspeck.slackmacgap.savedState",
+       "~/Library/WebKit/com.tinyspeck.slackmacgap"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {
+   "monterey": {
+    "version": "4.51.191"
+   },
+   "arm64_monterey": {
+    "version": "4.51.191"
+   },
+   "big_sur": {
+    "version": "4.45.69"
+   },
+   "arm64_big_sur": {
+    "version": "4.45.69"
+   },
+   "x86_64_linux": {
+    "version": null
+   },
+   "arm64_linux": {
+    "version": null
+   }
+  },
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ],
+  "name": [
+   "Slack"
+  ]
+ },
+ {
+  "token": "firefox",
+  "version": "162.0",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "org.mozilla.firefox"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Firefox.app"
+    ],
+    "target": "/Applications/Firefox.app"
+   },
+   {
+    "command_wrapper": [
+     "firefox",
+     {
+      "executable": "$APPDIR/Firefox.app/Contents/MacOS/firefox"
+     }
+    ],
+    "target": "$HOMEBREW_PREFIX/bin/firefox"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "/Library/Logs/DiagnosticReports/firefox_*",
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.mozilla.firefox.sfl*",
+       "~/Library/Application Support/CrashReporter/firefox_*",
+       "~/Library/Application Support/Firefox",
+       "~/Library/Caches/Firefox",
+       "~/Library/Caches/Mozilla/updates/Applications/Firefox",
+       "~/Library/Caches/org.mozilla.crashreporter",
+       "~/Library/Caches/org.mozilla.firefox",
+       "~/Library/Preferences/org.mozilla.crashreporter.plist",
+       "~/Library/Preferences/org.mozilla.firefox.plist",
+       "~/Library/Saved Application State/org.mozilla.firefox.savedState",
+       "~/Library/WebKit/org.mozilla.firefox"
+      ],
+      "rmdir": [
+       "~/Library/Application Support/Mozilla",
+       "~/Library/Caches/Mozilla",
+       "~/Library/Caches/Mozilla/updates",
+       "~/Library/Caches/Mozilla/updates/Applications"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ],
+  "name": [
+   "Mozilla Firefox"
+  ]
+ },
+ {
+  "token": "firefox@beta",
+  "version": "163.0b2",
+  "artifacts": [
+   {
+    "app": [
+     "Firefox.app"
+    ],
+    "target": "/Applications/Firefox.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "/Library/Logs/DiagnosticReports/firefox_*",
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.mozilla.firefox.sfl*",
+       "~/Library/Application Support/CrashReporter/firefox_*",
+       "~/Library/Application Support/Firefox",
+       "~/Library/Caches/Firefox",
+       "~/Library/Caches/Mozilla/updates/Applications/Firefox",
+       "~/Library/Caches/org.mozilla.crashreporter",
+       "~/Library/Caches/org.mozilla.firefox",
+       "~/Library/Preferences/org.mozilla.crashreporter.plist",
+       "~/Library/Preferences/org.mozilla.firefox.plist",
+       "~/Library/Saved Application State/org.mozilla.firefox.savedState",
+       "~/Library/WebKit/org.mozilla.firefox"
+      ],
+      "rmdir": [
+       "~/Library/Application Support/Mozilla",
+       "~/Library/Caches/Mozilla",
+       "~/Library/Caches/Mozilla/updates",
+       "~/Library/Caches/Mozilla/updates/Applications"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ],
+  "name": [
+   "Mozilla Firefox Beta"
+  ]
+ },
+ {
+  "token": "firefox@esr",
+  "version": "153.9.0",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "org.mozilla.firefox",
+      "delete": "/Library/Logs/DiagnosticReports/firefox_*"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Firefox.app"
+    ],
+    "target": "/Applications/Firefox.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/org.mozilla.firefox.sfl*",
+       "~/Library/Application Support/CrashReporter/firefox_*",
+       "~/Library/Application Support/Firefox",
+       "~/Library/Caches/Firefox",
+       "~/Library/Caches/Mozilla/updates/Applications/Firefox",
+       "~/Library/Caches/org.mozilla.crashreporter",
+       "~/Library/Caches/org.mozilla.firefox",
+       "~/Library/Preferences/org.mozilla.crashreporter.plist",
+       "~/Library/Preferences/org.mozilla.firefox.plist",
+       "~/Library/Saved Application State/org.mozilla.firefox.savedState",
+       "~/Library/WebKit/org.mozilla.firefox"
+      ],
+      "rmdir": [
+       "~/Library/Application Support/Mozilla",
+       "~/Library/Caches/Mozilla",
+       "~/Library/Caches/Mozilla/updates",
+       "~/Library/Caches/Mozilla/updates/Applications"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ],
+  "name": [
+   "Mozilla Firefox ESR",
+   "Mozilla Firefox Extended Support Release"
+  ]
+ },
+ {
+  "token": "aside",
+  "version": "2.0.2649.138",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "launchctl": [
+       "application.at.studio.AsideBrowser.daemon.*",
+       "at.studio.AsideBrowser.UpdaterPrivilegedHelper",
+       "at.studio.AsideKeystone.agent",
+       "at.studio.asidekeystone.agent",
+       "at.studio.AsideKeystone.xpcservice",
+       "at.studio.asidekeystone.xpcservice",
+       "at.studio.AsideUpdater.wake"
+      ],
+      "quit": "at.studio.AsideBrowser",
+      "signal": [
+       [
+        "TERM",
+        "at.studio.AsideBrowser"
+       ],
+       [
+        "TERM",
+        "at.studio.AsideUpdater"
+       ]
+      ],
+      "delete": [
+       "/Library/LaunchDaemons/at.studio.AsideBrowser.UpdaterPrivilegedHelper.plist",
+       "/Library/PrivilegedHelperTools/at.studio.AsideBrowser.UpdaterPrivilegedHelper",
+       "~/Library/LaunchAgents/at.studio.asidekeystone.agent.plist",
+       "~/Library/LaunchAgents/at.studio.asidekeystone.xpcservice.plist",
+       "~/Library/LaunchAgents/at.studio.AsideUpdater.wake.plist"
+      ]
+     }
+    ]
+   },
+   {
+    "app": [
+     "Aside.app"
+    ],
+    "target": "/Applications/Aside.app"
+   },
+   {
+    "zap": [
+     {
+      "launchctl": [
+       "at.studio.AsideKeystone.agent",
+       "at.studio.AsideKeystone.daemon"
+      ],
+      "trash": [
+       "/Library/Aside/Aside Brand.plist",
+       "/Library/Aside/AsideSoftwareUpdate",
+       "~/.aside",
+       "~/Library/Application Support/Aside",
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/at.studio.AsideBrowser.sfl*",
+       "~/Library/Aside",
+       "~/Library/Caches/Aside",
+       "~/Library/Caches/aside-memory",
+       "~/Library/Caches/at.studio.AsideBrowser",
+       "~/Library/Caches/at.studio.AsideKeystone",
+       "~/Library/Caches/at.studio.AsideKeystone.Agent",
+       "~/Library/Caches/at.studio.AsideUpdater",
+       "~/Library/HTTPStorages/at.studio.AsideBrowser",
+       "~/Library/HTTPStorages/at.studio.AsideBrowser.binarycookies",
+       "~/Library/HTTPStorages/at.studio.AsideUpdater",
+       "~/Library/LaunchAgents/at.studio.AsideKeystone.agent.plist",
+       "~/Library/LaunchAgents/at.studio.AsideKeystone.xpcservice.plist",
+       "~/Library/LaunchAgents/at.studio.AsideUpdater.wake.plist",
+       "~/Library/Preferences/at.studio.AsideBrowser.plist",
+       "~/Library/Preferences/at.studio.AsideKeystone.Agent.plist",
+       "~/Library/Saved Application State/at.studio.AsideBrowser.savedState",
+       "~/Library/WebKit/at.studio.AsideBrowser"
+      ],
+      "rmdir": "/Library/Aside"
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura"
+  ],
+  "name": [
+   "Aside"
+  ]
+ },
+ {
+  "token": "t3-code@nightly",
+  "version": "0.1.16-nightly.20261209.5980",
+  "artifacts": [
+   {
+    "app": [
+     "T3 Code (Nightly).app"
+    ],
+    "target": "/Applications/T3 Code (Nightly).app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.t3tools.t3code.sfl*",
+       "~/Library/Application Support/T3 Code (Alpha)",
+       "~/Library/Application Support/t3code",
+       "~/Library/Application Support/t3code-v2",
+       "~/Library/Caches/com.t3tools.t3code",
+       "~/Library/Caches/t3code-updater",
+       "~/Library/HTTPStorages/com.t3tools.t3code",
+       "~/Library/Preferences/com.t3tools.t3code.plist",
+       "~/Library/Saved Application State/com.t3tools.t3code.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {
+   "x86_64_linux": {
+    "artifacts": [
+     {
+      "app_image": [
+       "T3-Code-Nightly-x86_64.AppImage",
+       {
+        "target": "T3 Code Nightly.AppImage"
+       }
+      ],
+      "target": "/$HOME/Applications/T3 Code Nightly.AppImage"
+     },
+     {
+      "zap": [
+       {
+        "trash": [
+         "~/.cache/t3code-updater",
+         "~/.config/T3 Code (Alpha)",
+         "~/.config/t3code",
+         "~/.config/t3code-v2",
+         "~/.local/share/applications/com.t3tools.T3Code.desktop",
+         "~/.local/share/icons/com.t3tools.T3Code.desktop.png",
+         "~/.local/share/icons/hicolor/256x256/apps/com.t3tools.T3Code.png",
+         "~/.local/share/icons/hicolor/256x256/apps/com.t3tools.t3code.png"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "arm64_linux": {
+    "artifacts": [
+     {
+      "app_image": [
+       "T3-Code-Nightly-arm64.AppImage",
+       {
+        "target": "T3 Code Nightly.AppImage"
+       }
+      ],
+      "target": "/$HOME/Applications/T3 Code Nightly.AppImage"
+     },
+     {
+      "zap": [
+       {
+        "trash": [
+         "~/.cache/t3code-updater",
+         "~/.config/T3 Code (Alpha)",
+         "~/.config/t3code",
+         "~/.config/t3code-v2",
+         "~/.local/share/applications/com.t3tools.T3Code.desktop",
+         "~/.local/share/icons/com.t3tools.T3Code.desktop.png",
+         "~/.local/share/icons/hicolor/256x256/apps/com.t3tools.T3Code.png",
+         "~/.local/share/icons/hicolor/256x256/apps/com.t3tools.t3code.png"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "x86_64_linux",
+   "arm64_linux"
+  ],
+  "name": [
+   "T3 Code Nightly"
+  ]
+ },
+ {
+  "token": "aerial",
+  "version": "4.2.0",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "com.glouel.Aerial-App"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Aerial.app"
+    ],
+    "target": "/Applications/Aerial.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "/Users/Shared/Aerial",
+       "~/Library/Application Scripts/com.glouel.Aerial-App.AerialScreenSaverExtension",
+       "~/Library/Application Support/Aerial",
+       "~/Library/Caches/com.glouel.Aerial-App",
+       "~/Library/Containers/com.apple.ScreenSaver.Engine.legacyScreenSaver.x86-64/Data/Library/Application Support/Aerial",
+       "~/Library/Containers/com.apple.ScreenSaver.Engine.legacyScreenSaver.x86-64/Data/Library/Caches/Aerial",
+       "~/Library/Containers/com.apple.ScreenSaver.Engine.legacyScreenSaver/Data/Library/Application Support/Aerial",
+       "~/Library/Containers/com.apple.ScreenSaver.Engine.legacyScreenSaver/Data/Library/Caches/Aerial",
+       "~/Library/Containers/com.apple.ScreenSaver.Engine.legacyScreenSaver/Data/Library/Preferences/ByHost/com.JohnCoates.Aerial*.plist",
+       "~/Library/Containers/com.glouel.Aerial-App",
+       "~/Library/Containers/com.glouel.Aerial-App.AerialScreenSaverExtension",
+       "~/Library/Containers/com.glouel.Aerial-App.ScreenSaverExtension",
+       "~/Library/HTTPStorages/com.glouel.Aerial-App",
+       "~/Library/Logs/Aerial",
+       "~/Library/Preferences/ByHost/com.JohnCoates.Aerial*",
+       "~/Library/Preferences/com.glouel.Aerial-App.plist",
+       "~/Library/Saved Application State/com.glouel.Aerial-App.savedState",
+       "~/Library/Screen Savers/Aerial.saver"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {
+   "sequoia": {
+    "version": "4.0.16"
+   },
+   "arm64_sequoia": {
+    "version": "4.0.16"
+   },
+   "x86_64_linux": {
+    "version": null
+   },
+   "arm64_linux": {
+    "version": null
+   }
+  },
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia"
+  ],
+  "name": [
+   "Aerial"
+  ]
+ },
+ {
+  "token": "adrafinil",
+  "version": "1.15.0",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "glass.kagerou.adrafinil"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Adrafinil.app"
+    ],
+    "target": "/Applications/Adrafinil.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Support/Adrafinil",
+       "~/Library/Caches/glass.kagerou.adrafinil",
+       "~/Library/Preferences/glass.kagerou.adrafinil.plist",
+       "~/Library/Saved Application State/glass.kagerou.adrafinil.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe"
+  ],
+  "name": [
+   "Adrafinil"
+  ]
+ },
+ {
+  "token": "cleanmymac",
+  "version": "5.7.5,50705.0.2612010949",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "launchctl": [
+       "com.macpaw.CleanMyMac5.HealthMonitor",
+       "com.macpaw.CleanMyMac5.Menu"
+      ],
+      "quit": [
+       "com.macpaw.CleanMyMac5",
+       "com.macpaw.CleanMyMac5.HealthMonitor",
+       "com.macpaw.CleanMyMac5.Menu"
+      ],
+      "login_item": "CleanMyMac 5 Menu",
+      "delete": "/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent"
+     }
+    ]
+   },
+   {
+    "app": [
+     "CleanMyMac_5.app",
+     {
+      "target": "CleanMyMac.app"
+     }
+    ],
+    "target": "/Applications/CleanMyMac.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "/Library/LaunchDaemons/com.macpaw.CleanMyMac5.Agent.plist",
+       "/Library/PrivilegedHelperTools/com.macpaw.CleanMyMac5.Agent",
+       "/Users/Shared/CleanMyMac_5",
+       "~/Library/Application Scripts/*.com.macpaw.CleanMyMac*[0-9]",
+       "~/Library/Application Scripts/com.macpaw.CleanMyMac5.AppIntentsExtension",
+       "~/Library/Application Scripts/com.macpaw.CleanMyMac5.FinderSyncExtension",
+       "~/Library/Application Support/CleanMyMac_5",
+       "~/Library/Caches/com.macpaw.CleanMyMac5*",
+       "~/Library/Caches/SentryCrash/CleanMyMac_5",
+       "~/Library/Containers/com.macpaw.CleanMyMac5.AppIntentsExtension",
+       "~/Library/Containers/com.macpaw.CleanMyMac5.FinderSyncExtension",
+       "~/Library/Group Containers/*.com.macpaw.CleanMyMac*[0-9]",
+       "~/Library/HTTPStorages/com.macpaw.CleanMyMac5*",
+       "~/Library/LaunchAgents/com.macpaw.CleanMyMac5.Updater.plist",
+       "~/Library/Logs/com.macpaw.CleanMyMac5",
+       "~/Library/Preferences/com.macpaw.CleanMyMac5.plist",
+       "~/Library/Saved Application State/com.macpaw.CleanMyMac5.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey",
+   "big_sur",
+   "arm64_big_sur"
+  ],
+  "name": [
+   "CleanMyMac"
+  ]
+ },
+ {
+  "token": "shottr",
+  "version": "1.10.0b",
+  "artifacts": [
+   {
+    "uninstall": [
+     {
+      "quit": "cc.ffitch.shottr"
+     }
+    ]
+   },
+   {
+    "app": [
+     "Shottr.app"
+    ],
+    "target": "/Applications/Shottr.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Scripts/cc.ffitch.shottr",
+       "~/Library/Application Scripts/cc.ffitch.shottr-LaunchAtLoginHelper",
+       "~/Library/Containers/cc.ffitch.shottr",
+       "~/Library/Containers/cc.ffitch.shottr-LaunchAtLoginHelper"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": true,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey"
+  ],
+  "name": [
+   "Shottr"
+  ]
+ },
+ {
+  "token": "1password@nightly",
+  "version": "latest",
+  "artifacts": [
+   {
+    "app": [
+     "1Password.app"
+    ],
+    "target": "/Applications/1Password.app"
+   },
+   {
+    "zap": [
+     {
+      "trash": [
+       "~/Library/Application Scripts/2BUA8C4S2C.com.1password",
+       "~/Library/Application Scripts/2BUA8C4S2C.com.1password.browser-helper",
+       "~/Library/Application Scripts/com.1password.1password-launcher",
+       "~/Library/Application Scripts/com.1password.browser-support",
+       "~/Library/Application Support/1Password",
+       "~/Library/Application Support/CrashReporter/1Password*.plist",
+       "~/Library/Containers/2BUA8C4S2C.com.1password.browser-helper",
+       "~/Library/Containers/com.1password.1password-launcher",
+       "~/Library/Containers/com.1password.browser-support",
+       "~/Library/Group Containers/*.com.1password",
+       "~/Library/Group Containers/*.com.agilebits",
+       "~/Library/Logs/DiagnosticReports/1Password*",
+       "~/Library/Preferences/*1password.plist",
+       "~/Library/Saved Application State/com.1password.1password.savedState"
+      ]
+     }
+    ]
+   }
+  ],
+  "auto_updates": null,
+  "deprecated": false,
+  "disabled": false,
+  "variations": {},
+  "supported_platforms": [
+   "golden_gate",
+   "arm64_golden_gate",
+   "tahoe",
+   "arm64_tahoe",
+   "sequoia",
+   "arm64_sequoia",
+   "sonoma",
+   "arm64_sonoma",
+   "ventura",
+   "arm64_ventura",
+   "monterey",
+   "arm64_monterey"
+  ],
+  "name": [
+   "1Password Nightly"
+  ]
+ }
+]

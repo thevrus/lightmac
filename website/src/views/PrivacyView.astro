@@ -1,0 +1,94 @@
+---
+import TextPage from "../components/TextPage.astro";
+import Document from "../layouts/Document.astro";
+import { LEGAL, publisher } from "../legal";
+
+/*
+  English-only on purpose, like the other legal pages (website/README.md). Document trims hreflang alternates to English for this route, and the
+  language menu does the same. Drop both when a translation ships.
+  When the app or the site sends something new, change this page with it.
+*/
+---
+
+<Document title="Privacy Policy · LightMac" description="What LightMac does with personal data: what stays on your Mac, the few requests that leave it, and your rights.">
+  <TextPage title="Privacy Policy" lede="LightMac works on your Mac. This page says what personal data it touches, the little that leaves the Mac, and the rights you have over it, wherever you live.">
+    <p>Last updated: {LEGAL.effectiveDate}.</p>
+
+    <h2>Who is responsible</h2>
+    <p>
+      {publisher ? `The controller for this processing is ${publisher}.` : "The publisher of LightMac is the controller for this processing."}
+      Questions and privacy requests go to <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.
+      {LEGAL.euRepresentative && <>Our representative in the European Union is {LEGAL.euRepresentative}.</>}
+    </p>
+    <p>This policy covers the LightMac app for macOS, the <code>clm</code> command-line tool, and this website.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Scanning, cleaning, uninstalling, health readings and Ask run on your Mac. Your file names, paths and app lists stay there.</li>
+      <li>LightMac has no account and no sign-in.</li>
+      <li>It goes online for four things you ask for or can switch off: update checks, downloading apps through Homebrew, an internet speed test when you press it, and anonymous usage counts that are <strong>off</strong> until you turn them on.</li>
+      <li>This website sets no cookies and runs no analytics.</li>
+      <li>We do not sell personal data, ever, and there is no advertising in LightMac.</li>
+    </ul>
+
+    <h2>What stays on your Mac</h2>
+    <p>When you scan or clean, LightMac reads file and folder names, sizes and dates on this Mac, and reads which apps are installed and running. That reading stays on the Mac, except the flows below. The last scan is kept in a saved index at <code>~/Library/Application Support/clmfm/index.json</code>, and every clean and uninstall is recorded in a journal beside it, so Undo works. Settings live in the app's own preferences on this Mac. Delete that support folder and LightMac forgets all of it; the Trash keeps what was moved there, as with any app.</p>
+    <p>Ask uses Apple's on-device model when your Mac has it. Your question and the scan context stay on the Mac. Health readings (battery, disk, memory, connected accessories) are likewise read and shown on the Mac only.</p>
+
+    <h2>What leaves your Mac</h2>
+    <h3>Update checks</h3>
+    <p>About once a day, if automatic checks are on, LightMac asks GitHub Releases for its update feed (<code>appcast.xml</code>). GitHub sees the request itself: IP address, time, and the user agent, which names the macOS and app versions. System profiling is off; no hardware details are sent. Nothing downloads or installs until you press the install button. Turn automatic checks off in Settings, Updates, and the requests stop. Legal basis: legitimate interest in keeping the software you use secure and current, and performance of the license you accepted.</p>
+
+    <h3>Homebrew and app downloads</h3>
+    <p>When you browse the store or install apps, LightMac fetches Homebrew's public catalog from <code>formulae.brew.sh</code> and downloads installers from GitHub and from each app maker's own server. Those are plain HTTPS requests for public files: no account, and nothing about you in the request beyond what any download shows the server (IP address, time, user agent). Every Homebrew command LightMac runs sets <code>HOMEBREW_NO_ANALYTICS=1</code>, so Homebrew's own usage analytics stays off for anything LightMac starts. Installing Homebrew itself runs Homebrew's official installer, which follows Homebrew's own privacy practice. Legal basis: the contract for the setup task you asked for.</p>
+
+    <h3>Internet Speed, only when you press it</h3>
+    <p>Internet Speed on the Tools page runs the speed test built into macOS (<code>networkQuality</code>), which sends and receives test data with Apple's servers. Apple sees your IP address, as any server does. LightMac shows the result on your Mac and sends it nowhere. It never runs by itself. Legal basis: the contract for the test you asked for.</p>
+
+    <h3>Anonymous usage counts (opt-in, off by default)</h3>
+    <p>Only if you turn on "Share anonymous usage" in Settings does LightMac send counts to PostHog, our analytics provider. The list is closed and lives in one place in the code: app opened; scan finished; clean finished; clean undone; app uninstalled; apps installed. A scan or clean carries only a size range (for example "1-5GB"), never exact bytes. An install carries only how many apps. Never a file name, app name, cask name, path, screen name, or anything you keep. PostHog adds which macOS and LightMac version sent it. Person profiles are off, GeoIP is off, and the analytics software is not set up at all until you opt in. PostHog's servers still see the IP address of each request, as any server does. Turning the switch off stops new events at once. Legal basis: your consent, which you can withdraw either by that switch or by writing to us.</p>
+    <p>Analytics region: {LEGAL.analyticsHost}.</p>
+
+    <h3>A problem report, only if you send one</h3>
+    <p>The app never sends a report by itself. If you choose to report a problem, LightMac composes a text you can read first: app and macOS versions, Mac model and chip, whether Full Disk Access is on, and your last clean as counts and sizes per category, plus the note you type. No paths are written out, unless you tick the box that adds the flagged item's real path. Pressing the button opens that text in your browser as a prefilled GitHub issue; it is sent only if you submit it there. Legal basis: your consent to that send.</p>
+
+    <h2>This website</h2>
+    <p>The site is static pages. It sets no cookies and runs no analytics. It stores one item in your browser's local storage, <code>lightmac-lang</code>, which remembers the language you picked so the site opens in it next time. That storage is strictly necessary for the service you asked for (the site in your language), so there is no cookie banner to refuse; the <a href="/en/cookies/">Cookies page</a> lists it anyway. Whoever hosts the site sees ordinary server logs for each visit: IP address, user agent, page address and time. {LEGAL.websiteHost} Legal basis: legitimate interest in serving and securing the site.</p>
+    <p>The Download button goes to GitHub Releases. From that click, GitHub's own privacy policy covers what GitHub sees.</p>
+
+    <h2>Who receives data</h2>
+    <ul>
+      <li><strong>GitHub</strong> (Microsoft): update feed, downloads, and problem-report issues you submit.</li>
+      <li><strong>Apple</strong>: the speed test, only when you press Internet Speed.</li>
+      <li><strong>PostHog</strong>: only the opt-in counts above, and only after you turn them on.</li>
+      <li><strong>Homebrew and each app maker</strong>: the download requests you start.</li>
+      <li><strong>Our website host</strong>: server logs, as above.</li>
+    </ul>
+    <p>We do not sell or rent personal data, and we do not share it for advertising.</p>
+
+    <h2>Transfers outside your country</h2>
+    <p>Some of the companies above are based outside your country, including outside the European Economic Area and the United Kingdom. Where personal data crosses a border, it is covered by the transfer mechanism that applies there: an adequacy decision where one exists, or standard contractual clauses (or the UK equivalent) in the provider's data-processing terms. Analytics sent to the EU region stays in the EU; update checks and downloads go to GitHub and app makers wherever they serve from.</p>
+
+    <h2>How long data is kept</h2>
+    <ul>
+      <li>On your Mac: the index, journal and settings until you delete the support folder or uninstall; what Clean moved to the Trash is deleted after 7 days unless you turn that off in Settings, and Undo works until then or until you empty the Trash; other things in the Trash are not touched by this.</li>
+      <li>Opt-in counts: kept in PostHog only as long as the project setting allows; find your events by writing to us, and turning the switch off stops new ones.</li>
+      <li>Website logs: as long as the host keeps them (see above).</li>
+      <li>A problem report you submit: kept as a GitHub issue until it is closed and deleted.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>Whatever laws apply where you live, you can ask us to access, correct, export or delete the personal data we hold about you, to stop a use we based on legitimate interests, and to restrict processing while we check a request. Write to <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a> and we will answer within the time your law sets (one month under the GDPR and UK GDPR; 45 days under California law). Turning "Share anonymous usage" off is the fastest way to stop analytics.</p>
+    <p>In the European Union you can also complain to your local data protection authority, and in the United Kingdom to the Information Commissioner's Office. In the United States, California residents have the right to know, delete and correct personal information, and to opt out of its sale or sharing; LightMac does not sell or share personal information for cross-context behavioral advertising, so there is nothing to opt out of there. Residents of Brazil, Canada, Australia, Japan and South Korea can use the same address for access, correction and deletion requests under their laws.</p>
+    <p>One honest limit: data that never leaves your Mac (your scan index and journal) is erased by deleting the app's support folder, not by writing to us.</p>
+
+    <h2>Children</h2>
+    <p>LightMac is a tool for people who manage their own Mac. It is not directed at children, has no accounts, and collects nothing aimed at them. Please do not use it if you are under 16, or under the age at which your country allows you to consent alone.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If a change alters what leaves the Mac, who receives it, or why, the updated policy is posted here with a new date before it takes effect, and the opt-in switch stays off for anyone who has not turned it on. The closed list of analytics events in the code is the reference; anything added to it appears here first.</p>
+
+    <h2>Contact</h2>
+    <p>{publisher && `${publisher}. `}Email: <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>. See also the <a href="/en/terms/">Terms</a> and the <a href="/en/cookies/">Cookies page</a>.</p>
+  </TextPage>
+</Document>

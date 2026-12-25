@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "browsers",
+      "title": "Browsers",
+      "pick": "firefox",
+      "apps": [
+        { "token": "firefox", "pricing": "openSource" },
+        { "token": "google-chrome", "pricing": "free" },
+        { "token": "brave-browser", "pricing": "openSource" },
+        { "token": "zen", "pricing": "openSource" },
+        { "token": "microsoft-edge", "pricing": "free" },
+        { "token": "vivaldi", "pricing": "free" },
+        { "token": "orion", "pricing": "free" }
+      ]
+    },
+    {
+      "id": "terminals",
+      "title": "Terminals",
+      "pick": "ghostty",
+      "apps": [
+        { "token": "ghostty", "pricing": "openSource" },
+        { "token": "iterm2", "pricing": "openSource" },
+        { "token": "warp", "pricing": "free" },
+        { "token": "kitty", "pricing": "openSource" },
+        { "token": "wezterm", "pricing": "openSource" }
+      ]
+    },
+    {
+      "id": "editors",
+      "title": "Code editors",
+      "pick": "visual-studio-code",
+      "apps": [
+        { "token": "visual-studio-code", "pricing": "free" },
+        { "token": "zed", "pricing": "openSource" },
+        { "token": "vscodium", "pricing": "openSource" },
+        { "token": "sublime-text", "pricing": "paid" },
+        { "token": "jetbrains-toolbox", "pricing": "free" }
+      ]
+    },
+    {
+      "id": "chat",
+      "title": "Chat and calls",
+      "pick": "signal",
+      "apps": [
+        { "token": "signal", "pricing": "openSource" },
+        { "token": "slack", "pricing": "free" },
+        { "token": "discord", "pricing": "free" },
+        { "token": "whatsapp", "pricing": "free" },
+        { "token": "telegram", "pricing": "openSource" },
+        { "token": "zoom", "pricing": "free" },
+        { "token": "microsoft-teams", "pricing": "free" }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Notes",
+      "pick": "obsidian",
+      "apps": [
+        { "token": "obsidian", "pricing": "free" },
+        { "token": "notion", "pricing": "free" },
+        { "token": "logseq", "pricing": "openSource" },
+        { "token": "joplin", "pricing": "openSource" },
+        { "token": "anytype", "pricing": "free" },
+        { "token": "craft", "pricing": "free" }
+      ]
+    },
+    {
+      "id": "passwords",
+      "title": "Password managers",
+      "pick": "bitwarden",
+      "apps": [
+        { "token": "bitwarden", "pricing": "openSource" },
+        { "token": "1password", "pricing": "paid" },
+        { "token": "keepassxc", "pricing": "openSource" },
+        { "token": "proton-pass", "pricing": "openSource" }
+      ]
+    },
+    {
+      "id": "utilities",
+      "title": "Utilities",
+      "pick": "raycast",
+      "apps": [
+        { "token": "raycast", "pricing": "free" },
+        { "token": "rectangle", "pricing": "openSource" },
+        { "token": "alt-tab", "pricing": "openSource" },
+        { "token": "stats", "pricing": "openSource" },
+        { "token": "maccy", "pricing": "openSource" },
+        { "token": "keka", "pricing": "openSource" },
+        { "token": "jordanbaird-ice", "pricing": "openSource" },
+        { "token": "the-unarchiver", "pricing": "free" }
+      ]
+    },
+    {
+      "id": "developer",
+      "title": "Developer tools",
+      "pick": "orbstack",
+      "apps": [
+        { "token": "orbstack", "pricing": "free" },
+        { "token": "docker-desktop", "pricing": "free" },
+        { "token": "github", "pricing": "openSource" },
+        { "token": "postman", "pricing": "free" },
+        { "token": "bruno", "pricing": "openSource" },
+        { "token": "dbeaver-community", "pricing": "openSource" },
+        { "token": "tableplus", "pricing": "paid" },
+        { "token": "utm", "pricing": "openSource" }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Media",
+      "pick": "iina",
+      "apps": [
+        { "token": "iina", "pricing": "openSource" },
+        { "token": "vlc", "pricing": "openSource" },
+        { "token": "spotify", "pricing": "free" },
+        { "token": "handbrake-app", "pricing": "openSource" },
+        { "token": "obs", "pricing": "openSource" },
+        { "token": "audacity", "pricing": "openSource" },
+        { "token": "gimp", "pricing": "openSource" },
+        { "token": "inkscape", "pricing": "openSource" }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI apps",
+      "pick": "ollama-app",
+      "apps": [
+        { "token": "ollama-app", "pricing": "openSource" },
+        { "token": "claude", "pricing": "free" },
+        { "token": "chatgpt", "pricing": "free" },
+        { "token": "lm-studio", "pricing": "free" },
+        { "token": "perplexity", "pricing": "free" },
+        { "token": "claude-code", "pricing": "paid" },
+        { "token": "codex", "pricing": "openSource" }
+      ]
+    }
+  ]
+}

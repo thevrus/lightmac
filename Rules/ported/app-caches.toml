@@ -1,0 +1,427 @@
+# Ported paths, GPL-3.0. NOTICE names the project they come from, SOURCE_COMMIT the commit:
+# the literal cache, log and temp paths its lib/clean/*.sh scripts remove, in our rule schema.
+# `source` names the upstream file and line. Paths Rules/poo already covers, upstream's protected paths and
+# paths built at run time are left out. Generated once; edit by hand from here.
+# `each = true` where upstream empties the folder (`dir/*`) instead of removing it: the folder stays.
+
+[[rule]]
+id = "ported.app-caches.vs-code-cache"
+name = "VS Code cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/Code/WebStorage/*/CacheStorage"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Code", "Electron"]
+source = "upstream:app_caches.sh:626"
+description = "VS Code cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.codebuddy-extension-logs"
+name = "CodeBuddy Extension logs"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/CodeBuddyExtension/logs"]
+each = true
+files = true
+cost = "none"
+running_apps = ["CodeBuddy", "Electron"]
+source = "upstream:app_caches.sh:650"
+description = "CodeBuddy Extension logs. Nothing to rebuild; apps and tools write new ones."
+
+[[rule]]
+id = "ported.app-caches.codebuddy-cn-cache"
+name = "CodeBuddy CN cache"
+bucket = "ai"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/CodeBuddy CN/CachedData", "~/Library/Application Support/CodeBuddy CN/CachedExtensionVSIXs", "~/Library/Application Support/CodeBuddy CN/logs"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["CodeBuddy", "Electron"]
+source = "upstream:app_caches.sh:656"
+description = "CodeBuddy CN cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.cursor-cache"
+name = "Cursor cache"
+bucket = "ai"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/Cursor/WebStorage/*/CacheStorage"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Cursor"]
+source = "upstream:app_caches.sh:669"
+description = "Cursor cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.futu-update-downloads"
+name = "Futu update downloads"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/cn.futu.niuniu.nx/Data/Library/Application Support/LiveUpdate/mac_qtnn"]
+each = true
+files = true
+cost = "redownload"
+running_apps = ["Futu NiuNiu", "富途牛牛"]
+source = "upstream:app_caches.sh:2068"
+description = "Futu update downloads. Downloaded again when the tool or app needs it."
+
+[[rule]]
+id = "ported.app-caches.netnewswire-cache"
+name = "NetNewsWire cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.ranchero.NetNewsWire-Evergreen/Data/Library/Caches"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["NetNewsWire"]
+source = "upstream:app_caches.sh:2084"
+description = "NetNewsWire cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.mindnode-cache"
+name = "MindNode cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.ideasoncanvas.mindnode/Data/Library/Caches"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["MindNode"]
+source = "upstream:app_caches.sh:2085"
+description = "MindNode cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.spacedrive-thumbnail-cache"
+name = "Spacedrive thumbnail cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/spacedrive/thumbnails"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["spacedrive"]
+source = "upstream:app_caches.sh:2087"
+description = "Spacedrive thumbnail cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.folo-cache"
+name = "Folo cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/is.follow/Data/Library/Application Support/Folo/Cache/Cache_Data"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Folo"]
+source = "upstream:app_caches.sh:2088"
+description = "Folo cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.podcasts-artwork-cache"
+name = "Podcasts artwork cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.apple.podcasts/Data/tmp/*.heic"]
+cost = "rebuild"
+running_apps = ["Podcasts"]
+source = "upstream:app_caches.sh:2099"
+description = "Podcasts artwork cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.podcasts-image-cache"
+name = "Podcasts image cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.apple.podcasts/Data/tmp/*.img"]
+cost = "rebuild"
+running_apps = ["Podcasts"]
+source = "upstream:app_caches.sh:2100"
+description = "Podcasts image cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.podcasts-download-temp"
+name = "Podcasts download temp"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.apple.podcasts/Data/tmp/*CFNetworkDownload*.tmp"]
+cost = "none"
+running_apps = ["Podcasts"]
+source = "upstream:app_caches.sh:2101"
+description = "Podcasts download temp. Nothing to rebuild; apps and tools write new ones."
+
+[[rule]]
+id = "ported.app-caches.qq-music-streaming-cache"
+name = "QQ Music streaming cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.QQMusicMac/Data/Library/Application Support/QQMusicMac/iRRCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["QQMusic"]
+source = "upstream:app_caches.sh:2110"
+description = "QQ Music streaming cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.qq-music-logs"
+name = "QQ Music logs"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.QQMusicMac/Data/Library/Application Support/QQMusicMac/iLog"]
+each = true
+files = true
+cost = "none"
+running_apps = ["QQMusic"]
+source = "upstream:app_caches.sh:2111"
+description = "QQ Music logs. Nothing to rebuild; apps and tools write new ones."
+
+[[rule]]
+id = "ported.app-caches.qq-music-cache"
+name = "QQ Music cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.QQMusicMac/Data/Library/Application Support/QQMusicMac/iCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["QQMusic"]
+source = "upstream:app_caches.sh:2112"
+description = "QQ Music cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.qq-music-temp-files"
+name = "QQ Music temp files"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.QQMusicMac/Data/Library/Application Support/QQMusicMac/iTemp"]
+each = true
+files = true
+cost = "none"
+running_apps = ["QQMusic"]
+source = "upstream:app_caches.sh:2113"
+description = "QQ Music temp files. Nothing to rebuild; apps and tools write new ones."
+
+[[rule]]
+id = "ported.app-caches.qq-music-container-cache"
+name = "QQ Music container cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.QQMusicMac/Data/Library/Caches"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["QQMusic"]
+source = "upstream:app_caches.sh:2115"
+description = "QQ Music container cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.tencent-video-old-installer"
+name = "Tencent Video old installer"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.tenvideo/Data/Library/Application Support/Upgrade"]
+each = true
+files = true
+cost = "redownload"
+running_apps = ["Tencent Video", "腾讯视频"]
+source = "upstream:app_caches.sh:2129"
+description = "Tencent Video old installer. Downloaded again when the tool or app needs it."
+
+[[rule]]
+id = "ported.app-caches.tencent-video-native-cache"
+name = "Tencent Video native cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.tenvideo/Data/Library/Application Support/VideoNative"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Tencent Video", "腾讯视频"]
+source = "upstream:app_caches.sh:2130"
+description = "Tencent Video native cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.tencent-video-document-cache"
+name = "Tencent Video document cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.tencent.tenvideo/Data/Library/Application Support/documentCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["Tencent Video", "腾讯视频"]
+source = "upstream:app_caches.sh:2131"
+description = "Tencent Video document cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.senplayer-video-cache"
+name = "SenPlayer video cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Containers/com.wuziqi.SenPlayer/Data/tmp/videoCache"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["SenPlayer"]
+source = "upstream:app_caches.sh:2136"
+description = "SenPlayer video cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.lunar-client-offline-file-logs"
+name = "Lunar Client offline file logs"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/.lunarclient/offline/files/*/logs"]
+each = true
+files = true
+cost = "none"
+running_apps = ["Lunar Client"]
+source = "upstream:app_caches.sh:2246"
+description = "Lunar Client offline file logs. Nothing to rebuild; apps and tools write new ones."
+
+[[rule]]
+id = "ported.app-caches.zsh-completion-cache"
+name = "Zsh completion cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/.zcompdump*"]
+cost = "rebuild"
+source = "upstream:app_caches.sh:2282"
+description = "Zsh completion cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.vim-temporary-files"
+name = "Vim temporary files"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/.viminfo.tmp"]
+cost = "rebuild"
+source = "upstream:app_caches.sh:2284"
+description = "Vim temporary files. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.cacher-logs"
+name = "Cacher logs"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/.cacher/logs"]
+each = true
+files = true
+cost = "none"
+source = "upstream:app_caches.sh:2285"
+description = "Cacher logs. Nothing to rebuild; apps and tools write new ones."
+
+[[rule]]
+id = "ported.app-caches.kite-logs"
+name = "Kite logs"
+bucket = "junk"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/.kite/logs"]
+each = true
+files = true
+cost = "none"
+source = "upstream:app_caches.sh:2286"
+description = "Kite logs. Nothing to rebuild; apps and tools write new ones."
+
+[[rule]]
+id = "ported.app-caches.wetype-image-cache"
+name = "WeType image cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/WeType/com.onevcat.Kingfisher.ImageCache.WeType"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["WeType"]
+source = "upstream:app_caches.sh:2297"
+description = "WeType image cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.wetype-dict-update-cache"
+name = "WeType dict update cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/WeType/DictUpdate"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["WeType"]
+source = "upstream:app_caches.sh:2298"
+description = "WeType dict update cache. Rebuilt the next time the tool or app runs."
+
+[[rule]]
+id = "ported.app-caches.mihomo-party-cache"
+name = "Mihomo-party cache"
+bucket = "caches"
+group = "App caches"
+kind = "path"
+tags = ["ported", "app-caches"]
+paths = ["~/Library/Application Support/mihomo-party/logs"]
+each = true
+files = true
+cost = "rebuild"
+running_apps = ["mihomo-party"]
+source = "upstream:app_caches.sh:2307"
+description = "mihomo-party cache. Rebuilt the next time the tool or app runs."
+

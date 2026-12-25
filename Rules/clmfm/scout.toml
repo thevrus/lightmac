@@ -1,0 +1,62 @@
+# clmfm's own rules for small tool caches the imported packs miss. Found by reading what other
+# cleaners cover; the paths were checked against each tool's own source.
+# Each tool fetches its files again when they are missing, so these age like the caches in caches.toml.
+
+[[rule]]
+id = "clmfm.pyinstaller.cache"
+name = "PyInstaller cache"
+bucket = "caches"
+group = "Python"
+kind = "path"
+tags = ["python", "pyinstaller", "build-cache"]
+stacks = ["python"]
+paths = ["~/Library/Application Support/pyinstaller"]
+cost = "rebuild"
+rebuild = "Made again by the next pyinstaller build"
+warm_days = 30
+description = "Binaries PyInstaller caches between builds (bootloaders, dependency scans, UPX output). `pyinstaller --clean` empties it too."
+
+[rule.verification]
+evidence = "PyInstaller's configure.py puts its cache in ~/Library/Application Support/pyinstaller on macOS (or PYINSTALLER_CONFIG_DIR), and its docs say `--clean` removes that cache before a build."
+checked = "2026-12-11"
+reference = "https://github.com/pyinstaller/pyinstaller/blob/develop/PyInstaller/configure.py"
+
+[[rule]]
+id = "clmfm.playwright-go.driver"
+name = "Playwright for Go driver"
+bucket = "caches"
+group = "Test browsers"
+kind = "path"
+tags = ["go", "playwright", "browsers"]
+stacks = ["go", "playwright"]
+paths = ["~/Library/Caches/ms-playwright-go"]
+# One folder per driver version, as the imported `browsers.playwright` does for the browsers: old versions linger.
+each = true
+cost = "redownload"
+rebuild = "Downloaded again by `playwright install` or `playwright.Install()` in your code"
+warm_days = 30
+description = "The Node.js driver playwright-go downloads, one folder per version. The browsers themselves live in ms-playwright."
+
+[rule.verification]
+evidence = "playwright-go's run.go puts the driver in ~/Library/Caches/ms-playwright-go/<version> on macOS; Install() downloads it again from npm when it is missing."
+checked = "2026-12-11"
+reference = "https://github.com/playwright-community/playwright-go/blob/main/run.go"
+
+[[rule]]
+id = "clmfm.dotslash.cache"
+name = "DotSlash downloads"
+bucket = "caches"
+group = "Developer tools"
+kind = "path"
+tags = ["dotslash", "package-cache"]
+stacks = ["dotslash"]
+paths = ["~/Library/Caches/dotslash"]
+cost = "redownload"
+rebuild = "Fetched again the next time a DotSlash file runs"
+warm_days = 30
+description = "Tools DotSlash files downloaded and unpacked, kept by content hash."
+
+[rule.verification]
+evidence = "DotSlash's dotslash_cache.rs uses the platform cache folder plus dotslash (~/Library/Caches/dotslash on macOS, or DOTSLASH_CACHE). A missing artifact is fetched again and checked against its hash before it runs."
+checked = "2026-12-11"
+reference = "https://github.com/facebook/dotslash/blob/main/src/dotslash_cache.rs"

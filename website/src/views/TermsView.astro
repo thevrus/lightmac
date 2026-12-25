@@ -1,0 +1,48 @@
+---
+import TextPage from "../components/TextPage.astro";
+import Document from "../layouts/Document.astro";
+import { LEGAL, publisher } from "../legal";
+import { REPO_PUBLIC } from "../site";
+
+/*
+  English-only on purpose, like the other legal pages.
+  LightMac is free: nothing is sold, so there are no sale terms. The GPL parts show once the code is public (REPO_PUBLIC).
+*/
+---
+
+<Document title="Terms of Use · LightMac" description={`The terms for using LightMac and this website: ${REPO_PUBLIC ? "the GPL-3.0 license, safety," : "safety"} and what LightMac does not promise.`}>
+  <TextPage title="Terms of Use" lede="The rules for using LightMac and this website. Plain words first; the paragraphs they summarize are right under them.">
+    <p>Last updated: {LEGAL.effectiveDate}. {publisher && `Publisher: ${publisher}. `}Contact: <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.</p>
+
+    <h2>{REPO_PUBLIC ? "1. The software and its license" : "1. The software"}</h2>
+    <p>LightMac is free of charge. {REPO_PUBLIC && <>It is free software under the GNU General Public License version 3 (GPL-3.0). The full license text ships in the app and in the project's <code>LICENSE</code> file, and it governs your rights to run, study, share and modify the program. Nothing in these terms takes away a right the GPL-3.0 gives you. </>}App names, icons and trademarks shown in the store belong to their makers.</p>
+    <p>LightMac is provided for Macs with Apple silicon or Intel, on macOS 15 or later. It is a cleaning and setup tool: it finds files that apps can rebuild, moves what you confirm to the Trash, and installs apps through Homebrew. It does not scan for malware, and it does not promise to make a Mac faster.</p>
+
+    <h2>2. Using the website</h2>
+    <p>Articles and folder pages are general information, checked against sources at publication, not professional advice for your Mac. Measurements name their date and machine. You may link to pages here. The site sets no cookies and runs no analytics; the one stored preference is explained on the <a href="/en/cookies/">Cookies page</a>, and the <a href="/en/privacy/">Privacy Policy</a> covers visits.</p>
+
+    <h2>3. Safety, as far as terms can say it</h2>
+    <p>LightMac moves files to the Trash rather than deleting them, keeps a journal so a clean can be undone for up to 7 days (after that it permanently deletes what Clean moved, unless you turn that off in Settings), and refuses a list of protected places entirely (the <a href="/en/safety/">What it cleans</a> page is generated from the same rules the app runs). One-click Clean takes the <code>junk</code>, <code>cold</code> and <code>idle</code> tiers, and the app also ticks recently used caches that come back by themselves. Even so: a file in the Trash is gone when the Trash is emptied, rebuilds can cost time or bandwidth, and no tool can prove a negative about your files. Read the list before a manual clean, keep your own backups of what matters, and do not run a cleaner, this one included, on a Mac whose data you cannot afford to lose.</p>
+
+    <h2>4. Homebrew and third-party apps</h2>
+    <p>Installing apps involves Homebrew and each app's own installer and download server, under their terms, not ours. Versions, prices and availability of third-party apps can change without notice. LightMac lists what it can verify (including calls an app makes to your Mac to stay current) and does not warrant any third-party app.</p>
+
+    <h2>5. No account, no telemetry by default</h2>
+    <p>There is no sign-in. Anonymous usage counts exist only if you turn them on, as the <a href="/en/privacy/">Privacy Policy</a> describes event by event. Automatic update checks can be turned off in Settings, Updates.</p>
+
+    <h2>6. Acceptable use</h2>
+    <p>Do not use LightMac or this site to break the law where you live, to probe or overload the services behind the update feed or catalog, or to misrepresent LightMac's output as a guarantee about a third-party product.{REPO_PUBLIC && <> The GPL-3.0 lets you modify and redistribute the program; its copyleft conditions are the license's own.</>}</p>
+
+    <h2>7. Liability</h2>
+    <p>To the extent the law allows, LightMac is provided "as is", without warranties of fitness for a particular purpose. Nothing here limits liability that cannot be limited where you live, including for intent or gross negligence, and consumer rights that cannot be waived stay in force. Because removal goes to the Trash with Undo for up to 7 days, the practical remedy for a disputed clean is Undo; data lost after the Trash is emptied or after those 7 days is why section 3 tells you to keep backups.</p>
+
+    <h2>8. Age and availability</h2>
+    <p>Please do not use LightMac if you are under 16, or under the age at which your country allows you to consent alone. The download is offered where {REPO_PUBLIC && "the GPL-3.0 and "}applicable export rules allow.</p>
+
+    <h2>9. Changes</h2>
+    <p>Material changes to these terms are posted here with a new date before they take effect.{REPO_PUBLIC && <> A change never removes a GPL-3.0 right in a copy you already have.</>}</p>
+
+    <h2>10. Governing law</h2>
+    <p>These terms are governed by the law of the country where the publisher is established, without prejudice to the mandatory consumer protections of the country where you live, which apply regardless. Disputes go first to <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>; most are settled there faster than anywhere else.</p>
+  </TextPage>
+</Document>

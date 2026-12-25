@@ -1,0 +1,35 @@
+---
+import TextPage from "../components/TextPage.astro";
+import Document from "../layouts/Document.astro";
+import { LEGAL } from "../legal";
+
+/*
+  English-only on purpose, like the other legal pages.
+  Short because the truth is short: the site sets no cookies. If that ever changes, this page
+  changes first, and analytics enters only behind prior opt-in in the EU and UK.
+*/
+---
+
+<Document title="Cookies and Local Storage · LightMac" description="LightMac's website sets no cookies and runs no analytics. The one local-storage item it keeps, and what your browser controls.">
+  <TextPage title="Cookies and Local Storage" lede="This website sets no cookies and runs no analytics. There is nothing to accept and nothing to refuse. One browser-storage item exists, and it is listed here because it should be.">
+    <p>Last updated: {LEGAL.effectiveDate}.</p>
+
+    <h2>What is stored</h2>
+    <ul>
+      <li><code>lightmac-lang</code>: local storage, on this site only. It remembers the language you picked in the header switcher, so the site opens in that language next time. It is stored only when you use the switcher (or arrive through the language redirect with a saved pick), it never leaves your browser, and deleting it changes nothing but which language the site guesses first. Because it is strictly necessary for the service you asked for, the site in your language, it needs no consent under the ePrivacy rules or the UK's PECR, and there is no banner for it.</li>
+    </ul>
+    <p>That is the whole list. No advertising cookies, no analytics cookies, no third-party scripts, fonts or beacons on these pages.</p>
+
+    <h2>The app is local too</h2>
+    <p>LightMac the app does not use browser storage. The opt-in usage counts it can send when you turn them on are described in the <a href="/en/privacy/">Privacy Policy</a>, event by event, and they stay off until you switch them on in the app's Settings.</p>
+
+    <h2>Downloads</h2>
+    <p>The Download button takes you to GitHub Releases. Cookies GitHub sets there are GitHub's, under GitHub's policy, and your browser's controls for github.com apply from that click on.</p>
+
+    <h2>Your controls</h2>
+    <p>Clearing site data for lightmac.app in your browser removes <code>lightmac-lang</code>; the site then falls back to your browser's language, then English. Blocking local storage for the site has the same effect and breaks nothing else: every page works.</p>
+
+    <h2>If this ever changes</h2>
+    <p>Any future analytics would be added only after opt-in in the European Union and the United Kingdom, would appear in this table first, and would stay off for everyone who has not said yes. Questions: <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.</p>
+  </TextPage>
+</Document>
