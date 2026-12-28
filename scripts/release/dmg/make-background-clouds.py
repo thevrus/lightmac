@@ -30,7 +30,9 @@ CLOUD_OPACITY = 0.92  # hero ships 0.5 (home.css); here the banks are turned up 
 # The panel holds the icon and its label as one group. An app icon's art is 104 of its 128 pt, so
 # the panel starts 26 pt outside the art on the sides and top; Finder's label ends about 92 pt
 # below the icon centre, so the bottom edge sits at 112 to clear it.
-PANEL_WIDTH, PANEL_RADIUS = 156.0, 38.0  # pt
+# Finder's selection highlight (about 12 pt corners) sits 6 pt inside the panel, so 18 pt keeps the
+# two corners concentric; a rounder panel lets the highlight poke through its corners.
+PANEL_WIDTH, PANEL_RADIUS = 156.0, 18.0  # pt
 PANEL_TOP, PANEL_BOTTOM = 78.0, 112.0  # pt above and below the icon centre
 
 # .sky stops, compressed from the hero's rem scale to this window and deepened
@@ -101,6 +103,18 @@ def _with_alpha(img, a):
     return img
 
 
+def rounded_mask(size, box, radius, outline=0):
+    """An antialiased rounded rectangle (ImageDraw's own edges are jagged): filled, or only its
+    outline when a width is given. The box is inclusive, as in ImageDraw."""
+    k = 4
+    big = Image.new("L", (size[0] * k, size[1] * k), 0)
+    x0, y0, x1, y1 = box
+    ImageDraw.Draw(big).rounded_rectangle(
+        [x0 * k, y0 * k, (x1 + 1) * k - 1, (y1 + 1) * k - 1], radius=radius * k,
+        fill=None if outline else 255, outline=255 if outline else None, width=outline * k)
+    return big.resize(size, Image.BOX)
+
+
 def glass_panels(img):
     """Frosted panels behind the two icons: the backdrop blurred and
     desaturated under a white tint (stronger at the top), a soft shadow
@@ -133,14 +147,12 @@ def glass_panels(img):
             t = min(1.0, max(0.0, (y - pad) / max(size_y - 1, 1)))
             td.line([(0, y), (crop.width, y)], fill=(255, 255, 255, round(20 - 10 * t)))
         crop.alpha_composite(tint)
-        mask = Image.new("L", crop.size, 0)
-        ImageDraw.Draw(mask).rounded_rectangle(
-            [pad, pad, pad + size_x - 1, pad + size_y - 1], radius=radius, fill=255)
+        mask = rounded_mask(
+            crop.size, [pad, pad, pad + size_x - 1, pad + size_y - 1], radius)
         img.paste(crop, (x0 - pad, y0 - pad), mask)
-        # Edge: one light line, brighter than the tint so the panel reads on cloud.
-        ImageDraw.Draw(img).rounded_rectangle(
-            box, radius=radius, outline=(255, 255, 255, 55),
-            width=max(1, round(1.0 * scale)))
+        # Edge: one white line, brighter than the tint so the panel reads on cloud.
+        edge = rounded_mask(img.size, box, radius, outline=max(1, round(1.0 * scale)))
+        img.paste((255, 255, 255, 255), (0, 0), edge)
 
 
 def draw_arrow(img):
