@@ -341,20 +341,31 @@ struct Spinner: View {
 
 /// The App Store's ring on a row that installs or updates: it fills as the download comes in, and turns while
 /// Homebrew does not say how far it is. With `stop`, a click stops it, and the square says so.
+///
+/// The ring takes the place of the button just pressed, under the pointer. For its first second it stops nothing and
+/// shows no square, or the second click of a double click would take back what the first one started.
 struct ProgressRing: View {
     var fraction: Double?
     var label: String
     var stop: (() -> Void)?
+    @State private var stops = false
 
     var body: some View {
         if let stop {
-            Button(action: stop) {
+            Button {
+                if stops { stop() }
+            } label: {
                 ring.overlay {
                     RoundedRectangle(cornerRadius: Look.stopRadius).fill(Look.accent).frame(width: Look.stopMark, height: Look.stopMark)
+                        .opacity(stops ? 1 : 0)
                 }
                 .contentShape(Circle())
             }
             .buttonStyle(.plain).help("Stop").accessibilityLabel("Stop \(label)")
+            .task {
+                try? await Task.sleep(for: .seconds(1))
+                if !Task.isCancelled { stops = true }
+            }
         } else {
             ring.accessibilityLabel(label)
         }

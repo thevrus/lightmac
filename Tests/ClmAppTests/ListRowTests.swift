@@ -176,7 +176,7 @@ extension View {
 }
 
 /// A click anywhere on the lit row is the row's; the checkbox and the control keep theirs; a held or disabled row does nothing.
-@MainActor @Test func allThatLightsUpAnswers() async throws {
+@MainActor @Test(.clicksAlone) func allThatLightsUpAnswers() async throws {
     var (ticks, presses, controls) = (0, 0, 0)
     let rows = VStack(spacing: 0) {
         ListRow("One", tick: .choice(held: nil, state: .on) { ticks += 1 }, press: .acts { presses += 1 }) {
