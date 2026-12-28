@@ -168,7 +168,7 @@ struct AppCard<Control: View>: View {
         VStack(alignment: .leading, spacing: Space.item) {
             Button(action: open) {
                 VStack(alignment: .leading, spacing: Space.item) {
-                    AppPicture(icon: icon, size: Look.appCardIcon)
+                    AppPicture(icon: icon, size: Look.appCardIcon).marginOutside([.top, .leading])
                     VStack(alignment: .leading, spacing: Space.line) {
                         Text(name).font(Type.heading).lineLimit(1)
                         Text(line).detail().lineLimit(2, reservesSpace: true)
@@ -179,9 +179,16 @@ struct AppCard<Control: View>: View {
             .buttonStyle(RowButtonStyle())
             control().frame(height: Look.appCardControl).environment(\.appPlace, .card)
         }
-        .frame(width: Look.shelfCellWidth, alignment: .leading)
+        // As wide as its column: a width of its own plus the inset ran over the gap and off the page's edge.
+        .frame(maxWidth: .infinity, alignment: .leading)
         .card(Space.group)
     }
+}
+
+extension AppPicture {
+    /// An icon file is clear around its tile. Where text stands under the icon, that margin hangs outside, so the tile
+    /// lines up with the words.
+    fileprivate func marginOutside(_ edges: Edge.Set) -> some View { padding(edges, -size * (1 - SquareIcons.tile) / 2) }
 }
 
 struct AppHeader<Control: View>: View {
@@ -192,7 +199,7 @@ struct AppHeader<Control: View>: View {
 
     var body: some View {
         HStack(spacing: Space.group) {
-            AppPicture(icon: icon, size: Look.appHeaderIcon)
+            AppPicture(icon: icon, size: Look.appHeaderIcon).marginOutside(.leading)
             VStack(alignment: .leading, spacing: Space.line) {
                 Text(name).font(Type.display).lineLimit(2).accessibilityAddTraits(.isHeader)
                 if !line.isEmpty { Text(line).foregroundStyle(Look.muted) }

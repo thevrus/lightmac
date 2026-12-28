@@ -774,3 +774,37 @@ private final class Editions: AppInstaller, @unchecked Sendable {
     await model.get("kite")
     #expect(model.problem("kite") == "no" && model.action("kite") == .open(path) && model.canGet("kite"))
 }
+
+/// Cards wider than their columns ran over the gaps between them and off the page's edges.
+@MainActor @Test(arguments: [500.0, 760, 1150]) func cardsKeepTheirGapAndStayInsideThePage(width: Double) {
+    final class Seen { var frames: [Int: CGRect] = [:] }
+    let seen = Seen()
+    let row = CardRow {
+        ForEach(0..<8, id: \.self) { i in
+            AppCard(icon: .generic, name: "An App", line: "Fast browser that blocks trackers out of the box") {
+            } control: {
+                AppControls(price: nil) { AppButton("Get", app: "An App") {} }
+            }
+            .onGeometryChange(for: CGRect.self) {
+                $0.frame(in: .named("page"))
+            } action: {
+                seen.frames[i] = $0
+            }
+        }
+    }
+    .frame(width: width)
+    .coordinateSpace(.named("page"))
+    let host = NSHostingView(rootView: row)
+    host.frame = NSRect(x: 0, y: 0, width: width, height: 1200)
+    let window = NSWindow(contentRect: host.frame, styleMask: .borderless, backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = host
+    host.layoutSubtreeIfNeeded()
+    let lines = Dictionary(grouping: seen.frames.values) { $0.minY.rounded() }
+    #expect(seen.frames.count == 8 && lines.values.contains { $0.count > 1 })
+    for line in lines.values {
+        let cards = line.sorted { $0.minX < $1.minX }
+        #expect(cards.allSatisfy { $0.minX >= -0.5 && $0.maxX <= width + 0.5 })
+        for (left, right) in zip(cards, cards.dropFirst()) { #expect(abs(right.minX - left.maxX - Space.item) < 1) }
+    }
+}

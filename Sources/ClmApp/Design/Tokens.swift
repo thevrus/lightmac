@@ -765,8 +765,8 @@ extension Look {
     static let welcomeFile: CGFloat = 88
     /// Extra space between a caption's lines: 12 pt text at about 1.45, so one that wraps still reads as lines.
     static let detailLeading: CGFloat = 3
-    /// A shelf's small cell: an app's icon, name and button.
-    static let shelfCellWidth: CGFloat = 200
+    /// The narrowest an app's card gets, its inset included.
+    static let shelfCellWidth: CGFloat = 232
     /// Ask's command list: the typed command's column.
     static let commandWidth: CGFloat = 84
     static let paletteTop = Space.unit * 24
