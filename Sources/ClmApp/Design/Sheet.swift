@@ -76,6 +76,36 @@ struct SheetList<Rows: View>: View {
     }
 }
 
+/// The middle of a popover between its title and its button: as tall as what it holds, and past `most` it scrolls, so
+/// the title and the button stay on screen however long the list is.
+struct PopoverScroll<Content: View>: View {
+    var most = Self.windowMost
+    @ViewBuilder var content: () -> Content
+    /// The content's own height once laid out.
+    @State private var fits: CGFloat?
+
+    /// What the window's height leaves after the popover's title, button and insets. A popover hangs off a row inside
+    /// the window, so one no taller than the window has room on the screen.
+    @MainActor static var windowMost: CGFloat {
+        max(NSApp?.mainWindow?.contentLayoutRect.height ?? 0, Look.window.height) - Look.popoverChrome
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.item) { content() }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .onGeometryChange(for: CGFloat.self) {
+                    $0.size.height
+                } action: {
+                    fits = $0
+                }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .fadesWhereMoreHides()
+        .frame(height: min(most, fits ?? most))
+    }
+}
+
 /// The last rows of what scrolls fade out while more are hidden below.
 private struct MoreBelow: ViewModifier {
     @State private var hidden = false

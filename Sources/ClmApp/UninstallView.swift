@@ -322,9 +322,11 @@ private struct AppRow: View {
         VStack(alignment: .leading, spacing: Space.item) {
             Text(installed.name).font(Type.heading).foregroundStyle(Look.warmInk)
             if let session, let plan = session.plan {
-                AppPlan(
-                    plan: plan, model: session, undone: session.undone[installed.id],
-                    record: session.removed[installed.id], simple: true)
+                PopoverScroll {
+                    AppPlan(
+                        plan: plan, model: session, undone: session.undone[installed.id],
+                        record: session.removed[installed.id], simple: true)
+                }
                 footer(session)
             }
         }
@@ -391,7 +393,10 @@ private struct AppPlan: View {
         Group {
             if let refusal = model.appRefusal {
                 note(lines: refusal.words(for: plan.app.name) + notes) {
-                    if let running, refusal.quitMayLift {
+                    // The popover's foot has this same button, always on screen.
+                    if simple {
+                        EmptyView()
+                    } else if let running, refusal.quitMayLift {
                         Button("Quit \(plan.app.name)") { model.quit(running) }
                             .help("Asks \(plan.app.name) to quit, as Quit in its menu does. It can still ask to save your work.")
                     } else {

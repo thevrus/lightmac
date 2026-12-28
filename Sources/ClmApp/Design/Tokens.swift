@@ -773,6 +773,8 @@ extension Look {
     static let sheetRadius: CGFloat = 16
     /// The tallest a list in a sheet gets, so the sheet fits the smallest window.
     static let sheetListMost: CGFloat = 220
+    /// What a popover's title, button, insets and arrow take beside the part that scrolls.
+    static let popoverChrome: CGFloat = 160
 }
 
 extension EnvironmentValues {
