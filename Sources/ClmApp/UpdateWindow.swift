@@ -8,8 +8,11 @@ enum UpdateStage: Equatable {
     /// The check or the install is over and there is nothing to choose: up to date, or what went wrong.
     case ended(title: String, detail: String)
     case found(version: String?, notes: String, canInstall: Bool)
-    /// `fraction` is nil while the length is not known.
+    /// `fraction` is nil while the length is not known. Work that cannot be cancelled can still be hidden: no stage
+    /// holds the person.
     case working(title: String, fraction: Double?, canCancel: Bool)
+    /// Everything waits for the app to quit, which it may refuse while Homebrew runs or files move.
+    case quitting
 }
 
 @MainActor @Observable
@@ -18,7 +21,9 @@ final class UpdateWindowModel {
     /// The version running now, said under the first words.
     var version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
     @ObservationIgnored var install: () -> Void = {}
-    /// Cancel, Later and OK all end here.
+    /// Asks the app to quit again, after it refused.
+    @ObservationIgnored var quit: () -> Void = {}
+    /// Cancel, Hide, Later and OK all end here.
     @ObservationIgnored var close: () -> Void = {}
 }
 
@@ -51,7 +56,7 @@ struct UpdateView: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             switch model.stage {
-            case .checking: ProgressView().progressViewStyle(.linear)
+            case .checking, .quitting: ProgressView().progressViewStyle(.linear)
             case .working(_, let fraction, _): ProgressView(value: fraction).progressViewStyle(.linear)
             case .found(_, let notes, _) where !notes.isEmpty: UpdateNotes(text: notes)
             case .found, .ended: EmptyView()
@@ -64,6 +69,7 @@ struct UpdateView: View {
         switch model.stage {
         case .checking: L10n.t("Checking for updates…")
         case .ended(let title, _), .working(let title, _, _): title
+        case .quitting: L10n.t("Quitting so the update can finish…")
         case .found(let version, _, _):
             version.map { L10n.t("Version %@ is available", $0) } ?? L10n.t("The update is ready")
         }
@@ -73,13 +79,14 @@ struct UpdateView: View {
         switch model.stage {
         case .checking, .found: model.version.map { L10n.t("You have version %@", $0) }
         case .ended(_, let detail): detail
-        case .working: nil
+        case .working, .quitting: nil
         }
     }
 
     private var main: AlertButtons.Choice? {
         switch model.stage {
         case .found(_, _, true): .init(title: L10n.t("Install and relaunch")) { model.install() }
+        case .quitting: .init(title: L10n.t("Quit and install")) { model.quit() }
         case .ended, .found: .init(title: L10n.t("OK")) { model.close() }
         case .checking, .working: nil
         }
@@ -88,8 +95,9 @@ struct UpdateView: View {
     private var other: AlertButtons.Choice? {
         switch model.stage {
         case .checking, .working(_, _, true): .init(title: L10n.t("Cancel")) { model.close() }
-        case .found(_, _, true): .init(title: L10n.t("Later")) { model.close() }
-        case .ended, .found, .working: nil
+        case .working: .init(title: L10n.t("Hide")) { model.close() }
+        case .found(_, _, true), .quitting: .init(title: L10n.t("Later")) { model.close() }
+        case .ended, .found: nil
         }
     }
 }
@@ -117,6 +125,7 @@ private struct UpdateNotes: View {
 final class UpdateWindow: NSObject, NSWindowDelegate {
     let model = UpdateWindowModel()
     var onInstall: (() -> Void)?
+    var onQuit: (() -> Void)?
     /// The person closed or cancelled whatever was showing.
     var onClose: (() -> Void)?
     private(set) var window: NSWindow?
@@ -126,13 +135,16 @@ final class UpdateWindow: NSObject, NSWindowDelegate {
     override init() {
         super.init()
         model.install = { [weak self] in self?.onInstall?() }
+        model.quit = { [weak self] in self?.onQuit?() }
         model.close = { [weak self] in self?.window?.close() }
     }
 
-    func show(_ stage: UpdateStage) {
+    /// `asked` is false for what a check in the background found: it is seen, over the other windows, but takes neither
+    /// the focus nor the keys from what the person is doing.
+    func show(_ stage: UpdateStage, asked: Bool = true) {
         finishReading()
         model.stage = stage
-        orderFront()
+        orderFront(asked: asked)
     }
 
     /// Shows how it ended and returns once the person has closed it: Sparkle takes the window down right after.
@@ -147,10 +159,11 @@ final class UpdateWindow: NSObject, NSWindowDelegate {
         model.stage = .working(title: title, fraction: fraction, canCancel: canCancel)
     }
 
-    func orderFront() {
+    func orderFront(asked: Bool = true) {
         let window = window ?? makeWindow()
         self.window = window
         fit(window)
+        guard asked else { return window.orderFrontRegardless() }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate()
     }

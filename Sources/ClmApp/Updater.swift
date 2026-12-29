@@ -117,12 +117,14 @@ enum UpdateFeed {
         private var updater: SPUUpdater!
         @Published private(set) var started = false
         private var watch: NSKeyValueObservation?
-        private let panel = UpdateWindow()
+        let panel = UpdateWindow()
         private var pending: ((SPUUserUpdateChoice) -> Void)?
         private var afterInstall: ((SPUUserUpdateChoice) -> Void)?
         private var wantsInstall = false
         private var downloadCancel: (() -> Void)?
         private var checkingCancel: (() -> Void)?
+        /// Sends the quit again. Sparkle allows it any number of times until the app has quit.
+        private var retryQuit: (() -> Void)?
         private var expected: UInt64 = 0
         private var received: UInt64 = 0
 
@@ -131,6 +133,7 @@ enum UpdateFeed {
             lastCheck = UserDefaults.standard.object(forKey: UpdateFeed.lastCheckKey) as? Date
             updater = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: self, delegate: self)
             panel.onInstall = { [weak self] in self?.installClicked() }
+            panel.onQuit = { [weak self] in self?.retryQuit?() }
             panel.onClose = { [weak self] in self?.userClosed() }
         }
 
@@ -232,24 +235,26 @@ enum UpdateFeed {
         }
 
         func showUserInitiatedUpdateCheck(cancellation: @escaping () -> Void) {
+            forget()
             checkingCancel = cancellation
             panel.show(.checking)
         }
 
         func showUpdateFound(with appcastItem: SUAppcastItem, state: SPUUserUpdateState, reply: @escaping (SPUUserUpdateChoice) -> Void) {
-            checkingCancel = nil
-            wantsInstall = false
-            downloadCancel = nil
+            found(
+                version: appcastItem.displayVersionString, notes: appcastItem.itemDescription ?? "",
+                canInstall: !appcastItem.isInformationOnlyUpdate, asked: state.userInitiated, reply: reply)
+        }
+
+        /// The callback above without Sparkle's own types, which a test cannot make.
+        func found(version: String, notes raw: String, canInstall: Bool, asked: Bool, reply: @escaping (SPUUserUpdateChoice) -> Void) {
+            forget()
             pending = reply
-            afterInstall = nil
-            expected = 0
-            received = 0
-            let notes = UpdateFeed.plainNotes(appcastItem.itemDescription ?? "")
+            let notes = UpdateFeed.plainNotes(raw)
             panel.show(
                 .found(
-                    version: appcastItem.displayVersionString,
-                    notes: notes.isEmpty ? L10n.t("No release notes for this version.") : notes,
-                    canInstall: !appcastItem.isInformationOnlyUpdate))
+                    version: version, notes: notes.isEmpty ? L10n.t("No release notes for this version.") : notes, canInstall: canInstall),
+                asked: asked)
         }
 
         /// Required by `SPUUserDriver`. Sparkle 2.10.1 only calls these after it has already downloaded
@@ -323,8 +328,9 @@ enum UpdateFeed {
         func showInstallingUpdate(withApplicationTerminated applicationTerminated: Bool, retryTerminatingApplication: @escaping () -> Void)
         {
             downloadCancel = nil
-            let line = applicationTerminated ? L10n.t("Installing and relaunching…") : L10n.t("Quitting so the update can finish…")
-            panel.show(.working(title: line, fraction: nil, canCancel: false))
+            retryQuit = applicationTerminated ? nil : retryTerminatingApplication
+            panel.show(
+                applicationTerminated ? .working(title: L10n.t("Installing and relaunching…"), fraction: nil, canCancel: false) : .quitting)
         }
 
         func showUpdateInstalledAndRelaunched(_ relaunched: Bool) async {
@@ -332,12 +338,20 @@ enum UpdateFeed {
         }
 
         func dismissUpdateInstallation() {
+            forget()
+            panel.closeQuietly()
+        }
+
+        /// Nothing of one update is left for the next.
+        private func forget() {
             pending = nil
             afterInstall = nil
             wantsInstall = false
             downloadCancel = nil
             checkingCancel = nil
-            panel.closeQuietly()
+            retryQuit = nil
+            expected = 0
+            received = 0
         }
 
         func showUpdateInFocus() {

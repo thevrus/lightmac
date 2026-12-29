@@ -174,7 +174,7 @@ struct AlertButtons: View {
 
     /// Return presses it.
     var main: Choice?
-    /// Escape presses it.
+    /// Escape presses it. With no other choice there is only an OK, and Escape presses that.
     var other: Choice?
 
     var body: some View {
@@ -186,6 +186,12 @@ struct AlertButtons: View {
             VStack(spacing: Space.pair) {
                 mainButton
                 otherButton
+            }
+        }
+        .background {
+            // A button has one key, and the OK's is Return.
+            if other == nil, let main {
+                Button(main.title, action: main.action).keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true)
             }
         }
     }
