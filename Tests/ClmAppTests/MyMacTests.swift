@@ -198,6 +198,96 @@ private func emptySnapshot() -> MacSnapshot {
     #expect(health.serialReads == 1)
 }
 
+@MainActor @Test func thisMacFollowsTheLiveReadings() async throws {
+    var old = FakeMacHealth.sample()
+    old.battery?.chargePercent = 66
+    old.battery?.charge = .pluggedIn
+    let app = layoutApp(.fakes(health: FakeMacHealth(snapshot: old)))
+    await app.mac.load()
+    func value(_ label: String) -> String? { app.mac.groups.flatMap(\.facts).first { $0.label == label }?.value }
+    #expect(value("Charge") == "66%")
+
+    var m = LiveMetrics(takenAt: Date())
+    m.battery = old.battery
+    m.battery?.chargePercent = 100
+    m.battery?.charge = .charged
+    m.pressure = .busy
+    m.heat = .warm
+    m.diskFree = 50_000_000_000
+    app.activity.take(m)
+    #expect(value("Charge") == "100%")
+    #expect(value("Memory") == "Busy")
+    #expect(value("Heat") == "A little warm")
+    #expect(value("Disk")?.hasPrefix("50.0 GB free") == true)
+    // The slow checks are not part of a live reading, and stay.
+    #expect(app.mac.snapshot?.protection == old.protection)
+    #expect(app.mac.snapshot?.disk.smart == .verified)
+
+    // The same battery again is no change, a few bytes are not shown, and an empty reading clears nothing.
+    m.diskFree = 50_000_000_001
+    #expect(!app.mac.take(m))
+    #expect(app.mac.snapshot?.disk.freeBytes == 50_000_000_000)
+    app.mac.take(LiveMetrics(takenAt: Date()))
+    #expect(value("Charge") == "100%")
+}
+
+@MainActor @Test func theChargerIsReadWhenTheChargeMoves() async {
+    final class Reads: @unchecked Sendable { var count = 0 }
+    let reads = Reads()
+    let battery = BatteryModel(
+        power: { PowerState(onAdapter: true, batteryPercent: 66) }, energy: { _ in [] }, awake: { [] },
+        plug: {
+            reads.count += 1
+            return nil
+        })
+    let app = layoutApp(.fakes(), battery: battery)
+    await app.mac.load()
+    var m = LiveMetrics(takenAt: Date())
+    m.battery = FakeMacHealth.sample().battery
+    m.battery?.chargePercent = 66
+    app.activity.take(m)
+    #expect(reads.count == 1)
+    app.activity.take(m)
+    #expect(reads.count == 1, "nothing moved")
+}
+
+@MainActor @Test func aLoadDropsAnOlderLiveReading() async {
+    let mac = MyMacModel(health: FakeMacHealth())
+    var m = LiveMetrics(takenAt: Date().addingTimeInterval(-60))
+    m.battery = FakeMacHealth.sample().battery
+    m.battery?.chargePercent = 67
+    mac.take(m)
+    await mac.load()
+    #expect(mac.snapshot?.battery?.chargePercent == 100)
+}
+
+@MainActor @Test func aSlowLoadKeepsTheNewerLiveReading() async {
+    struct SlowHealth: MacHealth {
+        let started: AsyncStream<Void>.Continuation
+        let finish: AsyncStream<Void>
+        func snapshot() async -> MacSnapshot {
+            var s = FakeMacHealth.sample()
+            s.battery?.chargePercent = 66
+            started.yield()
+            for await _ in finish { break }
+            return s
+        }
+        func serialNumber() -> String? { nil }
+    }
+    let (began, started) = AsyncStream<Void>.makeStream()
+    let (finish, finished) = AsyncStream<Void>.makeStream()
+    let mac = MyMacModel(health: SlowHealth(started: started, finish: finish))
+    let load = Task { await mac.load() }
+    for await _ in began { break }
+    var m = LiveMetrics(takenAt: Date())
+    m.battery = FakeMacHealth.sample().battery
+    m.battery?.chargePercent = 67
+    mac.take(m)
+    finished.yield()
+    await load.value
+    #expect(mac.snapshot?.battery?.chargePercent == 67)
+}
+
 @MainActor @Test func serialThatMacOSWithholdsIsSaidSo() async {
     let app = layoutApp(.fakes(health: FakeMacHealth(serial: nil)))
     app.mac.showSerial()

@@ -90,6 +90,9 @@ final class ActivityModel {
     /// About a minute of readings at one a second: the width of a Status sparkline.
     static let kept = 60
 
+    /// Every reading, for This Mac's card on the same page.
+    @ObservationIgnored var onReading: (LiveMetrics) -> Void = { _ in }
+
     private let services: Services
     /// Which app was in front, and when. Watched for as long as LightMac runs, not only while the screen is open.
     let use: AppUse
@@ -173,6 +176,7 @@ final class ActivityModel {
 
     func take(_ m: LiveMetrics) {
         now = m
+        onReading(m)
         ring.append(m)
         let cores = Double(max(1, m.cores ?? ProcessInfo.processInfo.activeProcessorCount))
         if cores != tableCores { tableCores = cores }

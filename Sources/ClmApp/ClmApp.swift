@@ -382,7 +382,7 @@ final class AppModel {
 
     init(
         services: Services, settings: AppSettings = AppSettings(), helperSettings: HelperSettings = HelperSettings(),
-        helper: HelperEnvironment? = nil
+        helper: HelperEnvironment? = nil, battery: BatteryModel? = nil
     ) {
         self.services = services
         self.settings = settings
@@ -413,7 +413,7 @@ final class AppModel {
         removals.onUndo = { [settings] in settings.expired([$0]) }
         activity = ActivityModel(services: services)
         mac = MyMacModel(health: services.health)
-        battery = services.system.backgroundWork ? .live() : .demo()
+        self.battery = battery ?? (services.system.backgroundWork ? .live() : .demo())
         statusTiles = StatusTilesModel(services: services, settings: settings)
         systemData = SystemDataModel(services: services)
         startup = StartupModel(services: services, removals: removals)
@@ -422,6 +422,10 @@ final class AppModel {
         ask = AskModel(services: services, removals: removals, settings: settings)
         ignore = IgnoreModel(store: services.ignore)
         tools = QuickTools(desktop: services.system.desktop(), mac: services.system.mac(), quitter: services.quitter)
+        activity.onReading = { [mac, battery = self.battery] reading in
+            // The charge moved: read the charger with it, so the two rows never disagree.
+            if mac.take(reading) { battery.checkCharger() }
+        }
         backgroundWork = services.system.backgroundWork
         welcomesNewPeople = services.system.backgroundWork
         let background = services.system.backgroundWork

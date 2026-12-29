@@ -13,11 +13,11 @@ import Testing
     AppSettings(defaults: UserDefaults(suiteName: testSuite("clmfm-layout"))!)
 }
 
-@MainActor func layoutApp(_ services: Services) -> AppModel {
+@MainActor func layoutApp(_ services: Services, battery: BatteryModel? = nil) -> AppModel {
     let app = AppModel(
         services: services, settings: layoutSettings(),
         helperSettings: HelperSettings(defaults: UserDefaults(suiteName: testSuite("clmfm-layout-h"))!),
-        helper: .fakes(services: services))
+        helper: .fakes(services: services), battery: battery)
     app.watchesRealTrash = false
     return app
 }

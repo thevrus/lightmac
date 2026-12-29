@@ -40,7 +40,13 @@ struct ActivityView: View {
                 guard ProcessInfo.processInfo.environment["CLM_DEMO"] != "status-loading" else { return }
                 await model.watch()
             }
-            .task { await app.mac.load() }
+            // FileVault, the firewall and backups are changed in System Settings: look again when the person comes back.
+            // It starts a few macOS tools, so never while the page is hidden.
+            .whileVisible {
+                await app.mac.load()
+                let returns = NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification).map { _ in }
+                for await _ in returns { await app.mac.load() }
+            }
             .whileVisible { await app.battery.watchCharger() }
             .onAppear { model.setChip(app.mac.snapshot?.identity.chip) }
             .onChange(of: app.mac.snapshot?.identity.chip) { chip in model.setChip(chip) }

@@ -12,6 +12,7 @@ final class MyMacModel {
     /// Show was pressed and macOS gave nothing.
     private(set) var serialMissing = false
 
+    @ObservationIgnored private var live: LiveMetrics?
     private let health: any MacHealth
     init(health: any MacHealth) { self.health = health }
 
@@ -28,8 +29,27 @@ final class MyMacModel {
     func load() async {
         guard !loading else { return }
         loading = true
+        let started = Date()
         snapshot = await health.snapshot()
         loading = false
+        // The slow checks take a second or more: a live reading that came meanwhile is newer than theirs.
+        if let live, live.takenAt >= started { take(live) }
+    }
+
+    /// Status's reading of each second, for the rows that change while the page is open. A value it lacks stays as it
+    /// was, and nothing is set when nothing changed, so the card is not redrawn for it. True when the battery changed.
+    @discardableResult
+    func take(_ m: LiveMetrics) -> Bool {
+        live = m
+        guard let old = snapshot else { return false }
+        var new = old
+        if let battery = m.battery { new.battery = battery }
+        if let memory = m.pressure { new.memory = memory }
+        if let heat = m.heat { new.heat = heat }
+        // Free space moves by a few bytes all the time: only a change someone can read counts.
+        if let free = m.diskFree, old.disk.freeBytes.map(MacFacts.size) != MacFacts.size(free) { new.disk.freeBytes = free }
+        if new != old { snapshot = new }
+        return new.battery != old.battery
     }
 
     /// The only place the serial number is read: the user's own click.
