@@ -1,16 +1,18 @@
 ---
-import SplitTitle from "./SplitTitle.astro";
+import TwoTone from "./TwoTone.astro";
 import { FRAME } from "../drawings/kit";
 import { ask, piles, store } from "../drawings/works";
 import { localeByCode } from "../i18n/locales";
+import { asSentence } from "../i18n/run";
 import { uiFor } from "../i18n/ui";
 
 /*
-  What LightMac works with, in three isometric drawings (owner, 2026-12-22): AI assistants asking through the skill
-  (skills/lightmac), the app store (Install) and what AI tools keep (AI Tools). Computed when the site is built
+  What LightMac works with, in three isometric drawings (owner, 2026-12-22 and 2026-12-28): AI assistants asking through
+  the skill (skills/lightmac), the app store (Install) and what AI tools keep (AI Tools). Computed when the site is built
   (src/drawings/works.ts); the words beside them say the same, so they are hidden from screen readers.
 */
-const t = uiFor(localeByCode(Astro.currentLocale).path).home!.works;
+const info = localeByCode(Astro.currentLocale);
+const t = uiFor(info.path).home!.works;
 // The best known of the agents that take the skill: Codex (ChatGPT's icon), Claude Code, and Grok, which reads ~/.agents/skills
 // (docs.grok.com/build/agents-window/skills, 2026-12-22). Grok's icon is from grok.com; the rest are the catalog's.
 const agents = ["chatgpt", "claude", "grok"];
@@ -19,23 +21,20 @@ const apps = ["spotify", "google-chrome", "slack", "notion", "whatsapp", "visual
 const box = `0 0 ${FRAME.width} ${FRAME.height}`;
 ---
 
-<section class="home-band works" aria-labelledby="works-title">
-  <h2 id="works-title" class="band-title"><SplitTitle text={t.title} /></h2>
-  <ul class="three">
+<section class="lp-section" aria-labelledby="works-title">
+  <h2 id="works-title" class="lp-title"><TwoTone text={t.title} /></h2>
+  <ul class="lp-tiles">
     <li>
-      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={ask(agents)} /></div>
-      <h3>{t.agent.title}</h3>
-      <p>{t.agent.body}</p>
+      <div class="plate iso" aria-hidden="true"><svg viewBox={box} set:html={ask(agents)} /></div>
+      <div class="run"><h3>{asSentence(t.agent.title, info.code)}</h3> <p>{t.agent.body}</p></div>
     </li>
     <li>
-      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={store(apps)} /></div>
-      <h3>{t.store.title}</h3>
-      <p>{t.store.body}</p>
+      <div class="plate iso" aria-hidden="true"><svg viewBox={box} set:html={store(apps)} /></div>
+      <div class="run"><h3>{asSentence(t.store.title, info.code)}</h3> <p>{t.store.body}</p></div>
     </li>
     <li>
-      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={piles(["ollama-app", "claude", "chatgpt"])} /></div>
-      <h3>{t.leftovers.title}</h3>
-      <p>{t.leftovers.body}</p>
+      <div class="plate iso" aria-hidden="true"><svg viewBox={box} set:html={piles(["ollama-app", "claude", "chatgpt"])} /></div>
+      <div class="run"><h3>{asSentence(t.leftovers.title, info.code)}</h3> <p>{t.leftovers.body}</p></div>
     </li>
   </ul>
 </section>

@@ -14,6 +14,7 @@ export const es: UIStrings = {
   download: "Descargar",
   downloadForMac: "Descargar para Mac",
   comingSoon: "Próximamente",
+  install: { or: "O instálala con un comando", copy: "Copiar", copied: "Copiado" },
   firstOpen: "La primera vez, macOS la detiene. Abre Ajustes del Sistema, luego Privacidad y seguridad, y haz clic en Abrir igualmente.",
   languageLabel: "Idioma",
   hero: {
@@ -78,6 +79,7 @@ export const es: UIStrings = {
   },
   homeFooter: {
     line: "Mac | ¿sigue lleno?",
+    linkQuestions: "Preguntas",
     linkArticles: "Artículos",
     linkAbout: "Acerca de",
   },
@@ -271,7 +273,6 @@ export const es: UIStrings = {
     homeDescription: "¿Almacenamiento del Mac lleno? LightMac limpia las cachés de apps con un clic y desinstala apps con sus restos. Deshacer hasta 7 días. 100\u00a0% gratis y de código abierto.",
   },
   home: {
-    statement: "Borra la basura que dejan tus {apps} apps. | Conserva todo lo que {mascot} has creado.",
     features: {
       title: "Descubre qué pesa | sobre tu Mac.",
       items: [

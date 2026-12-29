@@ -14,6 +14,7 @@ export const nl: UIStrings = {
   download: "Downloaden",
   downloadForMac: "Downloaden voor Mac",
   comingSoon: "Binnenkort beschikbaar",
+  install: { or: "Of installeer met een opdracht", copy: "Kopieer", copied: "Gekopieerd" },
   firstOpen: "De eerste keer houdt macOS de app tegen. Open Systeeminstellingen, dan Privacy en beveiliging, en klik op Open toch.",
   languageLabel: "Taal",
   hero: {
@@ -78,6 +79,7 @@ export const nl: UIStrings = {
   },
   homeFooter: {
     line: "Mac | nog steeds vol?",
+    linkQuestions: "Vragen",
     linkArticles: "Artikelen",
     linkAbout: "Over",
   },
@@ -271,7 +273,6 @@ export const nl: UIStrings = {
     homeDescription: "Mac-opslag vol? LightMac leegt app-caches met één klik en verwijdert apps mét hun restanten. Tot 7 dagen ongedaan te maken. 100% gratis en open source.",
   },
   home: {
-    statement: "Verwijder de troep die je {apps} apps achterlaten. | Houd alles wat {mascot} je hebt gemaakt.",
     features: {
       title: "Zie wat je Mac | naar beneden drukt.",
       items: [

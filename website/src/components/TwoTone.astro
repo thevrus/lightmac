@@ -1,0 +1,7 @@
+---
+/* A large title in two tones: its second part, after " | " or after the first sentence, is quieter. */
+const { text } = Astro.props as { text: string };
+const [first, ...rest] = text.includes(" | ") ? text.split(" | ") : text.split(/(?<=[.。!?！？])\s*(?=\S)/);
+---
+
+{first}{rest.length > 0 && <>{" "}<span class="quiet">{rest.join(" ")}</span></>}

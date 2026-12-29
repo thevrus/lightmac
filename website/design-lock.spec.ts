@@ -2,7 +2,8 @@ import { test, expect } from "@playwright/test";
 
 // Design lock: every key page, phone and desktop width. A failing shot means a
 // change altered how the site looks. Baselines are recorded with --update-snapshots
-// and never loosened, updated or deleted after that.
+// and never loosened, updated or deleted after that without the owner's word
+// (re-recorded 2026-12-27 for the tiled home page and Inter, owner).
 //
 // The mascot (Mascot.astro) and the hero app demo (AppScreen.astro) animate in JS
 // (blinking/gaze, a Scan -> Clean -> Undo loop swapping the hero plate). Both stand
@@ -41,14 +42,16 @@ for (const path of PAGES)
         // lazy loads scrolled past quickly (home @ 390: one apps row never loads,
         // at the bottom or back at the top), so pull each straggler into view.
         await document.fonts.ready;
+        // A lazy image that is not displayed at this width never loads: wait only for those that are.
+        const shown = () => [...document.images].filter((i) => i.getClientRects().length > 0);
         for (let round = 0; round < 10; round++) {
-          const pending = [...document.images].filter((i) => !i.complete);
+          const pending = shown().filter((i) => !i.complete);
           if (!pending.length) break;
           pending.forEach((i) => i.scrollIntoView());
           await new Promise((r) => setTimeout(r, 150));
         }
         await Promise.all(
-          [...document.images].map((i) =>
+          shown().map((i) =>
             i.complete ? Promise.resolve() : new Promise((r) => { i.onload = i.onerror = r; }),
           ),
         );

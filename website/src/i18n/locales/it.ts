@@ -14,6 +14,7 @@ export const it: UIStrings = {
   download: "Scarica",
   downloadForMac: "Scarica per Mac",
   comingSoon: "In arrivo",
+  install: { or: "Oppure installala con un comando", copy: "Copia", copied: "Copiato" },
   firstOpen: "La prima volta macOS la blocca. Apri Impostazioni di Sistema, poi Privacy e sicurezza, e fai clic su Apri comunque.",
   languageLabel: "Lingua",
   hero: {
@@ -78,6 +79,7 @@ export const it: UIStrings = {
   },
   homeFooter: {
     line: "Mac | ancora pieno?",
+    linkQuestions: "Domande",
     linkArticles: "Articoli",
     linkAbout: "Chi siamo",
   },
@@ -271,7 +273,6 @@ export const it: UIStrings = {
     homeDescription: "Spazio sul Mac pieno? LightMac svuota le cache delle app in un clic e disinstalla le app con i loro residui. Annulla fino a 7 giorni. 100% gratuito e open source.",
   },
   home: {
-    statement: "Elimina la spazzatura che lasciano le tue {apps} app. | Tieni tutto ciò che {mascot} hai creato.",
     features: {
       title: "Scopri cosa appesantisce | il tuo Mac.",
       items: [

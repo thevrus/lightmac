@@ -7,7 +7,7 @@ import { readFile } from "node:fs/promises";
 
 const here = (path) => new URL(path, import.meta.url).pathname;
 const data = async (path, type) => `url(data:${type};base64,${(await readFile(here(path))).toString("base64")})`;
-const allo = await data("../src/fonts/allo-latin.woff2", "font/woff2");
+const inter = await data("../src/fonts/inter-latin.woff2", "font/woff2");
 const grain = await data("../public/backdrop/grain.png", "image/png");
 const left = await data("../public/sky/left.webp", "image/webp");
 const right = await data("../public/sky/right.webp", "image/webp");
@@ -15,9 +15,9 @@ const right = await data("../public/sky/right.webp", "image/webp");
 const fur = await data("../../Sources/ClmApp/Resources/PlushFur.png", "image/png");
 
 const page = `<!doctype html><meta charset=utf-8><style>
-@font-face{font-family:Allo;src:${allo};font-weight:100 900}
+@font-face{font-family:Inter;src:${inter};font-weight:100 900}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Allo;color:#17191c;text-align:center;
+body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Inter;color:#17191c;text-align:center;
 background:linear-gradient(#eef6fe,#d3e6fa 45%,#a9cdf0 100%)}
 .grain{position:absolute;inset:0;background:${grain};opacity:.06}
 h1{position:absolute;top:66px;width:100%;font-size:87px;line-height:1.02;font-weight:600;letter-spacing:-.028em}

@@ -1,50 +1,41 @@
 ---
 import { stamped } from "../stamped";
+import AppScreen from "./AppScreen.astro";
 import DownloadButton from "./DownloadButton.astro";
 import FinePrint from "./FinePrint.astro";
-import AppScreen from "./AppScreen.astro";
-import HeroSentence from "./HeroSentence.astro";
-import Mascot from "./Mascot.astro";
-import SplitTitle from "./SplitTitle.astro";
+import TwoTone from "./TwoTone.astro";
 import { localeByCode } from "../i18n/locales";
 import { uiFor } from "../i18n/ui";
 import { DOWNLOAD_URL, NOTARIZED } from "../site";
 
 /*
-  The first screen: one large sentence with the mascot in it (owner, 2026-12-22) and one action, on a sky with clouds,
-  and the app, playing, rising from the bottom of it (owner, 2026-12-22). The sky is behind the header too.
-  A language without the sentence keeps the big mascot over its short title.
-  Everything is visible with no script and with Reduce Motion.
+  The first screen: three tiles in a row. The words and one action, the app playing on a painted ground, and three of the
+  app's own Status cards, cut out of its capture. Everything is visible with no script and with Reduce Motion.
 */
 const ui = uiFor(localeByCode(Astro.currentLocale).path);
+const status = stamped("/app/status.webp");
+/** Each card's left and top in the 2360 × 1520 capture: Memory, Network, Battery. None of them has cut-off text. */
+const cards = [
+  [530, 570],
+  [1702, 570],
+  [1116, 570],
+];
 ---
 
-<div class="scene">
-  <div class="sky" aria-hidden="true"></div>
-  <section class="hero" aria-labelledby="hero-title">
-    {
-      ui.home ? (
-        <h1 id="hero-title" class="is-sentence"><HeroSentence /></h1>
-      ) : (
-        <>
-          <Mascot size={160} lively class="hero-mascot" />
-          <h1 id="hero-title" class:list={{ "is-long": ui.hero.title.length > 40 }}><SplitTitle text={ui.hero.title} /></h1>
-        </>
-      )
-    }
-    <p class="hero-dek">{ui.home ? ui.hero.dek.split(/(?<=\.) /).map((s) => (<><span class="sentence">{s}</span>{" "}</>)) : ui.hero.dek}</p>
+<section class="lp-hero" aria-labelledby="hero-title">
+  <div class="plate lp-words">
+    <h1 id="hero-title"><TwoTone text={ui.hero.title} /></h1>
+    <p class="lp-p">{ui.hero.dek}</p>
     <DownloadButton />
-    <FinePrint only={1} />
-    {DOWNLOAD_URL && !NOTARIZED && <p class="hero-fine first-open">{ui.firstOpen}</p>}
-  </section>
-
-  <div class="demo">
-    <div class="clouds" aria-hidden="true">
-      <img class="cloud-left" src={stamped("/sky/left.webp")} width="1086" height="1010" alt="" decoding="async" />
-      <img class="cloud-right" src={stamped("/sky/right.webp")} width="1198" height="1230" alt="" decoding="async" />
+    <div class="lp-small">
+      <FinePrint only={1} />
+      {DOWNLOAD_URL && !NOTARIZED && <p>{ui.firstOpen}</p>}
     </div>
-    <AppScreen />
-    {/* The selling sections say these at length; a language without them gets the short list. */}
-    {!ui.home && <ul class="hero-facts">{ui.hero.facts.map((f) => <li>{f}</li>)}</ul>}
   </div>
-</div>
+  <div class="plate ground ground-apps lp-stage">
+    <AppScreen />
+  </div>
+  <div class="plate ground ground-space lp-cards" aria-hidden="true">
+    {cards.map(([x, y]) => <svg viewBox={`${x} ${y} 558 372`}><image href={status} width="2360" height="1520" /></svg>)}
+  </div>
+</section>

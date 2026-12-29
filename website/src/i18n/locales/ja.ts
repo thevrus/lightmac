@@ -14,6 +14,7 @@ export const ja: UIStrings = {
   download: "ダウンロード",
   downloadForMac: "Mac 用にダウンロード",
   comingSoon: "近日公開",
+  install: { or: "コマンドでもインストールできます", copy: "コピー", copied: "コピーしました" },
   firstOpen: "初回は macOS が起動を止めます。「システム設定」の「プライバシーとセキュリティ」で「このまま開く」をクリックしてください。",
   languageLabel: "言語",
   hero: {
@@ -78,6 +79,7 @@ export const ja: UIStrings = {
   },
   homeFooter: {
     line: "Mac | まだ満杯ですか？",
+    linkQuestions: "よくある質問",
     linkArticles: "記事",
     linkAbout: "概要",
   },
@@ -271,7 +273,6 @@ export const ja: UIStrings = {
     homeDescription: "Mac の容量不足？LightMac はワンクリックでアプリのキャッシュをクリーンし、残骸ごとアプリをアンインストールします。最大7日間は元に戻せます。100%無料のオープンソースです。",
   },
   home: {
-    statement: "{apps} アプリが 残すジャンクを取り除き、 | {mascot} あなたが 作ったものはすべて残す。",
     features: {
       title: "何が Mac を重くしているか | 見てください。",
       items: [

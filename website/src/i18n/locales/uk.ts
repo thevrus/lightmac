@@ -14,6 +14,7 @@ export const uk: UIStrings = {
   download: "Завантажити",
   downloadForMac: "Завантажити для Mac",
   comingSoon: "Незабаром",
+  install: { or: "Або встановіть командою", copy: "Копіювати", copied: "Скопійовано" },
   firstOpen: "Уперше macOS зупинить програму. Відкрийте Системні параметри, далі Приватність і безпека, і натисніть «Усе одно відкрити».",
   languageLabel: "Мова",
   hero: {
@@ -80,6 +81,7 @@ export const uk: UIStrings = {
   },
   homeFooter: {
     line: "Mac | усе ще повний?",
+    linkQuestions: "Питання",
     linkArticles: "Статті",
     linkAbout: "Про програму",
   },
@@ -275,7 +277,6 @@ export const uk: UIStrings = {
     homeDescription: "Повний диск Mac? LightMac очищає кеші застосунків в один клік і видаляє застосунки разом із залишками. Скасування до 7 днів. 100% безкоштовно, з відкритим кодом.",
   },
   home: {
-    statement: "Приберіть мотлох, який лишають ваші {apps} застосунки. | Залиште все, що {mascot} ви створили.",
     features: {
       title: "Побачте, що тягне ваш | Mac донизу.",
       items: [

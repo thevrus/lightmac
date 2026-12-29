@@ -6,7 +6,7 @@ export const fr: UIStrings = {
     fine: "{chip} macOS 15 ou ultérieur, puce M ou Intel {once} 100\u00a0% gratuit",
     fact: "100\u00a0% gratuit",
     homeTitle: "Nettoyeur Mac gratuit, avec annulation | LightMac",
-    homeDescription: "Stockage Mac plein ? LightMac vide les caches d’apps en un clic et désinstalle les applications avec leurs restes. Annulation jusqu’à 7 jours. 100\u00a0% gratuit.",
+    homeDescription: "Stockage Mac plein ? LightMac vide les caches d’apps en un clic et désinstalle les applications avec leurs restes. Annulation jusqu’à 7 jours. 100\u00a0% gratuit.",
     answer: "Oui, en entier. Il n’y a pas de version payante, pas de compte et pas de publicité.",
     about: "LightMac est 100\u00a0% gratuit, sans compte à créer. Les statistiques d’utilisation anonymes sont désactivées, sauf si vous les activez.",
   },
@@ -14,6 +14,7 @@ export const fr: UIStrings = {
   download: "Télécharger",
   downloadForMac: "Télécharger pour Mac",
   comingSoon: "Bientôt disponible",
+  install: { or: "Ou installez-la avec une commande", copy: "Copier", copied: "Copié" },
   firstOpen: "La première fois, macOS bloque l’app. Ouvrez Réglages Système, puis Confidentialité et sécurité, et cliquez sur Ouvrir quand même.",
   languageLabel: "Langue",
   hero: {
@@ -34,7 +35,7 @@ export const fr: UIStrings = {
   apps: {
     title1: "Nouveau Mac ? Oubliez la chasse aux installeurs.",
     title2: "Toutes vos apps, en un clic.",
-    dek: "Un nouveau Mac, c’est une heure de téléchargements et d’onglets de réglages. Choisissez un pack adapté à votre usage, ou cherchez dans tout Homebrew : LightMac installe tout sans le Terminal et tient tout à jour.",
+    dek: "Un nouveau Mac, c’est une heure de téléchargements et d’onglets de réglages. Choisissez un pack adapté à votre usage, ou cherchez dans tout Homebrew : LightMac installe tout sans le Terminal et tient tout à jour.",
     note: "Les noms et icônes des applications appartiennent à leurs créateurs.",
     countWord: {
       one: "application",
@@ -42,42 +43,43 @@ export const fr: UIStrings = {
     },
   },
   questions: {
-    title: "Encore | pas sûr ?",
+    title: "Encore | pas sûr ?",
     items: [
       {
-        q: "Est-ce vraiment gratuit ?",
-        a: "Oui, en entier. Il n’y a pas de version payante, pas de compte et pas de publicité. LightMac est open source sous licence GPL-3.0 : chacun peut lire le code, le compiler et le partager.",
+        q: "Est-ce vraiment gratuit ?",
+        a: "Oui, en entier. Il n’y a pas de version payante, pas de compte et pas de publicité. LightMac est open source sous licence GPL-3.0 : chacun peut lire le code, le compiler et le partager.",
       },
       {
-        q: "Est-il sûr de laisser une appli nettoyer mon Mac ?",
+        q: "Est-il sûr de laisser une appli nettoyer mon Mac ?",
         a: "Oui. LightMac ne choisit que les fichiers qui reviennent tout seuls ou avec une seule commande, les met dans la Corbeille, et Annuler les remet en place. Il refuse de nettoyer vos photos, courriels, messages, mots de passe et documents.",
         linkLabel: "Voir chaque emplacement qu’il peut nettoyer",
         linkRoute: "safety",
         after: ".",
       },
       {
-        q: "Pourquoi les données système occupent-elles autant d’espace sur mon Mac ?",
-        a: "Les données système sont l’endroit où macOS compte tout ce qui ne rentre dans aucun autre groupe : caches d’apps, journaux, anciennes sauvegardes iPhone, fichiers Docker et Xcode. LightMac montre ce que contiennent les vôtres et ce qui peut partir.",
+        q: "Pourquoi les données système occupent-elles autant d’espace sur mon Mac ?",
+        a: "Les données système sont l’endroit où macOS compte tout ce qui ne rentre dans aucun autre groupe : caches d’apps, journaux, anciennes sauvegardes iPhone, fichiers Docker et Xcode. LightMac montre ce que contiennent les vôtres et ce qui peut partir.",
         linkLabel: "De quoi sont faites les données système",
         linkRoute: "articles/what-system-data-on-your-mac-is-made-of",
         after: ".",
       },
       {
-        q: "Quand est-ce que je récupère l’espace ?",
-        a: "Au bout de 7 jours, quand LightMac supprime ce que Nettoyer a déplacé, ou plus tôt si vous videz la Corbeille. Jusque-là, vous pouvez annuler. Vous pouvez désactiver ce délai de 7 jours dans les Réglages. LightMac peut aussi vider la Corbeille pendant le nettoyage : c’est désactivé par défaut, il le demande à chaque fois, et cela ne peut pas être annulé.",
+        q: "Quand est-ce que je récupère l’espace ?",
+        a: "Au bout de 7 jours, quand LightMac supprime ce que Nettoyer a déplacé, ou plus tôt si vous videz la Corbeille. Jusque-là, vous pouvez annuler. Vous pouvez désactiver ce délai de 7 jours dans les Réglages. LightMac peut aussi vider la Corbeille pendant le nettoyage : c’est désactivé par défaut, il le demande à chaque fois, et cela ne peut pas être annulé.",
       },
       {
-        q: "Envoie-t-il des informations sur mes fichiers ?",
+        q: "Envoie-t-il des informations sur mes fichiers ?",
         a: "Non. LightMac n’envoie rien sur vos fichiers. Si vous connectez un assistant IA, cet assistant voit les noms de fichiers et les tailles que LightMac lui donne. LightMac se connecte pour trouver et télécharger des applications via Homebrew, pour vérifier ses propres mises à jour, et pour tester votre vitesse internet quand vous appuyez sur ce bouton. Les statistiques d’utilisation anonymes sont désactivées, sauf si vous les activez.",
       },
       {
-        q: "Pourquoi demande-t-il l’accès complet au disque ?",
+        q: "Pourquoi demande-t-il l’accès complet au disque ?",
         a: "Certains caches et restes se trouvent dans des dossiers que macOS garde privés. Sans lui, LightMac fonctionne quand même et nettoie ce qu’il peut voir, et les données système indiquent ce qu’il n’a pas pu lire.",
       },
     ],
   },
   homeFooter: {
-    line: "Mac | toujours plein ?",
+    line: "Mac | toujours plein ?",
+    linkQuestions: "Questions",
     linkArticles: "Articles",
     linkAbout: "À propos",
   },
@@ -118,8 +120,8 @@ export const fr: UIStrings = {
     neverTitle: "Ce que LightMac ne supprime jamais",
     neverFoot: "Rien dans ces emplacements ni sous eux n’est jamais déplacé, même si vous le sélectionnez à la main.",
     howTitle: "Comment lire les tableaux",
-    howP1: "Chaque emplacement a le niveau le plus bas que LightMac peut lui attribuer. Le nettoyage en un clic ne peut prendre que les éléments « Inutile », « Inutilisé depuis longtemps » et « Non utilisé depuis quelques jours ». L’app coche aussi les caches utilisés récemment qui reviennent tout seuls. Tout le reste attend votre choix. Cette page répertorie {count} règles, et un clic peut en prendre {take}. Les dossiers de dépendances de vos projets (comme node_modules) ne partent en un clic que lorsque le projet n’a pas été touché depuis des mois.",
-    howP2: "Les tableaux sont générés à partir des règles de nettoyage de LightMac, des niveaux que ses propres détecteurs déclarent et des emplacements que son outil de suppression refuse. Quand l’un d’eux change, cette page change avec lui, et un test échoue s’ils diffèrent. Un emplacement marqué « jamais » est un emplacement dont LightMac ne supprime rien.",
+    howP1: "Chaque emplacement a le niveau le plus bas que LightMac peut lui attribuer. Le nettoyage en un clic ne peut prendre que les éléments « Inutile », « Inutilisé depuis longtemps » et « Non utilisé depuis quelques jours ». L’app coche aussi les caches utilisés récemment qui reviennent tout seuls. Tout le reste attend votre choix. Cette page répertorie {count} règles, et un clic peut en prendre {take}. Les dossiers de dépendances de vos projets (comme node_modules) ne partent en un clic que lorsque le projet n’a pas été touché depuis des mois.",
+    howP2: "Les tableaux sont générés à partir des règles de nettoyage de LightMac, des niveaux que ses propres détecteurs déclarent et des emplacements que son outil de suppression refuse. Quand l’un d’eux change, cette page change avec lui, et un test échoue s’ils diffèrent. Un emplacement marqué « jamais » est un emplacement dont LightMac ne supprime rien.",
     tiers: {
       junk: {
         title: "Inutile",
@@ -177,7 +179,7 @@ export const fr: UIStrings = {
   articlesIndex: {
     title: "Articles",
     metaTitle: "Guides du stockage et du nettoyage sur Mac",
-    description: "Guides du stockage sur Mac : ce que sont les Données système, ce que l’on peut supprimer et comment désinstaller une app.",
+    description: "Guides du stockage sur Mac : ce que sont les Données système, ce que l’on peut supprimer et comment désinstaller une app.",
     empty: "Aucun article pour le moment.",
   },
   foldersIndex: {
@@ -268,10 +270,9 @@ export const fr: UIStrings = {
   },
   meta: {
     homeTitle: "Nettoyeur Mac gratuit et open source, avec annulation | LightMac",
-    homeDescription: "Stockage Mac plein ? LightMac vide les caches d’apps en un clic et désinstalle les applications avec leurs restes. Annulation jusqu’à 7 jours. 100\u00a0% gratuit et open source.",
+    homeDescription: "Stockage Mac plein ? LightMac vide les caches d’apps en un clic et désinstalle les applications avec leurs restes. Annulation jusqu’à 7 jours. 100\u00a0% gratuit et open source.",
   },
   home: {
-    statement: "Supprimez les déchets que vos {apps} applications laissent. | Gardez tout ce que {mascot} vous avez créé.",
     features: {
       title: "Voyez ce qui pèse | sur votre Mac.",
       items: [
@@ -281,7 +282,7 @@ export const fr: UIStrings = {
           body: "Anciens modèles IA, fichiers Xcode, Docker, caches d’apps. LightMac nomme ce qui les remplit, en mots simples, avec un bouton à côté de chaque partie. Une carte montre vos plus gros dossiers, et les fichiers en double ont leur propre liste.",
           link: { label: "De quoi sont faites les données système", route: "articles/what-system-data-on-your-mac-is-made-of" },
           shot: "space",
-          alt: "L’écran Données système de LightMac : 141 Go libérables, répartis selon leur origine, avec un bouton pour chacun.",
+          alt: "L’écran Données système de LightMac : 141 Go libérables, répartis selon leur origine, avec un bouton pour chacun.",
         },
         {
           id: "apps",
@@ -289,7 +290,7 @@ export const fr: UIStrings = {
           body: "Glissez une app dans la Corbeille et ses fichiers restent derrière. LightMac supprime les deux ensemble. Il installe et met aussi à jour des applications.",
           link: { label: "Ce qui reste après la suppression d’une app", route: "articles/what-remains-after-you-delete-a-mac-app" },
           shot: "apps",
-          alt: "L’écran de désinstallation de LightMac : applications installées avec leurs tailles, une sélectionnée, et le bouton Désinstaller.",
+          alt: "L’écran de désinstallation de LightMac : applications installées avec leurs tailles, une sélectionnée, et le bouton Désinstaller.",
         },
         {
           id: "status",
@@ -297,7 +298,7 @@ export const fr: UIStrings = {
           body: "LightMac nomme l’application qui fait le plus travailler votre Mac et place Quitter à côté. Batterie, mémoire et disque sont sur le même écran.",
           link: { label: "Pourquoi un Mac devient lent", route: "articles/a-full-disk-is-only-one-reason-a-mac-is-slow" },
           shot: "status",
-          alt: "L’écran Statut de LightMac : santé, CPU, GPU, mémoire, batterie, réseau, température et stockage.",
+          alt: "L’écran Statut de LightMac : santé, CPU, GPU, mémoire, batterie, réseau, température et stockage.",
         },
       ],
     },

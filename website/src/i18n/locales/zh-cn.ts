@@ -14,6 +14,7 @@ export const zhCn: UIStrings = {
   download: "下载",
   downloadForMac: "下载 Mac 版",
   comingSoon: "即将推出",
+  install: { or: "或用命令安装", copy: "复制", copied: "已复制" },
   firstOpen: "首次打开时 macOS 会拦截。请打开“系统设置”的“隐私与安全性”,点按“仍要打开”。",
   languageLabel: "语言",
   hero: {
@@ -78,6 +79,7 @@ export const zhCn: UIStrings = {
   },
   homeFooter: {
     line: "Mac | 还满着？",
+    linkQuestions: "常见问题",
     linkArticles: "文章",
     linkAbout: "关于",
   },
@@ -271,7 +273,6 @@ export const zhCn: UIStrings = {
     homeDescription: "Mac 存储空间不足？LightMac 一键清理应用缓存，并连同残留一起卸载应用。7 天内可撤销。100% 免费开源。",
   },
   home: {
-    statement: "删掉 {apps} 应用 留下的垃圾。 | 留住 {mascot} 你 创造的一切。",
     features: {
       title: "看看是什么让你的 | Mac 不堪重负。",
       items: [

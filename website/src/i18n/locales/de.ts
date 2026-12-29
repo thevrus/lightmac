@@ -14,6 +14,7 @@ export const de: UIStrings = {
   download: "Herunterladen",
   downloadForMac: "Für Mac herunterladen",
   comingSoon: "Bald verfügbar",
+  install: { or: "Oder mit einem Befehl installieren", copy: "Kopieren", copied: "Kopiert" },
   firstOpen: "Beim ersten Mal hält macOS die App auf. Öffnen Sie Systemeinstellungen, dann Datenschutz & Sicherheit, und klicken Sie auf „Dennoch öffnen“.",
   languageLabel: "Sprache",
   hero: {
@@ -78,6 +79,7 @@ export const de: UIStrings = {
   },
   homeFooter: {
     line: "Mac | immer noch voll?",
+    linkQuestions: "Fragen",
     linkArticles: "Artikel",
     linkAbout: "Über uns",
   },
@@ -271,7 +273,6 @@ export const de: UIStrings = {
     homeDescription: "Mac-Speicher voll? LightMac leert App-Caches mit einem Klick und deinstalliert Apps mitsamt ihren Überresten. Bis zu 7 Tage rückgängig. 100\u00a0% kostenlos und Open Source.",
   },
   home: {
-    statement: "Beseitigen Sie den Müll, den Ihre {apps} Apps hinterlassen. | Behalten Sie alles, was {mascot} Sie gemacht haben.",
     features: {
       title: "Sehen Sie, was Ihren | Mac beschwert.",
       items: [

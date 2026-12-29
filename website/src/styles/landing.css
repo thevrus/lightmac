@@ -1,0 +1,860 @@
+/*
+  The home page (owner, 2026-12-27: tiles, as on echotail.net): plain plates and painted grounds on one grid, large light
+  type, and a heading that runs on into its text. It follows the Mac's light or dark appearance; captures stand on a painted
+  ground and stay light. All of it hangs from `html.lp`, so no other page changes.
+*/
+
+html:root.lp {
+  color-scheme: light dark;
+  --color-canvas: light-dark(#ffffff, #080809);
+  --color-ink: light-dark(#131316, #ededef);
+  --color-muted: light-dark(#63646b, #9c9da4);
+  --color-line: light-dark(#e4e4e8, #26262a);
+  --color-wash: light-dark(#f3f3f5, #18181a);
+  --color-press: light-dark(#e9e9ec, #242427);
+  --color-link: var(--color-ink);
+  --color-link-hover: var(--color-muted);
+  --color-visited: var(--color-ink);
+  --color-selection: light-dark(#cfe0ff, #2c4a80);
+  --color-capsule-hover: light-dark(#34343a, #ffffff);
+  --gutter: clamp(1rem, 2.6vw, 1.5rem);
+  --container: 85.5rem;
+  --tile-radius: clamp(0.875rem, 1.5vw, 1.25rem);
+  --gap: clamp(1rem, 1.8vw, 1.5rem);
+  --step: clamp(4rem, 6.6vw, 6rem);
+  --lp-hero: clamp(2rem, 2.65vw, 2.5rem);
+  --lp-closing: clamp(2.5rem, 5.4vw, 5rem);
+  --lp-title: clamp(1.75rem, 2.36vw, 2.375rem);
+  --lp-run: clamp(1.125rem, 1.47vw, 1.4375rem);
+  --lp-small: 0.875rem;
+  scroll-padding-top: 5.5rem;
+  scroll-behavior: smooth;
+}
+
+/* Tiles. */
+
+.plate {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--tile-radius);
+  background: var(--color-wash);
+  overflow: hidden;
+}
+
+/* Film grain over the painted ground; in the dark a shade multiplied into both. */
+.ground {
+  --shade: light-dark(#ffffff, #6b5a78);
+  background:
+    linear-gradient(var(--shade), var(--shade)),
+    url("/backdrop/grain.png") 0 0 / 12rem 12rem,
+    var(--ground) center / cover no-repeat;
+  background-blend-mode: multiply, overlay, normal;
+}
+
+.ground-space {
+  --ground: url("/backdrop/space.webp");
+}
+
+.ground-apps {
+  --ground: url("/backdrop/apps.webp");
+}
+
+.ground-status {
+  --ground: url("/backdrop/status.webp");
+}
+
+/* Header: flat pills, and it stays. */
+
+.lp .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-block: 0.375rem;
+  background: var(--color-canvas);
+}
+
+.lp .wordmark {
+  font-weight: 500;
+}
+
+.lp .capsule {
+  background: var(--color-ink);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.lp .capsule:not(.is-soon):hover {
+  background: var(--color-capsule-hover);
+}
+
+.lp .capsule:not(.is-soon):active {
+  box-shadow: none;
+}
+
+.lp .capsule:not(.capsule-small) {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+}
+
+.lp :is(.capsule-small, .lang-button, .nav-github) {
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  font-size: var(--lp-small);
+}
+
+.lp :is(.lang-button, .nav-github) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-wash);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color var(--motion) var(--ease-settle);
+}
+
+.lp :is(.lang-button, .nav-github):hover {
+  background: var(--color-press);
+}
+
+.nav-github svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+.lp :is(.lang-button, .nav-github):active,
+.lp-command button:active {
+  background: var(--color-line);
+  transition-duration: 0ms;
+}
+
+.lp .quiet {
+  color: var(--color-muted);
+}
+
+/* The grid. */
+
+.lp .page {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  padding-block: 1.5rem 0;
+}
+
+.lp-hero,
+.lp-intro {
+  display: grid;
+  gap: var(--gap);
+}
+
+.lp-hero {
+  grid-template-columns: minmax(0, 27fr) minmax(0, 49fr) minmax(0, 21fr);
+  min-height: clamp(30rem, 39vw, 36rem);
+}
+
+.lp-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.lp .page h1,
+.lp-lead h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lp .page h1 {
+  font-size: var(--lp-hero);
+  line-height: 1.1;
+  hyphens: manual;
+}
+
+.lp-p,
+.run,
+.lp .run > * {
+  font-size: var(--lp-run);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.lp-p {
+  margin-block: 1rem 1.25rem;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.lp-small {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+}
+
+.lp-small p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--lp-small);
+  line-height: 1.43;
+  text-align: start;
+  text-wrap: pretty;
+}
+
+.lp-small .fact {
+  margin-inline: 0 0.75em;
+}
+
+.lp-stage {
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
+.lp-stage .app-screen,
+.lp-picture .film {
+  box-shadow:
+    0 0 0 0.5px rgb(20 20 40 / 0.2),
+    0 1.5rem 3rem -1rem rgb(20 20 50 / 0.45);
+}
+
+.lp-stage .app-screen {
+  border-radius: 0.75rem;
+}
+
+.lp-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
+.lp-cards svg {
+  display: block;
+  width: min(100%, 24rem);
+  margin-inline: auto;
+  border-radius: 0.875rem;
+  box-shadow: 0 1rem 2rem -0.75rem rgb(10 20 70 / 0.45);
+}
+
+.lp-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  margin-top: var(--gap);
+}
+
+.lp-aside {
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+/* A long word breaks before it leaves its tile: large text on a small screen, German, Ukrainian. */
+.lp :is(h1, h2, h3, .run, .lp-p, .lp-small, .lp-note, .lp-facts, .qa summary span) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lp-words > * {
+  max-width: 100%;
+}
+
+/* A heading that runs on into its text. */
+
+.lp .run {
+  max-width: min(100%, 35em);
+  text-wrap: pretty;
+}
+
+.run > * {
+  display: inline;
+}
+
+.run > :is(h2, h3) {
+  color: var(--color-ink);
+}
+
+.run > p {
+  color: var(--color-muted);
+}
+
+/* A window standing on the tile's lower edge, cut off under its one answer. */
+
+.lp-close {
+  height: clamp(13rem, 32vw, 28rem);
+  padding: clamp(1.25rem, 2.6vw, 2.25rem) 6% 0;
+}
+
+.lp-close img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem 0.75rem 0 0;
+  box-shadow:
+    0 0 0 0.5px rgb(20 20 40 / 0.2),
+    0 1.5rem 3rem -1rem rgb(20 20 50 / 0.45);
+}
+
+/* Sections. */
+
+.lp-section {
+  width: min(100%, var(--container));
+  margin: var(--step) auto 0;
+}
+
+.lp-title {
+  font-size: var(--lp-title);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lp-features {
+  display: grid;
+  gap: var(--step);
+  margin-top: 2rem;
+}
+
+.lp-feature {
+  display: grid;
+  gap: 1.5rem var(--gap);
+}
+
+.lp-picture {
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 3.4vw, 3rem);
+}
+
+.lp-picture .film {
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+@media (min-width: 56.3125rem) {
+  .lp-feature:not(:first-child) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .lp-feature:last-child {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .lp-feature:last-child .lp-picture {
+    order: 1;
+  }
+}
+
+.lp-link,
+.lp .qa p a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.lp-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.lp-link:hover,
+.lp .qa p a:hover {
+  text-decoration-color: currentColor;
+}
+
+.lp-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem var(--gap);
+  margin-top: 2rem;
+}
+
+.lp-tiles.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lp-tiles .run {
+  margin-top: 1.25rem;
+  padding-right: 1rem;
+}
+
+.lp .iso {
+  --top: light-dark(#ffffff, #3a3a40);
+  --left: light-dark(#f1f1f7, #2c2c31);
+  --right: light-dark(#e2e3ed, #232327);
+  --edge: light-dark(#b9bccb, #5b5c66);
+  --etch: light-dark(#ccced9, #4b4c55);
+  --chip: light-dark(#e2e3ed, #55565f);
+  --sign: light-dark(#9a9eb1, #8f92a3);
+}
+
+.lp .iso .goes {
+  --top: light-dark(#e6f0ff, #2a4a80);
+  --left: light-dark(#cfe1ff, #203a68);
+  --right: light-dark(#b5d0fd, #182d54);
+  --edge: light-dark(#7fadf5, #5587d8);
+  --chip: light-dark(#8db9ff, #5b8fe6);
+}
+
+.lp .iso .safe {
+  --top: light-dark(#e6f8ed, #23573a);
+  --left: light-dark(#c8edd7, #1b452e);
+  --right: light-dark(#aee0c3, #143623);
+  --edge: light-dark(#74c497, #4a9c6e);
+  --sign: light-dark(#2f9d62, #63cf94);
+}
+
+/* Questions: ruled rows, a round sign at the end. */
+
+.lp-questions {
+  display: grid;
+  gap: 1.5rem var(--gap);
+}
+
+.lp .qa-list {
+  margin: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.lp .qa {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.lp .qa summary {
+  font-size: var(--lp-run);
+  font-weight: 400;
+}
+
+.lp .qa-sign {
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.5625rem;
+  border-radius: 50%;
+  background: var(--color-wash);
+  stroke: var(--color-ink);
+  stroke-width: 2.4;
+}
+
+@media (min-width: 56.3125rem) {
+  .lp-questions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+/* The end. */
+
+.lp-closing {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
+}
+
+.lp-lead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4rem;
+  min-height: clamp(22rem, 38vw, 32rem);
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+/* The ball is 76 of its 100 box: pulled out so its edge, not the box's, stands on the text's line. */
+.lp-lead .mascot {
+  margin: -0.75rem;
+}
+
+.lp-lead h2 {
+  color: light-dark(#131316, #ffffff);
+  font-size: var(--lp-closing);
+  line-height: 1.05;
+}
+
+.lp-ways {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--gap);
+}
+
+.lp-facts,
+.lp-get {
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.lp-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: space-between;
+  gap: 0.75rem var(--gap);
+  font-size: var(--lp-run);
+  line-height: 1.3;
+}
+
+.lp-get h3 {
+  margin-bottom: 1rem;
+  font-size: var(--lp-run);
+  font-weight: 400;
+}
+
+.lp-get-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.lp-get-row .lp-small {
+  margin: 0;
+}
+
+.lp-get .capsule {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+}
+
+.lp-note {
+  margin-top: 1.25rem;
+  color: var(--color-muted);
+  font-size: var(--lp-small);
+  line-height: 1.43;
+  text-wrap: pretty;
+}
+
+.lp-command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 1.125rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-canvas);
+}
+
+.lp-command code {
+  min-width: 0;
+  padding-block: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.lp-command code::before {
+  content: "$ ";
+  color: var(--color-muted);
+}
+
+.lp-command button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  background: var(--color-wash);
+  color: var(--color-ink);
+  font-size: var(--lp-small);
+  cursor: pointer;
+  transition: background-color var(--motion) var(--ease-settle);
+}
+
+.lp-command button[hidden] {
+  display: none;
+}
+
+.lp-command button:hover {
+  background: var(--color-press);
+}
+
+.lp-command svg {
+  width: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.lp-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  width: min(100%, var(--container));
+  margin: var(--step) auto 0;
+  padding-block: 2.5rem 3.5rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: var(--lp-small);
+}
+
+.lp-footer b {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--color-ink);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lp-footer nav {
+  display: flex;
+  gap: clamp(3rem, 7vw, 7.5rem);
+}
+
+.lp-footer a {
+  display: block;
+  padding-block: 0.375rem;
+  color: inherit;
+  line-height: 1.43;
+  text-decoration: none;
+}
+
+.lp-footer a:hover {
+  color: var(--color-ink);
+}
+
+/* A tablet: the words and the cards share a row over the app. */
+@media (max-width: 68.75rem) {
+  .lp-hero {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .lp-cards svg:last-child {
+    display: none;
+  }
+
+  .lp-stage {
+    grid-area: 2 / 1 / auto / -1;
+  }
+}
+
+/* The links stand under the two columns of facts. */
+@media (min-width: 56.3125rem) {
+  .lp-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+  }
+
+  .lp-footer nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-inline: clamp(1.25rem, 2.4vw, 2rem);
+  }
+}
+
+@media (max-width: 56.25rem) {
+  .lp-tiles,
+  .lp-closing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One drawing to a row, with its words beside it. */
+  .lp-tiles:not(.is-two) li {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--gap);
+  }
+
+  .lp-lead {
+    min-height: 18rem;
+  }
+}
+
+/* A phone: round icons in the header, words before every picture, and pictures no taller than they need to be. */
+@media (max-width: 45rem) {
+  html:root.lp {
+    --lp-hero: clamp(2rem, 9.4vw, 2.5rem);
+  }
+
+  .lp-words {
+    padding-top: 2.25rem;
+  }
+
+  .lp-aside,
+  .lp-feature-text,
+  .lp-tiles .run {
+    order: -1;
+  }
+
+  .lp-feature {
+    gap: 1.25rem;
+  }
+
+  .lp-tiles {
+    gap: 3rem;
+  }
+
+  .lp-tiles li,
+  .lp-tiles:not(.is-two) li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .lp-tiles .run {
+    margin-top: 0;
+    padding-right: 0;
+  }
+
+  .lp .iso svg {
+    width: 82%;
+    margin-inline: auto;
+  }
+
+  .lp-hero,
+  .lp-intro,
+  .lp-tiles.is-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-hero {
+    min-height: 0;
+  }
+
+  .lp-stage {
+    grid-area: auto;
+  }
+
+  .lp-cards {
+    padding: 1.5rem 18%;
+  }
+
+  .lp-features {
+    gap: 3rem;
+  }
+}
+
+/* By the screen, not the text: this one crops a picture. */
+@media (max-width: 720px) {
+  /* The window's right part, without the sidebar, so its one answer can be read. */
+  .lp-close {
+    height: 15.5rem;
+  }
+
+  .lp-close img {
+    aspect-ratio: 1.15;
+    object-fit: cover;
+    object-position: 94% 0;
+  }
+}
+
+/* The language's name is gone at this width (global.css): the globe and GitHub's mark are circles. */
+@media (max-width: 34rem) {
+  .lp :is(.lang-button, .nav-github) {
+    justify-content: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+  }
+
+  .lp :is(.lang-chevron, .nav-github span) {
+    display: none;
+  }
+
+  .lp .nav-download {
+    min-height: 2.75rem;
+  }
+
+  .lp .nav-download .capsule-icon {
+    display: block;
+  }
+}
+
+/* The two longest words for Download go without the mark, and a small phone without GitHub too. */
+@media (max-width: 26rem) {
+  .lp:is(:lang(de), :lang(uk)) :is(.nav-download .capsule-icon, .nav-github) {
+    display: none;
+  }
+}
+
+/* No room for the mark beside a long word for Download. */
+@media (max-width: 23.6875rem) {
+  .lp .nav-download .capsule-icon,
+  .lp .nav-github {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .lp-command {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+
+  .lp-command button {
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+
+  .lp .lp-small .hero-fine {
+    justify-items: start;
+    margin-inline: 0;
+  }
+
+  .lp-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Text at twice its size on a phone: the header takes two rows and scrolls away. */
+@media (max-width: 19rem) {
+  html:root.lp {
+    --lp-hero: 1.625rem;
+  }
+
+  .lp .site-header {
+    position: relative;
+  }
+
+  .lp :is(.site-nav, .nav-actions) {
+    flex-wrap: wrap;
+  }
+}
+
+@media (pointer: coarse) {
+  .lp :is(.capsule-small, .lang-button) {
+    min-height: 2.75rem;
+  }
+
+  .lp-footer a {
+    padding-block: 0.75rem;
+  }
+
+  .lp-link {
+    margin-top: 0;
+    padding-block: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root.lp {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  html:root.lp {
+    --color-muted: light-dark(#3a3b45, #d0d1d8);
+    --color-line: light-dark(#8b8da0, #8b8da0);
+  }
+}
+
+:is(:lang(ja), :lang(ko), :lang(zh)).lp :is(h1, h2, h3, .run, .lp-p, .qa summary) {
+  letter-spacing: 0;
+}

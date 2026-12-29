@@ -14,6 +14,7 @@ export const pt: UIStrings = {
   download: "Transferir",
   downloadForMac: "Transferir para Mac",
   comingSoon: "Em breve",
+  install: { or: "Ou instale com um comando", copy: "Copiar", copied: "Copiado" },
   firstOpen: "Da primeira vez, o macOS bloqueia-a. Abra as Definições do Sistema, depois Privacidade e segurança, e clique em Abrir na mesma.",
   languageLabel: "Idioma",
   hero: {
@@ -78,6 +79,7 @@ export const pt: UIStrings = {
   },
   homeFooter: {
     line: "Mac | ainda cheio?",
+    linkQuestions: "Perguntas",
     linkArticles: "Artigos",
     linkAbout: "Acerca de",
   },
@@ -271,7 +273,6 @@ export const pt: UIStrings = {
     homeDescription: "Armazenamento do Mac cheio? O LightMac limpa as caches de apps com um clique e desinstala apps com os seus restos. Anule até 7 dias. 100% grátis e de código aberto.",
   },
   home: {
-    statement: "Apague o lixo que as suas {apps} apps deixam. | Guarde tudo o que {mascot} criou.",
     features: {
       title: "Veja o que pesa | no seu Mac.",
       items: [

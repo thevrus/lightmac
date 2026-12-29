@@ -14,6 +14,7 @@ export const ko: UIStrings = {
   download: "다운로드",
   downloadForMac: "Mac용 다운로드",
   comingSoon: "곧 출시",
+  install: { or: "또는 명령어로 설치하세요", copy: "복사", copied: "복사됨" },
   firstOpen: "처음에는 macOS가 실행을 막습니다. 시스템 설정의 개인정보 보호 및 보안에서 ‘그래도 열기’를 클릭하세요.",
   languageLabel: "언어",
   hero: {
@@ -78,6 +79,7 @@ export const ko: UIStrings = {
   },
   homeFooter: {
     line: "Mac | 아직 가득 찬가요?",
+    linkQuestions: "자주 묻는 질문",
     linkArticles: "글",
     linkAbout: "소개",
   },
@@ -271,7 +273,6 @@ export const ko: UIStrings = {
     homeDescription: "Mac 저장 공간이 부족한가요? LightMac은 한 번의 클릭으로 앱 캐시를 정리하고 잔여 파일과 함께 앱을 제거합니다. 최대 7일간 실행 취소 가능. 100% 무료 오픈 소스.",
   },
   home: {
-    statement: "{apps} 앱이 남긴 쓰레기를 치우고 | {mascot} 만든 것은 모두 그대로 두세요.",
     features: {
       title: "무엇이 Mac을 무겁게 하는지 | 확인하세요.",
       items: [

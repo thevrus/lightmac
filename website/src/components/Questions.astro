@@ -6,7 +6,7 @@
   Change an answer only together with the thing it describes.
 */
 
-import SplitTitle from "./SplitTitle.astro";
+import TwoTone from "./TwoTone.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { localeByCode } from "../i18n/locales";
 import { uiFor } from "../i18n/ui";
@@ -29,9 +29,9 @@ const faqLd = {
 };
 ---
 
-<section class="questions" id="questions" aria-labelledby="questions-title">
+<section class="lp-section lp-questions" id="questions" aria-labelledby="questions-title">
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-  <h2 id="questions-title" class="band-title"><SplitTitle text={ui.questions.title} /></h2>
+  <h2 id="questions-title" class="lp-title"><TwoTone text={ui.questions.title} /></h2>
   <div class="qa-list">
     {
       items.map((i) => (

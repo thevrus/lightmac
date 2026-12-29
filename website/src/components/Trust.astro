@@ -1,35 +1,30 @@
 ---
-import SplitTitle from "./SplitTitle.astro";
+import TwoTone from "./TwoTone.astro";
 import { FRAME } from "../drawings/kit";
-import { inside, limits, week } from "../drawings/trust";
+import { inside, limits } from "../drawings/trust";
 import { localeByCode } from "../i18n/locales";
+import { asSentence } from "../i18n/run";
 import { uiFor } from "../i18n/ui";
 
 /*
-  Why it is safe to press Clean, in three drawings (owner, 2026-12-22). The drawings are computed
+  Why it is safe to press Clean, in two drawings; the week to undo has its own place above (Intro.astro). The drawings are computed
   when the site is built (src/drawings/); the words beside them say the same, so they are hidden from screen readers.
 */
-const t = uiFor(localeByCode(Astro.currentLocale).path).home!.trust;
+const info = localeByCode(Astro.currentLocale);
+const t = uiFor(info.path).home!.trust;
 const box = `0 0 ${FRAME.width} ${FRAME.height}`;
 ---
 
-<section class="home-band trust" aria-labelledby="trust-title">
-  <h2 id="trust-title" class="band-title"><SplitTitle text={t.title} /></h2>
-  <ul class="three">
+<section class="lp-section" aria-labelledby="trust-title">
+  <h2 id="trust-title" class="lp-title"><TwoTone text={t.title} /></h2>
+  <ul class="lp-tiles is-two">
     <li>
-      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={week()} /></div>
-      <h3>{t.week.title}</h3>
-      <p>{t.week.body}</p>
+      <div class="plate iso" aria-hidden="true"><svg viewBox={box} set:html={limits(t.limits.sheets)} /></div>
+      <div class="run"><h3>{asSentence(t.limits.title, info.code)}</h3> <p>{t.limits.body}</p></div>
     </li>
     <li>
-      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={limits(t.limits.sheets)} /></div>
-      <h3>{t.limits.title}</h3>
-      <p>{t.limits.body}</p>
-    </li>
-    <li>
-      <div class="iso" aria-hidden="true"><svg viewBox={box} set:html={inside()} /></div>
-      <h3>{t.inside.title}</h3>
-      <p>{t.inside.body}</p>
+      <div class="plate iso" aria-hidden="true"><svg viewBox={box} set:html={inside()} /></div>
+      <div class="run"><h3>{asSentence(t.inside.title, info.code)}</h3> <p>{t.inside.body}</p></div>
     </li>
   </ul>
 </section>

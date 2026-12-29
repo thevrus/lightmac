@@ -67,7 +67,7 @@ into view before shooting. Interactions spec: 5/5 green at baseline.
   the `<source>` `srcset` when the demo plays — moving to `<Picture>` would have to
   preserve that behaviour, so generated `srcset` variants in `public/hero/` are the
   lower-risk route if this audit is tackled.
-- Fonts (superseded 2026-12-22 by Allo, see the loop log): system stacks only (`--font-sans`/`--font-serif`/`--font-mono` in
+- Fonts (superseded 2026-12-22 by Allo, 2026-12-27 by Inter, see the loop log): system stacks only (`--font-sans`/`--font-serif`/`--font-mono` in
   `src/styles/global.css`), no `@font-face` anywhere — nothing to self-host or preload.
 - Scripts: processed Astro scripts (Mascot, AppScreen, LanguageMenu) with TBT 0 ms in
   every baseline run; no bundling or deferral work is evidenced. The root redirector's
@@ -141,3 +141,4 @@ Open blockers, in cost order:
 - `Allo` (owner, 2026-12-22): the first web font. The 385 KB variable file is cut to 117 KB Latin (every page,
   preloaded) and 75 KB Cyrillic (Ukrainian only) by `scripts/make-fonts.sh`; `font-display: swap` over Arial at
   Allo's metrics keeps CLS at 0. Lighthouse after: mobile 100 x3 (LCP 1.6 s, FCP 0.8 s, CLS 0), desktop 100 x3 (LCP 0.4 s).
+- `Inter` (owner, 2026-12-27) in place of Allo: 43 KB Latin and 19 KB Cyrillic, with Arial at Inter's metrics as the fallback. Lighthouse not rerun yet.

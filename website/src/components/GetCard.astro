@@ -1,0 +1,60 @@
+---
+import DownloadButton from "./DownloadButton.astro";
+import FinePrint from "./FinePrint.astro";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+import { BREW_COMMAND, DOWNLOAD_URL, NOTARIZED, REPO_PUBLIC } from "../site";
+
+/*
+  Download, and the same app by a command with a Copy button. The command waits for NOTARIZED (src/site.ts): until then
+  the cask is not in the tap, so it would fail. Without a script the button is not there and a click selects the command.
+*/
+const ui = uiFor(localeByCode(Astro.currentLocale).path);
+const command = REPO_PUBLIC && DOWNLOAD_URL && NOTARIZED;
+---
+
+<div class="plate lp-get">
+  <h3>Mac</h3>
+  <div class="lp-get-row">
+    <DownloadButton />
+    <div class="lp-small"><FinePrint /></div>
+  </div>
+  {DOWNLOAD_URL && !NOTARIZED && <p class="lp-note">{ui.firstOpen}</p>}
+  {
+    command && (
+      <>
+        <p class="lp-note">{ui.install.or}</p>
+        <div class="lp-command">
+          <code>{BREW_COMMAND}</code>
+          <button type="button" hidden data-copy={BREW_COMMAND} data-copied={ui.install.copied}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <rect x="7" y="7" width="10" height="10" rx="2.5" />
+              <path d="M13 4.6A2.5 2.5 0 0 0 10.6 3H5.5A2.5 2.5 0 0 0 3 5.5v5.1A2.5 2.5 0 0 0 4.6 13" />
+            </svg>
+            <span aria-live="polite">{ui.install.copy}</span>
+          </button>
+        </div>
+      </>
+    )
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    if (!navigator.clipboard) return;
+    const label = button.querySelector("span")!;
+    const idle = label.textContent;
+    let timer = 0;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+      } catch {
+        return;
+      }
+      label.textContent = button.dataset.copied!;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (label.textContent = idle), 2000);
+    });
+  });
+</script>

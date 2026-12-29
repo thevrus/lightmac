@@ -14,10 +14,11 @@ export const en: UIStrings = {
   download: "Download",
   downloadForMac: "Download for Mac",
   comingSoon: "Coming soon",
+  install: { or: "Or install it with a command", copy: "Copy", copied: "Copied" },
   firstOpen: "The first time, macOS stops it. Open System Settings, then Privacy & Security, and click Open Anyway.",
   languageLabel: "Language",
   hero: {
-    // The sentence below (home.statement) is what the page shows; this is the same words for the share picture.
+    // The hero and the share picture show this.
     title: "Clear the junk your apps leave. Keep everything you made.",
     dek: "100% free. 100% open source. One click to clean, one click to undo.",
     // {once} and {chip} are marks (FinePrint.astro).
@@ -79,7 +80,6 @@ export const en: UIStrings = {
   },
   homeFooter: {
     line: "Mac | still full?",
-    linkSafety: "What it cleans",
     linkQuestions: "Questions",
     linkArticles: "Articles",
     linkAbout: "About",
@@ -224,7 +224,6 @@ export const en: UIStrings = {
     (HistoryView, CleanModel, DeveloperView).
   */
   home: {
-    statement: "Clear the junk your {apps} apps\u00a0leave. | Keep everything {mascot} you\u00a0made.",
     features: {
       title: "See what weighs | your Mac down.",
       items: [

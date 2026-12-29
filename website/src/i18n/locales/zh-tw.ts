@@ -14,6 +14,7 @@ export const zhTw: UIStrings = {
   download: "下載",
   downloadForMac: "下載 Mac 版",
   comingSoon: "即將推出",
+  install: { or: "或用指令安裝", copy: "複製", copied: "已複製" },
   firstOpen: "首次打開時 macOS 會攔截。請打開「系統設定」的「隱私權與安全性」,按一下「強制打開」。",
   languageLabel: "語言",
   hero: {
@@ -78,6 +79,7 @@ export const zhTw: UIStrings = {
   },
   homeFooter: {
     line: "Mac | 還滿著嗎？",
+    linkQuestions: "常見問題",
     linkArticles: "文章",
     linkAbout: "關於",
   },
@@ -271,7 +273,6 @@ export const zhTw: UIStrings = {
     homeDescription: "Mac 儲存空間不足？LightMac 一鍵清理應用程式快取，並連同殘留一起解除安裝應用程式。7 天內可復原。100% 免費開源。",
   },
   home: {
-    statement: "刪掉 {apps} 應用程式 留下的垃圾。 | 留住 {mascot} 你 創造的一切。",
     features: {
       title: "看看是什麼讓你的 | Mac 不堪負荷。",
       items: [

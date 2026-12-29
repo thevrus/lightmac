@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 /*
-  Allo by Josh Puckett (https://allo.joshpuckett.me), OFL 1.1: src/fonts/OFL.txt. scripts/make-fonts.sh cuts the files;
+  Inter by Rasmus Andersson (https://rsms.me/inter), OFL 1.1: src/fonts/OFL.txt. scripts/make-fonts.sh cuts the files;
   keep its ranges and these in step. Optical size follows the font size by itself. Document.astro preloads the file.
 */
 @font-face {
-  font-family: "Allo";
-  src: url("../fonts/allo-latin.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+0178, U+02C6, U+02DA, U+02DC, U+2010-2015, U+2018-201E, U+2020-2022, U+2026, U+202F, U+2030, U+2032-2033, U+2039-203A, U+20AC, U+20B4, U+2122, U+2190-2193, U+2212, U+2318, U+2325, U+21E7, U+2713;
 }
 
 @font-face {
-  font-family: "Allo";
-  src: url("../fonts/allo-cyrillic.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("../fonts/inter-cyrillic.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0400-045F, U+0490-0491, U+2116, U+02BC;
@@ -22,52 +22,52 @@
 
 /* Chinese, Japanese and Korean pages: letters and figures only, so quotes, dashes and dots stay full width. */
 @font-face {
-  font-family: "Allo Letters";
-  src: url("../fonts/allo-latin.woff2") format("woff2");
+  font-family: "Inter Letters";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0020-007E, U+00A0-00B6, U+00B8-00FF;
 }
 
-/* Arial at Allo's width and height, so little moves when Allo arrives. */
+/* Arial at Inter's width and height, so little moves when Inter arrives. */
 @font-face {
-  font-family: "Allo Fallback";
+  font-family: "Inter Fallback";
   src: local("Arial"), local("ArialMT");
   font-weight: 400 500;
-  size-adjust: 103.0%;
-  ascent-override: 94.1%;
-  descent-override: 23.4%;
+  size-adjust: 106.8%;
+  ascent-override: 90.7%;
+  descent-override: 22.6%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: "Allo Fallback";
+  font-family: "Inter Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT");
   font-weight: 600 700;
-  size-adjust: 86.3%;
-  ascent-override: 112.3%;
-  descent-override: 28.0%;
+  size-adjust: 101%;
+  ascent-override: 95.9%;
+  descent-override: 23.9%;
   line-gap-override: 0%;
 }
 
 /*
   Redesign this file. Pages only place content. They do not set color, type, or space.
 
-  --font-display   titles and section headings. Allo (owner, 2026-12-22).
-  --font-sans      interface and body. Allo too: one family, weight and size carry the hierarchy.
+  --font-display   titles and section headings. Inter (owner, 2026-12-27: more serious than Allo).
+  --font-sans      interface and body. Inter too: one family, weight and size carry the hierarchy.
   --color-*        surfaces and ink
   --text-*         roles: display, title, heading, body, caption
   --space-*        4px steps. Do not invent gaps outside this scale.
 */
 
 @theme {
-  --font-sans: "Allo", "Allo Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root {
   --font-display: var(--font-sans);
-  --font-sans: "Allo", "Allo Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-display-size: 2.25rem;
@@ -118,7 +118,7 @@
 }
 
 html:is(:lang(ja), :lang(ko), :lang(zh)) {
-  --font-sans: "Allo Letters", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter Letters", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 html {

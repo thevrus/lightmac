@@ -1,0 +1,41 @@
+---
+import GetCard from "./GetCard.astro";
+import Mascot from "./Mascot.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { localeByCode } from "../i18n/locales";
+import { uiFor } from "../i18n/ui";
+import { REPO_PUBLIC, REPO_URL } from "../site";
+
+/* The home page's end: the mascot and one big line on a painted ground, Download and the facts beside it, then the links. */
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const href = (route: string) => getRelativeLocaleUrl(info.code, route);
+const columns = [
+  [
+    { href: href("safety"), label: ui.footer.safety },
+    { href: "#questions", label: ui.homeFooter.linkQuestions },
+  ],
+  [
+    { href: href("articles"), label: ui.homeFooter.linkArticles },
+    { href: href("about"), label: ui.homeFooter.linkAbout },
+    ...(REPO_PUBLIC ? [{ href: REPO_URL, label: "GitHub" }] : []),
+  ],
+];
+---
+
+<section class="lp-section lp-closing" id="download" aria-labelledby="closing-title">
+  <div class="plate ground ground-apps lp-lead">
+    <Mascot size={112} lively />
+    <h2 id="closing-title">{ui.homeFooter.line.replace(" | ", " ")}</h2>
+  </div>
+  <div class="lp-ways">
+    <ul class="plate lp-facts">{ui.hero.facts.map((f) => <li>{f}</li>)}</ul>
+    <GetCard />
+  </div>
+</section>
+<footer class="lp-footer">
+  <p><b>LightMac</b>© 2026 LightMac</p>
+  <nav aria-label="More">
+    {columns.map((links) => <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>)}
+  </nav>
+</footer>

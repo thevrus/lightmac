@@ -1,0 +1,20 @@
+---
+import { stamped } from "../stamped";
+import { localeByCode } from "../i18n/locales";
+import { asSentence } from "../i18n/run";
+import { uiFor } from "../i18n/ui";
+
+/* Undo, up close: a capture of the app after it put everything back, and what it means beside it. */
+const info = localeByCode(Astro.currentLocale);
+const ui = uiFor(info.path);
+const t = ui.home!.trust.week;
+---
+
+<section class="lp-intro">
+  <div class="plate ground ground-status lp-close">
+    <img src={stamped("/app/undone.webp")} width="2360" height="1520" alt="" loading="lazy" decoding="async" />
+  </div>
+  <div class="plate lp-aside">
+    <div class="run"><h2>{asSentence(t.title, info.code)}</h2> <p>{t.body}</p></div>
+  </div>
+</section>

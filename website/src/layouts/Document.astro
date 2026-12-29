@@ -2,17 +2,18 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import "../styles/global.css";
 import "../styles/home.css";
+import "../styles/landing.css";
 import "../styles/articles.css";
-import alloLatin from "../fonts/allo-latin.woff2?url";
-import alloCyrillic from "../fonts/allo-cyrillic.woff2?url";
+import interLatin from "../fonts/inter-latin.woff2?url";
+import interCyrillic from "../fonts/inter-cyrillic.woff2?url";
 import { LANG_STORAGE_KEY, LOCALES, localeByCode } from "../i18n/locales";
 import { routeFromPathname, routeLocales } from "../i18n/paths";
 import { uiFor } from "../i18n/ui";
 import { SITE_URL } from "../site";
 
 /*
-  Shell only. Pages compose SiteHeader, Page, and HomeFooter: one header, one white design, one container on every page
-  (owner, 2026-12-23). Color, type, and space live in src/styles/: global.css, home.css (tokens), articles.css (text pages).
+  Shell only. Pages compose SiteHeader, Page, and HomeFooter. The home page has its own tiled design, light and dark
+  (landing.css, HomeClosing.astro); every other page is white. Color, type, and space live in src/styles/: global.css, home.css (tokens), articles.css (text pages).
   The language comes from the URL (Astro.currentLocale); hreflang alternates cover every locale
   that has the page, plus x-default to English, for the same route.
 */
@@ -31,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(image, site).href;
 const info = localeByCode(Astro.currentLocale);
 const ui = uiFor(info.path);
-const fonts = info.path === "uk" ? [alloLatin, alloCyrillic] : [alloLatin];
+const fonts = info.path === "uk" ? [interLatin, interCyrillic] : [interLatin];
 const route = routeFromPathname(Astro.url.pathname);
 const isHome = route === "";
 const locales = await routeLocales(route);
@@ -43,7 +44,7 @@ const xDefault = new URL(getRelativeLocaleUrl("en", route), site).href;
 ---
 
 <!doctype html>
-<html lang={info.code}>
+<html lang={info.code} class={isHome ? "lp" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -68,8 +69,9 @@ const xDefault = new URL(getRelativeLocaleUrl("en", route), site).href;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="description" content={description} />
     <meta name="robots" content="max-image-preview:large" />
-    <!-- Keep in sync with --color-canvas in src/styles/home.css -->
-    <meta name="theme-color" content="#ffffff" />
+    {/* Keep in sync with --color-canvas in src/styles/home.css, and landing.css for the home page's dark one. */}
+    <meta name="theme-color" content="#ffffff" media={isHome ? "(prefers-color-scheme: light)" : undefined} />
+    {isHome && <meta name="theme-color" content="#080809" media="(prefers-color-scheme: dark)" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />

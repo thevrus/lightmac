@@ -1,6 +1,6 @@
 /*
-  Every page's tokens, then the home page: white paper, ink, and the mascot's own cool shade as the only tint.
-  One typeface: Allo, as on every other page (owner, 2026-12-22, final after trying SF Pro here).
+  Every page's tokens, the shared footer and the parts the home page (landing.css) builds on: white paper, ink, and the mascot's own cool shade as the only tint.
+  One typeface: Inter, on every page (owner, 2026-12-27).
   Weight and size carry the hierarchy. Letters close up as type grows: --track-display from 32px, --track-sub for 20-22px titles, 0 for text (owner, 2026-12-22).
   Tokens are overridden here, so the shared parts (header, capsule, language panel) follow by themselves.
 */
@@ -20,18 +20,11 @@ html:root {
   --color-code: #f4f4f8;
   --color-selection: #d5d7e4;
   --color-capsule-hover: #383a45;
-  /*
-    One type scale, each step clearly below the last, on a phone and on a desktop:
-    title 80/38, hero sentence 64/32, closing 60/34, heading 52/32, area 32/24, sub 22, row 20, lead 20/18, body 17, small 15.
-    Numbers are pictures of a fact and stand outside it. Use a step; do not add a size.
-  */
-  --type-title: clamp(min(2.375rem, 10.4vw), 5.6vw, 5rem);
-  --type-sentence: clamp(min(2rem, 9.3vw), min(4vw, 7.2svh), 4rem);
+  /* One type scale. Use a step; do not add a size. The home page has its own in landing.css. */
   --type-closing: clamp(2.125rem, 4.2vw, 3.75rem);
   --type-heading: clamp(2rem, 3.6vw, 3.25rem);
   --type-area: clamp(1.5rem, 2.3vw, 2rem);
   --type-sub: 1.375rem;
-  --type-row: 1.25rem;
   --type-lead: clamp(1.125rem, 1.4vw, 1.25rem);
   --type-body: 1.0625rem;
   --type-small: 0.9375rem;
@@ -46,13 +39,7 @@ html:root {
   --window-radius: 0.375rem;
   /* Every large tile: painted grounds, drawings, sets. Small, so it sits with the window's own corner. */
   --tile-radius: 0.75rem;
-  /*
-    Colour stands for something or is not there: a feature's name takes the hue of its picture's ground, green means it
-    is safe or free, blue is the Trash. Text steps clear 4.5:1 on white.
-  */
-  --hue-space: #2560df;
-  --hue-apps: #c4430f;
-  --hue-status: #6a42da;
+  /* Green means it is safe or free. Text steps clear 4.5:1 on white. */
   --good: #1b7f46;
   color-scheme: light;
 }
@@ -83,135 +70,6 @@ html:root {
 
 .page.home {
   padding-block: 0;
-}
-
-/*
-  Hero: the first screen is the sky, the sentence, one action, and the app rising from the bottom edge, its number in view.
-  The sky starts white behind the header and ends white under the app, so it has no edge anywhere.
-*/
-
-.scene {
-  /* As wide as the page's own column (owner, 2026-12-22: bigger and wider). */
-  --scene: var(--container);
-  position: relative;
-  isolation: isolate;
-}
-
-.sky {
-  position: absolute;
-  /* Ends inside the next section's top padding, so it never lies over its title. */
-  inset: -6rem calc(var(--gutter) * -1) -5.5rem;
-  z-index: -1;
-  overflow: hidden;
-  /* A pale sky (owner, 2026-12-22: less blue). */
-  background: linear-gradient(#ffffff 3rem, #f6fafe 8rem, #e9f2fe 14rem, #dcebfc 21rem, #d5e8fb 28rem, #d3e7fb 36rem, #d8eafc 60%, #ecf4fe 78%, #f9fcff 90%, #ffffff);
-  pointer-events: none;
-}
-
-/* A bank on each side of the app, hung from its window, so the words above stay clear in every language. */
-.clouds {
-  /* Taller on a wide screen, as the clouds grow with it: their tops are never cut. */
-  --rise: max(8rem, 28vw - 15rem);
-  position: absolute;
-  inset: calc(var(--rise) * -1) calc(50% - 50vw) -5.5rem;
-  z-index: -1;
-  overflow: hidden;
-  /* Faint: the app is what you look at (owner, 2026-12-22). */
-  opacity: 0.5;
-  pointer-events: none;
-  -webkit-mask: linear-gradient(#000 60%, transparent 94%);
-  mask: linear-gradient(#000 60%, transparent 94%);
-}
-
-.clouds img {
-  position: absolute;
-  max-width: none;
-  height: auto;
-}
-
-.cloud-left {
-  bottom: 0;
-  left: 0;
-  width: clamp(16rem, 44vw, 60rem);
-}
-
-.cloud-right {
-  right: 0;
-  bottom: 0;
-  width: clamp(18rem, 46vw, 66rem);
-}
-
-/* Where the words fill the width, the clouds stay below them. */
-@media (max-width: 900px) {
-  .clouds {
-    --rise: 3.5rem;
-    /* The banks are taller than this strip on a small phone: fade them in, or their tops end in a straight line. */
-    -webkit-mask: linear-gradient(transparent, #000 5rem, #000 60%, transparent 94%);
-    mask: linear-gradient(transparent, #000 5rem, #000 60%, transparent 94%);
-  }
-
-  .cloud-left {
-    left: -11rem;
-    width: max(34rem, 62vw);
-  }
-
-  .cloud-right {
-    right: -11rem;
-    width: max(34rem, 66vw);
-  }
-}
-
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-block: clamp(2.5rem, 6svh, 6rem) clamp(3rem, 7.5svh, 6rem);
-  text-align: center;
-  /* Quiet text on blue needs a deeper grey than on white. */
-  --color-muted: #3c4458;
-}
-
-/* The fur's stray hairs need room the 100-box does not show, so the ball sits closer than it measures. */
-.hero-mascot {
-  width: clamp(7rem, 17svh, 10rem);
-  height: auto;
-  aspect-ratio: 1;
-}
-
-.home.page .hero h1 {
-  margin-top: var(--space-4);
-  font-size: var(--type-title);
-  line-height: 1.06;
-  font-weight: 600;
-  letter-spacing: var(--track-display);
-}
-
-/* Some languages need more words: smaller, so the button stays on the first screen. */
-.home.page .hero h1.is-long {
-  font-size: var(--type-closing);
-}
-
-.hero h1 .turn {
-  display: block;
-}
-
-.hero-dek {
-  max-width: 48rem;
-  margin-top: var(--space-5);
-  color: var(--color-muted);
-  font-size: var(--type-lead);
-  line-height: 1.5;
-  text-wrap: balance;
-}
-
-/* A line breaks between sentences first. */
-.sentence {
-  display: inline-block;
-  text-wrap: balance;
-}
-
-.hero .capsule {
-  margin-top: var(--space-6);
 }
 
 .hero-fine {
@@ -268,23 +126,10 @@ html:root {
     padding-left: 1.5em;
     text-indent: -1.5em;
   }
-
-  /* Alone under the button, it is centred like everything above it. */
-  .hero .hero-fine:has(.fact) {
-    justify-items: center;
-    text-align: center;
-  }
-
-  .hero .hero-fine .fact {
-    padding-left: 0;
-    text-indent: 0;
-  }
 }
 
 /* Shared by every section below. */
 
-.home-band,
-.questions,
 .apps {
   width: min(100%, var(--container));
   margin-inline: auto;
@@ -305,19 +150,12 @@ html:root {
   display: block;
 }
 
-/* One short sentence; it wraps where it must. */
-.questions .band-title .turn {
-  display: inline;
-}
-
 /* Tight letters close the gaps between sentences too; give the words back their space. */
-.home.page .hero h1,
 .band-title,
 .footer-line {
   word-spacing: 0.05em;
 }
 
-.band-dek,
 .apps-dek {
   max-width: 37rem;
   margin-top: var(--space-5);
@@ -327,7 +165,6 @@ html:root {
   text-wrap: pretty;
 }
 
-.band-foot,
 .apps-note {
   max-width: 34rem;
   margin-top: var(--space-7);
@@ -337,15 +174,6 @@ html:root {
   text-wrap: pretty;
 }
 
-.band-foot a {
-  display: inline-block;
-  margin-inline: var(--space-3);
-}
-
-.band-body {
-  margin-top: var(--room-title);
-}
-
 .home h3 {
   font-size: var(--type-sub);
   line-height: 1.25;
@@ -353,7 +181,7 @@ html:root {
   letter-spacing: var(--track-sub);
 }
 
-.home :is(.band-body, .band-foot, .qa p) a {
+.home .qa p a {
   color: var(--color-ink);
   text-decoration: underline;
   text-decoration-color: #b4b6c6;
@@ -361,238 +189,8 @@ html:root {
   transition: text-decoration-color var(--motion) var(--ease-settle);
 }
 
-.home :is(.band-body, .band-foot, .qa p) a:hover {
+.home .qa p a:hover {
   text-decoration-color: currentColor;
-}
-
-/* The app, playing, with no hardware around it. */
-
-.demo {
-  position: relative;
-  width: min(100%, var(--container));
-  margin-inline: auto;
-}
-
-.hero-facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-6);
-  max-width: 48rem;
-  margin: var(--space-7) auto 0;
-  color: var(--color-muted);
-  font-size: var(--type-small);
-  text-align: center;
-}
-
-/* The hero's sentence, with the things it names set in the line. */
-
-.home.page .hero h1.is-sentence {
-  max-width: 17.5em;
-  margin-top: 0;
-  font-size: var(--type-sentence);
-  line-height: 1.18;
-  text-wrap: balance;
-}
-
-/* On a phone, balancing around the objects leaves a two-word line in the middle. */
-@media (max-width: 720px) {
-  .home.page .hero h1.is-sentence {
-    text-wrap: wrap;
-  }
-
-  .hero h1.is-sentence .turn {
-    display: inline;
-  }
-}
-
-.held {
-  white-space: nowrap;
-}
-
-/* Each is centred on the capitals, a third of an em above the baseline, and never taller than its line. */
-.in-line {
-  display: inline-flex;
-  height: 1em;
-  vertical-align: -0.17em;
-}
-
-/* The ball fills three quarters of its box, so the box may run past the line. */
-.mascot.in-line {
-  display: inline-block;
-  width: 1.25em;
-  height: 1.25em;
-  margin: -0.35em -0.1em;
-  vertical-align: 0.06em;
-}
-
-.app-stack img {
-  width: 1em;
-  height: 1em;
-}
-
-/* The last icon's white tile ends before its picture does. */
-.app-stack {
-  margin-right: -0.06em;
-}
-
-.app-stack img + img {
-  margin-left: -0.3em;
-}
-
-.undo-mark {
-  position: relative;
-  display: inline-block;
-  width: 0.94em;
-  height: 0.94em;
-  border-radius: 50%;
-  background: linear-gradient(#7fdda3, #dcf6e6);
-  color: #0c6a38;
-  vertical-align: -0.14em;
-}
-
-.trash-mark {
-  display: inline-block;
-  width: 0.94em;
-  height: 0.94em;
-  vertical-align: -0.12em;
-}
-
-.undo-mark svg {
-  position: absolute;
-  inset: 22%;
-  width: 56%;
-  height: 56%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The app's window stops growing before it is taller than the screen; the ground fills the rest. */
-.demo .app-screen {
-  max-width: var(--scene);
-  margin-inline: auto;
-  /* A white window on a light sky: a fine edge, and a shadow lit from above in the sky's own blue. */
-  box-shadow:
-    0 0 0 1px rgb(38 74 122 / 0.12),
-    0 2rem 4rem -1.5rem rgb(38 74 122 / 0.4);
-}
-
-/* A painted ground for a picture of the app. */
-.backdrop {
-  padding: clamp(1rem, 4.4vw, 4rem);
-  border-radius: var(--tile-radius);
-  /* Film grain over the painted ground, under the window (owner, 2026-12-22). Its own tile, so it stays crisp at any size. */
-  background-size: 12rem 12rem, cover;
-  background-position: 0 0, center;
-  background-repeat: repeat, no-repeat;
-  background-blend-mode: overlay, normal;
-}
-
-/* The words hold still in the middle of the screen; tall pictures pass, and the name in view opens. */
-
-.features {
-  display: grid;
-  grid-template-columns: var(--columns);
-  column-gap: var(--column-gap);
-}
-
-.features-side {
-  position: sticky;
-  top: 6rem;
-  align-self: start;
-}
-
-.features-index {
-  display: grid;
-  /* Three quiet names with room around each; the open one gets the same room under its words. */
-  gap: var(--space-6);
-  margin-top: var(--space-9);
-}
-
-.features h3 {
-  text-wrap: balance;
-}
-
-.features-index h3 a {
-  color: var(--color-ink);
-  text-decoration: none;
-  transition: color var(--motion) var(--ease-settle);
-}
-
-.features-index.is-live li:not(.is-open) h3 a:not(:hover, :focus-visible) {
-  color: var(--color-muted);
-}
-
-.hue-space {
-  --hue: var(--hue-space);
-}
-
-.hue-apps {
-  --hue: var(--hue-apps);
-}
-
-.hue-status {
-  --hue: var(--hue-status);
-}
-
-.features-index.is-live .is-open h3 a,
-.feature-text h3 {
-  color: var(--hue);
-}
-
-.feature-more {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 420ms var(--ease-settle);
-}
-
-.feature-more > div {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.features-index.is-live li:not(.is-open) .feature-more {
-  grid-template-rows: 0fr;
-}
-
-.features p {
-  max-width: 26rem;
-  padding-top: var(--space-4);
-  color: var(--color-muted);
-  font-size: var(--type-body);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.feature-link {
-  display: inline-block;
-  margin-block: var(--space-5) var(--space-4);
-  color: var(--color-ink);
-  font-size: var(--type-body);
-  text-decoration: underline;
-  text-decoration-color: #b4b6c6;
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color var(--motion) var(--ease-settle);
-}
-
-.feature-link:hover {
-  text-decoration-color: currentColor;
-}
-
-.features-list {
-  display: grid;
-  gap: clamp(4rem, 7vw, 7rem);
-}
-
-.feature {
-  scroll-margin-top: 1.5rem;
-}
-
-.feature .backdrop {
-  padding: clamp(1rem, 3.6vw, 3.5rem);
 }
 
 .film {
@@ -646,17 +244,13 @@ html:root {
   letter-spacing: 0.4px;
 }
 
-.feature img {
+.film img {
   display: block;
   width: 100%;
   height: auto;
   /* The window's own grey fills the round corners the capture leaves clear; then our own small corner. */
   border-radius: var(--window-radius);
   background: #f7f7f8;
-}
-
-.feature-text {
-  display: none;
 }
 
 /*
@@ -666,13 +260,6 @@ html:root {
 @media (max-width: 599px) {
   .film:not([data-film="status"]) {
     display: none;
-  }
-
-  /* The picture takes the whole width of the phone, with the painted ground as a rim above, below and beside it. */
-  .feature .backdrop {
-    margin-inline: calc(var(--gutter) * -1);
-    padding: 1.5rem 1rem;
-    border-radius: 0;
   }
 
   .film {
@@ -694,137 +281,6 @@ html:root {
     height: auto;
     aspect-ratio: 2360 / 1520;
     border-radius: 0;
-  }
-}
-
-@media (max-width: 900px) {
-  .features {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .features-side {
-    position: static;
-    margin-bottom: var(--space-7);
-  }
-
-  .features-index {
-    display: none;
-  }
-
-  .features-list {
-    gap: clamp(4rem, 8vw, 7rem);
-  }
-
-  .feature-text {
-    display: block;
-    padding-top: var(--space-5);
-  }
-}
-
-@media (min-width: 901px) {
-  .questions {
-    display: grid;
-    grid-template-columns: var(--columns);
-    column-gap: var(--column-gap);
-  }
-
-  .questions .band-title {
-    align-self: start;
-    position: sticky;
-    top: 4.5rem;
-  }
-
-  .questions .qa-list {
-    margin-top: calc(var(--space-5) * -1);
-  }
-
-  .questions .qa + .qa {
-    border-top: 1px solid var(--color-line);
-  }
-}
-
-/* Three pictures with a line each: what it works with, and why it is safe to press Clean. */
-
-.three {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-9) clamp(2rem, 4vw, 4rem);
-  margin-top: var(--room-title);
-}
-
-.three h3 {
-  margin-top: var(--space-5);
-  text-wrap: balance;
-}
-
-.three li > p {
-  max-width: 26rem;
-  margin-top: var(--space-2);
-  color: var(--color-muted);
-  font-size: var(--type-body);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-@media (max-width: 900px) {
-  .three {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-9);
-  }
-}
-
-/* A tablet: the drawing beside its words. */
-@media (min-width: 600px) and (max-width: 900px) {
-  .three {
-    gap: var(--space-6);
-  }
-
-  .three li {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: var(--space-7);
-  }
-
-  .three .iso {
-    grid-row: 1 / -1;
-  }
-
-  .three h3 {
-    grid-row: 2;
-    margin-top: 0;
-  }
-
-  .three li > p {
-    grid-row: 3;
-  }
-
-  .three li > :is(h3, p) {
-    grid-column: 2;
-  }
-}
-
-/* Phones: one swipeable row edge to edge, the next drawing peeking, instead of three screens of drawings. */
-@media (max-width: 599px) {
-  .three {
-    display: flex;
-    gap: var(--space-4);
-    margin-inline: calc(50% - 50vw);
-    padding-inline: calc(50vw - 50%);
-    scroll-padding-inline: var(--gutter);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .three::-webkit-scrollbar {
-    display: none;
-  }
-
-  .three li {
-    flex: 0 0 min(84%, 20rem);
-    scroll-snap-align: start;
   }
 }
 
@@ -1264,11 +720,6 @@ html:root {
     min-height: 2.75rem;
   }
 
-  .home .feature-link {
-    margin-block: 0;
-    padding-block: 0.5625rem;
-  }
-
   .nav-download {
     position: relative;
   }
@@ -1282,7 +733,6 @@ html:root {
 
 @media (prefers-reduced-motion: reduce) {
   .home a,
-  .feature-more,
   .qa-sign,
   .qa-v {
     transition: none;
@@ -1306,10 +756,6 @@ html:root {
 }
 
 :is(:lang(ja), :lang(ko), :lang(zh)) :is(.turn, .band-title) {
-  letter-spacing: 0;
-}
-
-:is(:lang(ja), :lang(ko), :lang(zh)) .home.page .hero :is(h1, h1 .turn) {
   letter-spacing: 0;
 }
 
@@ -1340,7 +786,7 @@ html:root {
   }
 
   /* The longest labels stay on one line. */
-  :is(.hero, .home-footer) .capsule {
+  .home-footer .capsule {
     padding-inline: var(--space-4);
     white-space: nowrap;
   }

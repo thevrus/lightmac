@@ -51,8 +51,6 @@ export interface RouteLink {
   HomeView renders them only where a locale defines `home`, so no page shows English under a foreign URL.
 */
 export interface HomeStrings {
-  /** The hero title: one or two short sentences, each on its own line where it fits; " | " marks the turn. {mascot}, {apps}, {trash} and {undo} are pictures; each needs a space and a word after it. */
-  statement: string;
   features: {
     title: string;
     /** `id` names the anchor and the backdrop (public/backdrop/); `shot` is a file under public/app/. */
@@ -96,6 +94,8 @@ export interface UIStrings {
   downloadForMac: string;
   /** On every Download button until there is something to download. */
   comingSoon: string;
+  /** The command beside Download, and its Copy button (GetCard.astro). */
+  install: { or: string; copy: string; copied: string };
   /** Under Download until the app is notarized (NOTARIZED in site.ts). */
   firstOpen: string;
   languageLabel: string;
@@ -120,7 +120,6 @@ export interface UIStrings {
   };
   homeFooter: {
     line: string;
-    linkSafety: string;
     linkQuestions: string;
     linkArticles: string;
     linkAbout: string;

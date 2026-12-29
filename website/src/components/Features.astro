@@ -1,84 +1,36 @@
 ---
-import { stamped } from "../stamped";
+import TwoTone from "./TwoTone.astro";
 import FeatureFilm from "./FeatureFilm.astro";
 import PhonePanel from "./PhonePanel.astro";
-import SplitTitle from "./SplitTitle.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { localeByCode } from "../i18n/locales";
+import { asSentence } from "../i18n/run";
 import { uiFor } from "../i18n/ui";
 
 /*
-  What else the app does. The words hold still in the middle of the screen while tall pictures scroll past; the name of
-  the picture in view opens in place. With no script every name is open. On a phone each text stands under its picture.
-  Pictures are real captures in demo mode (scripts/capture-app.sh) that play once in view (FeatureFilm.astro); backdrops come from scripts/make-backdrops.mjs.
+  What else the app does: one picture across the page, then two beside their words, on alternate sides.
+  Pictures are real captures in demo mode (scripts/capture-app.sh) that play once in view (FeatureFilm.astro); grounds come from scripts/make-backdrops.mjs.
 */
 const info = localeByCode(Astro.currentLocale);
 const f = uiFor(info.path).home!.features;
-const href = (route: string) => getRelativeLocaleUrl(info.code, route);
-const grain = stamped("/backdrop/grain.png");
 ---
 
-<section class="home-band features" aria-labelledby="features-title">
-  <div class="features-side">
-    <h2 id="features-title" class="band-title"><SplitTitle text={f.title} /></h2>
-    <ul class="features-index">
-      {
-        f.items.map((x) => (
-          <li class={`hue-${x.id}`}>
-            <h3><a href={`#${x.id}`}>{x.title}</a></h3>
-            <div class="feature-more">
-              <div>
-                <p>{x.body}</p>
-                <a class="feature-link" href={href(x.link.route)}>{x.link.label}</a>
-              </div>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-  <div class="features-list">
+<section class="lp-section" aria-labelledby="features-title">
+  <h2 id="features-title" class="lp-title"><TwoTone text={f.title} /></h2>
+  <div class="lp-features">
     {
       f.items.map((x) => (
-        <article id={x.id} class={`feature hue-${x.id}`}>
-          <div class="backdrop" style={`background-image:url(${grain}),url(${stamped(`/backdrop/${x.id}.webp`)})`}>
+        <article id={x.id} class="lp-feature">
+          <div class={`plate ground ground-${x.id} lp-picture`}>
             <FeatureFilm shot={x.shot} alt={x.alt} />
             {(x.shot === "space" || x.shot === "apps") && <PhonePanel shot={x.shot} alt={x.alt} />}
           </div>
-          {/* Phones only: the list beside the pictures is hidden there. */}
-          <div class="feature-text">
-            <h3>{x.title}</h3>
-            <p>{x.body}</p>
-            <a class="feature-link" href={href(x.link.route)}>{x.link.label}</a>
+          <div class="lp-feature-text">
+            <div class="run"><h3>{asSentence(x.title, info.code)}</h3> <p>{x.body}</p></div>
+            <a class="lp-link" href={getRelativeLocaleUrl(info.code, x.link.route)}>{x.link.label}</a>
           </div>
         </article>
       ))
     }
   </div>
 </section>
-
-<script>
-  const index = document.querySelector<HTMLElement>(".features-index");
-  const items = [...document.querySelectorAll<HTMLElement>(".feature")];
-  if (index && items.length) {
-    const rows = [...index.children];
-    const light = (n: number) =>
-      rows.forEach((row, i) => {
-        const on = i === n;
-        const link = row.querySelector("h3 a")!;
-        if (on) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-        // A closed row's link must not take the keyboard to something unseen.
-        row.querySelector<HTMLElement>(".feature-more")!.inert = !on;
-        row.classList.toggle("is-open", on);
-      });
-    index.classList.add("is-live");
-    light(0);
-    // A thin band above the middle of the screen: whichever picture crosses it is the one being read.
-    const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && light(items.indexOf(e.target as HTMLElement))),
-      { rootMargin: "-45% 0px -54% 0px" },
-    );
-    items.forEach((x) => seen.observe(x));
-  }
-</script>

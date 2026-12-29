@@ -23,6 +23,10 @@ for (const file of files.filter((f) => f.endsWith("index.html"))) {
   for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g))
     if (!href.startsWith("//") && !built.has(pageFile(decodeURI(href)))) errors.push(`${page}: broken link ${href}`);
 
+  for (const [, attributes, inner] of html.matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a>/g))
+    if (!/aria-label="[^"]/.test(attributes) && !/alt="[^"]/.test(inner) && !inner.replace(/<[^>]*>/g, "").trim())
+      errors.push(`${page}: link without text (${attributes})`);
+
   const title = decode(html.match(/<title>([^<]*)/)?.[1] ?? "");
   const description = decode(html.match(/<meta name="description" content="([^"]*)/)?.[1] ?? "");
   if (!title || !description) errors.push(`${page}: no title or description`);

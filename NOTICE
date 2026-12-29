@@ -67,8 +67,8 @@ Sources/ClmApp/Design/Palette.swift (PaletteSearch) ports the command-bar
 ranking from MarkLayer (https://github.com/thevrus/MarkLayer,
 apps/worker/web/command/search.ts), by the same author, Apache-2.0 License.
 
-website/src/fonts/*.woff2 are subsets of Allo by Josh Puckett (https://allo.joshpuckett.me), version 1.2.5,
-Copyright 2026 Josh Puckett, Copyright (c) 2016 The Inter Project Authors,
+website/src/fonts/*.woff2 are subsets of Inter by Rasmus Andersson (https://github.com/rsms/inter), version 4.1,
+Copyright (c) 2016 The Inter Project Authors,
 SIL Open Font License 1.1 (website/src/fonts/OFL.txt). Cut by website/scripts/make-fonts.sh.
 
 website/public/sky/*.webp are cut from a photograph published as public domain (CC0) by rawpixel

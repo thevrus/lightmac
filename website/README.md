@@ -25,9 +25,13 @@ Every article has one isometric drawing, shown in the list and under its title. 
 - No words, so one drawing serves every language.
 - Look at it at 290 px wide, the smallest it gets in the list. A part under 4 px there is too small.
 
+## Home page
+
+Tiles on one grid: plain plates, painted grounds (`public/backdrop/`), large light type, and headings that run on into their text (`.run`). Its styles are in `src/styles/landing.css`, all under `html.lp`, which `Document` sets on the home page only. It follows the visitor's light or dark appearance; captures stand on a painted ground and stay light (the Undo one is made by `scripts/capture-undo.mjs`). Its end is `src/components/HomeClosing.astro`; every other page ends with `HomeFooter.astro`.
+
 ## Home drawings
 
-The six isometric drawings on the home page (`src/drawings/works.ts`, `src/drawings/trust.ts`) are one set, apart from the articles' grey one. To keep them so:
+The five isometric drawings on the home page (`src/drawings/works.ts`, `src/drawings/trust.ts`) are one set, apart from the articles' grey one. To keep them so:
 
 - Take the scale, radii, heights, block, list row and dotted line from `src/drawings/kit.ts`; do not set them in a drawing. One scale, so a block is the same size in every tile.
 - Blue (`goes`) is what goes or moves, green (`safe`) is safe or a yes. Everything else is grey. A tone changes colours only, never a line's width.
@@ -49,8 +53,8 @@ There is deliberately no `i18n.fallback`: fallback generation collided with the 
 
 Legal pages (`/en/privacy/`, `/en/terms/`, `/en/cookies/`) are the one deliberate exception to the wrapper-per-locale rule: they exist only in English until translated, because serving legal text in English under a foreign URL is worse than a clear English-only page. `routeLocales` in `src/i18n/paths.ts` lists the languages a page exists in, and `Document` (hreflang) and `LanguageMenu` offer only those (the same goes for an article without translations), the closing screen of each legal page links the three, and `/privacy` etc. redirect to English in `astro.config.mjs`. Their facts live in `src/legal.ts`. To add a translation: copy the view's strings per locale, add `src/pages/<path>/` wrappers, then drop the route from `ENGLISH_ONLY` there.
 
-To add a language: add it to `locales.ts` and `astro.config.mjs` (locales + sitemap), create the `src/pages/<path>/` wrappers, then fill the three content spots above. Every page is white, with one header, one closing screen and one container (tokens in `src/styles/home.css`, text pages in `src/styles/articles.css`; About, What it cleans and the legal pages go through `src/components/TextPage.astro`). A ` | ` in a home title marks where its second part starts.
+To add a language: add it to `locales.ts` and `astro.config.mjs` (locales + sitemap), create the `src/pages/<path>/` wrappers, then fill the three content spots above. Every page but the home page is white, with one header, one closing screen and one container (tokens in `src/styles/home.css`, text pages in `src/styles/articles.css`; About, What it cleans and the legal pages go through `src/components/TextPage.astro`). A ` | ` in a home title marks where its second part starts; the home page shows it as a space.
 
 ## Font
 
-Every page: Allo by Josh Puckett (OFL 1.1), self-hosted from `src/fonts/`. `scripts/make-fonts.sh` rebuilds the files from the official download; a new language with letters outside its ranges needs them added there and in `unicode-range` in `src/styles/global.css`. Chinese, Japanese and Korean pages use Allo for Latin letters and figures and the system font for the rest.
+Every page: Inter by Rasmus Andersson (OFL 1.1), self-hosted from `src/fonts/`. `scripts/make-fonts.sh` rebuilds the files from the official download; a new language with letters outside its ranges needs them added there and in `unicode-range` in `src/styles/global.css`. Chinese, Japanese and Korean pages use Inter for Latin letters and figures and the system font for the rest.

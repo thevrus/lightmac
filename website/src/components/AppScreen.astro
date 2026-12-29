@@ -653,12 +653,19 @@ const icons: Record<string, string> = {
   .app-links > ::after {
     content: "";
     position: absolute;
-    inset: min(0px, calc((100% - 44px / var(--k)) / 2)) 0;
+    inset: min(0px, calc((100% - var(--hit, 44px) / var(--k)) / 2)) 0;
+  }
+
+  /* A mouse needs no such help, and in the small window beside the hero's words the areas would cover each other. */
+  @media (min-width: 721px) and (pointer: fine) {
+    .app-win {
+      --hit: 0px;
+    }
   }
 
   /* Clean is right under these two, so their room goes up. */
   .app-links > ::after {
-    inset: min(0px, calc(100% + 1px - 44px / var(--k))) -4px -1px;
+    inset: min(0px, calc(100% + 1px - var(--hit, 44px) / var(--k))) -4px -1px;
   }
 
   .app-button-row {
