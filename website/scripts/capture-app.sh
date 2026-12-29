@@ -18,6 +18,8 @@ fi
 # A copy of the binary, so stopping it never touches a LightMac someone else has open.
 cp $app/ClmApp $work/LightMacShot
 cp -R $app/*.bundle $work/ 2>/dev/null || true
+# The app does not start without it.
+cp -R $app/Sparkle.framework $work/
 
 # Prints "x,y,width,height" of window number $1, in screen points.
 bounds() {
@@ -30,6 +32,7 @@ if let b = l.first?[\"kCGWindowBounds\"] as? [String: Double] {
 
 shoot() {
   local name=$1 step=$2 log=$work/$1.log n="" pid
+  : >$log
   CLM_DEMO=$step CLM_APPEARANCE=light CLM_SIZE=1180x760 CLM_BEHIND=1 $work/LightMacShot >$log 2>&1 &
   pid=$!
   for _ in {1..60}; do
