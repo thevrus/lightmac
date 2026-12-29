@@ -18,11 +18,10 @@ const ui = uiFor(info.path);
 const d = ui.demo;
 const sections = new Set((ui.home?.features.items ?? []).map((x) => x.id));
 type Row = { name: string; tint: string; icon: string; to?: string };
-/** The rows in view at this height; Tidy Up and Tools are a scroll away, as in the app. */
+/** Every row of the app's sidebar, in its order. */
 const groups: { title?: string; rows: Row[] }[] = [
   {
     rows: [
-      { name: d.navOverview, tint: "graphite", icon: "overview" },
       { name: d.navClean, tint: "blue", icon: "clean" },
       { name: d.navAsk, tint: "purple", icon: "ask" },
     ],
@@ -41,7 +40,6 @@ const groups: { title?: string; rows: Row[] }[] = [
     rows: [
       { name: d.navUninstall, tint: "blue", icon: "uninstall", to: "apps" },
       { name: d.navUpdates, tint: "green", icon: "updates" },
-      { name: d.navExtensions, tint: "purple", icon: "extensions" },
       { name: d.navInstall, tint: "orange", icon: "install" },
       { name: "Homebrew", tint: "graphite", icon: "homebrew" },
     ],
@@ -50,15 +48,14 @@ const groups: { title?: string; rows: Row[] }[] = [
     title: "Mac",
     rows: [
       { name: d.navStatus, tint: "teal", icon: "status", to: "status" },
-      { name: d.navChanges, tint: "green", icon: "changes" },
-      { name: d.navPermissions, tint: "blue", icon: "permissions" },
       { name: d.navStartup, tint: "purple", icon: "startup" },
+      { name: d.navTidyUp, tint: "blue", icon: "tidy" },
+      { name: d.navTools, tint: "orange", icon: "tools" },
     ],
   },
 ];
 /** Drawn for this window on the app's 20-point tile. */
 const icons: Record<string, string> = {
-  overview: "M3.4 9.9 10 4.2l6.6 5.7M14.7 6.2V5M5.2 8.7v6.1q0 1.1 1.1 1.1h7.4q1.1 0 1.1-1.1V8.7M8.9 15.6v-3.2h2.2v3.2",
   clean: "m5 11.6 5.7-5.9q.9-.9 1.8 0l2.4 2.4q.9.9 0 1.8l-5.7 5.6q-.9.9-1.8 0L5 13.4q-.9-.9 0-1.8Zm1.8-1.8 4.2 4.1",
   ask: "M5.8 4.6h8.4q2.1 0 2.1 2.1v4.7q0 2.1-2.1 2.1h-4.1L7.3 16v-2.5H5.8q-2.1 0-2.1-2.1V6.7q0-2.1 2.1-2.1Z",
   folders: "M3.8 6.7q0-1.7 1.7-1.7h2.1l1.4 1.1h5.5q1.7 0 1.7 1.7v5.7q0 1.7-1.7 1.7h-9q-1.7 0-1.7-1.7ZM5.7 8.3h8.6",
@@ -67,12 +64,11 @@ const icons: Record<string, string> = {
   developer: "m10.6 7.3-7.5 7.3q-.5.6 0 1.2l.7.7q.6.5 1.2 0l7.3-7.5M8.4 4.5q2.5-1.5 4.9.1l1.3 1.3q.5.8.3 1.7l.6.5.9-.5 1 1-2 2-1-1 .3-.9-.6-.5q-1.3.2-2-.4l-1.5-1.5q0-1.3-2.2-1.8Z",
   uninstall: "M5.7 4.8h2.5q.9 0 .9.9v2.3q0 .9-.9.9H5.7q-.9 0-.9-.9V5.7q0-.9.9-.9Zm6.1 0h2.5q.9 0 .9.9v2.3q0 .9-.9.9h-2.5q-.9 0-.9-.9V5.7q0-.9.9-.9ZM5.7 10.8h2.5q.9 0 .9.9V14q0 .9-.9.9H5.7q-.9 0-.9-.9v-2.3q0-.9.9-.9Zm6.1 0h2.5q.9 0 .9.9V14q0 .9-.9.9h-2.5q-.9 0-.9-.9v-2.3q0-.9.9-.9Z",
   updates: "M15.2 11.2a5 5 0 1 1-5-5h2.3M10.3 4.1l2.3 2.1-2.2 2.3",
-  extensions: "M4.9 5.1h7.3q1.2 0 1.2 1.2v1.9q0 .6.5.4 1.2-.9 2.1 0 1 1.3 0 2.7-.9.9-2.1 0-.5-.2-.5.4v2.4q0 1.2-1.2 1.2H4.9q-1.2 0-1.2-1.2v-2.3q0-.6.6-.4 1.1.7 2-.1.9-1.2 0-2.5-.9-.8-2-.1-.6.2-.6-.4v-2q0-1.2 1.2-1.2Z",
   install: "M7.7 8H6.6Q4.9 8 4.9 9.7v4.9q0 1.7 1.7 1.7h6.2q1.7 0 1.7-1.7V9.7Q14.5 8 12.8 8h-1.1M9.7 4.7v7.6M7.5 10.3l2.2 2.2 2.2-2.2",
   homebrew: "M5.1 4.8h9.8q1.7 0 1.7 1.7v7q0 1.7-1.7 1.7H5.1q-1.7 0-1.7-1.7v-7q0-1.7 1.7-1.7ZM5.8 7.2l1.5 1.1-1.5 1.1M8.5 9.8h2",
   status: "M4.2 10.5h2.5l1.7-5.7 2 10.7 1.9-7.7 1 2.7h2.5",
-  changes: "M5.7 4.7h8.6q1.6 0 1.6 1.6v7.2q0 1.6-1.6 1.6H5.7q-1.6 0-1.6-1.6V6.3q0-1.6 1.6-1.6ZM4.5 5.7h11M4.5 6.5h11M9 9.3h.1m1.7 0h.1m1.7 0h.1M7.2 11h.1M9 11h.1m1.7 0h.1m1.7 0h.1M7.2 12.7h.1m1.7 0h.1m1.7 0h.1",
-  permissions: "M7.3 11.7V6.2q0-.9-.8-.9t-.8.9V12q0 4.9 4.3 4.9 2.7 0 3.8-2.6l1.5-3.8q.3-.9-.4-1.2-.7-.2-1.2.7l-.9 1.9V5.9q0-.9-.8-.9t-.8.9v4.7M7.3 10V5.1q0-.9.8-.9t.8.9V10M8.9 9.9V4.5q0-.9.8-.9t.8.9v5.4m0-.1V5.1q0-.9.7-.9t.8.9",
+  tidy: "M11.3 3.8 5.2 11h4l-.9 5.2 6.3-7.4h-4.1Z",
+  tools: "M5.2 5.2 14.8 14.8M4.4 4.4l2.3.6.4 1.6M12.2 12.2l1.3-1.3 2.9 2.9q.6.7 0 1.3t-1.3 0ZM15.6 5.6l-1.9 1.9-1.4-1.4 1.9-1.9q-2-.6-3.2.7-1 1.2-.5 2.7l-5.9 5.9q-.7.8 0 1.5t1.5 0L10 9.1q1.7 1 4.9-.4 1.2-1.2.7-3.1Z",
   startup: "M10 4.5v5.3M6.4 5.9a5.7 5.7 0 1 0 7.2 0",
 };
 ---

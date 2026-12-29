@@ -204,7 +204,6 @@ export interface UIStrings {
   /** The animated app-window demo on the home page (AppScreen.astro). */
   demo: {
     /** The sidebar's rows, in the app's order and words. "Mac" and "Homebrew" are names: the same everywhere. */
-    navOverview: string;
     navClean: string;
     navAsk: string;
     navStorage: string;
@@ -215,12 +214,11 @@ export interface UIStrings {
     navApps: string;
     navUninstall: string;
     navUpdates: string;
-    navExtensions: string;
     navInstall: string;
     navStatus: string;
-    navChanges: string;
-    navPermissions: string;
     navStartup: string;
+    navTidyUp: string;
+    navTools: string;
     search: string;
     scanning: string;
     scanningStatus: string;
