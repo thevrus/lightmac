@@ -492,7 +492,7 @@ struct MascotFigure: View {
                 ZStack {
                     if let plush = plush(s: s) {
                         // Big enough to see the hairs: the white fur ball, its stray hairs past the outline.
-                        PlushBody(picture: plush.ball, points: outline.points, scale: s)
+                        PlushBody(picture: plush, points: outline.points, scale: s)
                     } else if kind == .circle {
                         // A lit sphere: the light sits up and to the left, the far edge falls into a soft grey.
                         outline.fill(
@@ -527,10 +527,8 @@ struct MascotFigure: View {
                     } else {
                         outline.fill(kind.body)
                     }
-                    if furred {
-                        // The patches fade out by themselves, well inside the ball.
-                        face(s: s)
-                    } else {
+                    // The fur ball's face is in its picture.
+                    if !furred {
                         face(s: s).rotationEffect(.degrees(faceTilt)).mask(outline)
                     }
                 }
@@ -542,8 +540,8 @@ struct MascotFigure: View {
     }
 
     /// The rendered fur, for a circle big enough to see it.
-    private func plush(s: CGFloat) -> Plush.Pictures? {
-        kind == .circle && s >= MascotGeometry.detailScale ? Plush.pictures : nil
+    private func plush(s: CGFloat) -> CGImage? {
+        kind == .circle && s >= MascotGeometry.detailScale ? Plush.ball : nil
     }
 
     /// What a busy mood draws around the ball, outside its tilt and squash: sparkles
@@ -584,30 +582,27 @@ struct MascotFigure: View {
 
     /// Two upright capsule eyes, the same shape in every mood. A mood only moves them: up and aside while
     /// thinking, darting while working, lifted when pleased, low when sleepy. Blinks are the one squeeze.
-    /// The fur ball's eyes and smile are rendered pictures (`Plush`) and stay where they sit in the fur: the whole
-    /// ball leans instead (`MascotGeometry.lean`). A blink picks the next picture.
+    /// The fur ball has its own face, in its picture (`Plush`).
     @ViewBuilder private func face(s: CGFloat) -> some View {
         // The star's eyes sit left of centre and slant more, as in the reference render.
         let centerX: CGFloat = kind == .star ? 46 : 50
         let spread: CGFloat = kind == .star ? 12 : 11
         let eyeY: CGFloat = kind == .pill ? 48 : kind == .drop ? 44 : 42
-        // The fur ball's face is rendered in its fur; the lit ball's stays painted.
-        let plush = plush(s: s)
-        let gaze = MascotGeometry.gazeOffset(kind: kind, params: params, time: time, still: still || plush != nil)
-        let ponder = plush == nil ? params.ponder : 0
+        let gaze = MascotGeometry.gazeOffset(kind: kind, params: params, time: time, still: still)
+        let ponder = params.ponder
         // Thinking holds the look up and to the left; the blend melts it in and out with the mood.
         let gx = (gaze.x - 8 * ponder) * s
         let gy = (gaze.y - 7 * ponder) * s
         let blink = MascotGeometry.blinkEyeOpen(
             at: time, every: params.blinkEvery, base: params.eyeOpen, still: still, cycles: params.clocks(at: time).blinks)
-        let jumpLid = MascotGeometry.jumpLid(kind: kind, params: params, time: time, still: still || plush != nil)
+        let jumpLid = MascotGeometry.jumpLid(kind: kind, params: params, time: time, still: still)
         let open = min(blink, params.eyeOpen * (1 - jumpLid))
         // The lid comes down from the top: the eye's foot stays where it was, and a shut eye squeezes a touch wider.
         let shut = 1 - open / max(params.eyeOpen, 0.01)
         let squeeze = 1 + 0.14 * shut
         // Pleased lifts the eyes a little; the shape never changes, only where the eyes sit.
         let eyeLift = max(0, params.cheer - 0.5) * 4
-        let circleSway: CGFloat = still || plush != nil ? 0 : CGFloat(sin(time * 1.3)) * 2.5
+        let circleSway: CGFloat = still ? 0 : CGFloat(sin(time * 1.3)) * 2.5
         let baseLean: CGFloat = kind == .circle ? circleSway * 0.4 - 14 * ponder : kind == .star ? 20 : params.gazeRate > 2 ? 26 : 12
         ForEach([-1, 1], id: \.self) { side in
             let isCircle = kind == .circle
@@ -631,25 +626,18 @@ struct MascotFigure: View {
             let cx = (50 + (boxX - 50) * ride) * s + gx
             let cy = centerY + (boxY - centerY) * ride
             Group {
-                if let plush {
-                    // The lid falls inside the picture, foot in place, so nothing here squeezes.
-                    PlushPatch(
-                        picture: plush.eyes[Plush.blinkStep(open: open)][side < 0 ? 0 : 1], scale: s,
-                        stretch: CGSize(width: turn * ride, height: ride))
-                } else {
-                    Capsule()
-                        .fill(ink)
-                        .overlay(alignment: .top) {
-                            if isCircle && open > 0.6 && s >= MascotGeometry.detailScale {
-                                Circle()
-                                    .fill(Look.mascotGlint)
-                                    .frame(width: eyeWidth * 0.36 * s, height: eyeWidth * 0.36 * s)
-                                    .offset(x: -eyeWidth * 0.12 * s, y: eyeWidth * 0.28 * s)
-                            }
+                Capsule()
+                    .fill(ink)
+                    .overlay(alignment: .top) {
+                        if isCircle && open > 0.6 && s >= MascotGeometry.detailScale {
+                            Circle()
+                                .fill(Look.mascotGlint)
+                                .frame(width: eyeWidth * 0.36 * s, height: eyeWidth * 0.36 * s)
+                                .offset(x: -eyeWidth * 0.12 * s, y: eyeWidth * 0.28 * s)
                         }
-                        .frame(width: eyeWidth * ride * s * squeeze, height: eyeHeight * ride * s * open)
-                        .offset(y: eyeHeight * ride * s * params.eyeOpen * shut * 0.42)
-                }
+                    }
+                    .frame(width: eyeWidth * ride * s * squeeze, height: eyeHeight * ride * s * open)
+                    .offset(y: eyeHeight * ride * s * params.eyeOpen * shut * 0.42)
             }
             .rotationEffect(.degrees(lean))
             .position(x: cx, y: (cy + gy / s - eyeLift) * s)
@@ -661,20 +649,13 @@ struct MascotFigure: View {
             let mouthY = 55.2 + gaze.y - 7 * ponder - eyeLift * 0.6
             let smile = MascotGeometry.smile(cheer: params.cheer)
             let half = smile.half - 1.2 * max(0, params.ponder)
-            if let plush {
-                let step = Plush.smileStep(cheer: params.cheer)
-                let rendered = MascotGeometry.smile(cheer: Plush.cheer(smileStep: step)).half
-                PlushPatch(picture: plush.smiles[step], scale: s, stretch: CGSize(width: half / rendered, height: 1))
-                    .position(x: mouthX * s, y: (mouthY + Plush.smileDrop) * s)
-            } else {
-                Path { p in
-                    p.move(to: CGPoint(x: (mouthX - half) * s, y: mouthY * s))
-                    p.addQuadCurve(
-                        to: CGPoint(x: (mouthX + half) * s, y: mouthY * s),
-                        control: CGPoint(x: mouthX * s, y: (mouthY + smile.curve) * s))
-                }
-                .stroke(Look.mascotMouth, style: StrokeStyle(lineWidth: 2.6 * s, lineCap: .round))
+            Path { p in
+                p.move(to: CGPoint(x: (mouthX - half) * s, y: mouthY * s))
+                p.addQuadCurve(
+                    to: CGPoint(x: (mouthX + half) * s, y: mouthY * s),
+                    control: CGPoint(x: mouthX * s, y: (mouthY + smile.curve) * s))
             }
+            .stroke(Look.mascotMouth, style: StrokeStyle(lineWidth: 2.6 * s, lineCap: .round))
         }
     }
 

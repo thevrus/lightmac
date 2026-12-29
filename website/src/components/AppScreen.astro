@@ -110,7 +110,7 @@ const icons: Record<string, string> = {
     </div>
 
     <div class="app-page">
-      <div class="app-ball" aria-hidden="true"><i></i><i></i><svg viewBox="12 12 76 76"><path d="M43 55.2Q50 59.8 57 55.2" /></svg></div>
+      <div class="app-ball" aria-hidden="true"></div>
       <p class="app-head">
         <span class="app-bytes">57.2 GB</span>{" "}<span class="app-words">{d.movedWords}</span>
       </p>
@@ -540,64 +540,6 @@ const icons: Record<string, string> = {
     background: url("/plush-fur-light.webp") center / contain no-repeat;
   }
 
-  .app-ball i {
-    position: absolute;
-    top: 53px;
-    width: 17px;
-    height: 35px;
-    border-radius: 8.5px;
-    /* A glossy eye: a dark dome lit from the upper left, seated in a soft shadow (Mascot.astro has the measures). */
-    background: radial-gradient(ellipse 95% 95% at 35% 28%, #2a2726, #060505);
-    box-shadow: 0 2px 7px rgba(41, 38, 46, 0.5);
-    transform-origin: 50% 60%;
-    animation: app-blink 7s infinite;
-  }
-
-  .app-ball i:first-of-type {
-    left: 62px;
-  }
-
-  .app-ball i:last-of-type {
-    left: 106px;
-  }
-
-  .app-ball i::after {
-    content: "";
-    position: absolute;
-    left: 5px;
-    top: 4px;
-    width: 2.6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-  }
-
-  .app-ball svg {
-    position: absolute;
-    inset: 0;
-    transform-origin: 50% 58%;
-    transition: scale 300ms;
-  }
-
-  .app-ball path {
-    fill: none;
-    stroke: #2b2523;
-    stroke-opacity: 0.9;
-    stroke-width: 1.35;
-    stroke-linecap: round;
-  }
-
-  @keyframes app-blink {
-    0%,
-    95%,
-    100% {
-      scale: 1 1;
-    }
-    96.5% {
-      scale: 1 0.1;
-    }
-  }
-
   .app-page .app-head {
     margin-top: 39px;
     font-size: 26.5px;
@@ -857,11 +799,6 @@ const icons: Record<string, string> = {
     scale: 1.02;
   }
 
-  .app-screen:is([data-step="cleaned"], [data-step="rest"]) .app-ball svg {
-    /* Pleased: the same smile, a little wider. */
-    scale: 1.12;
-  }
-
   /* Phones: the page without its sidebar, as a Mac window with the sidebar put away, so its words stay large enough
      to read and its buttons to press. */
   @media (max-width: 720px) {
@@ -922,12 +859,6 @@ const icons: Record<string, string> = {
     .app-cursor {
       left: calc(var(--aim-x, 172px) + 120px);
       top: calc(var(--aim-y, 370px) + 90px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .app-ball i {
-      animation: none;
     }
   }
 </style>

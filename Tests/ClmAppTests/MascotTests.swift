@@ -242,50 +242,24 @@ import Testing
     #expect(jumps <= 5, "the eyes jump \(jumps) times in a second")
 }
 
-/// The mascot's picture sheet and the places Plush.swift cuts it at belong together: a sheet laid out another way
-/// would show fur where an eye should be.
-@Test func theMascotsFaceIsWhereItsSheetSays() throws {
-    let pictures = try #require(Plush.pictures)
-    /// Light and cover (0...1) at a place in a picture, each axis 0...1 from the upper left.
-    func pixel(_ image: CGImage, _ x: CGFloat, _ y: CGFloat) throws -> (light: CGFloat, cover: CGFloat) {
+/// The mascot's one picture carries its face (owner, 2026-12-29: open eyes, quiet smile): a faceless or shut-eyed render
+/// must not slip in.
+@Test func theMascotsPictureHasItsFace() throws {
+    let ball = try #require(Plush.ball)
+    #expect(CGFloat(ball.width) == Plush.ballSide && CGFloat(ball.height) == Plush.ballSide)
+    let picture = NSBitmapImageRep(cgImage: ball)
+    /// Light and cover (0...1) at a place in the app's 100-part box, whose body has a radius of 38.
+    func pixel(_ x: CGFloat, _ y: CGFloat) throws -> (light: CGFloat, cover: CGFloat) {
+        let part = Plush.bodySide / (2 * MascotGeometry.circleRadius)
         let color = try #require(
-            NSBitmapImageRep(cgImage: image).colorAt(x: Int(x * CGFloat(image.width - 1)), y: Int(y * CGFloat(image.height - 1)))?
+            picture.colorAt(x: Int(Plush.ballSide / 2 + (x - 50) * part), y: Int(Plush.ballSide / 2 + (y - 50) * part))?
                 .usingColorSpace(.sRGB))
         return (color.greenComponent, color.alphaComponent)
     }
-    #expect(try pixel(pictures.ball, 0.5, 0.5).light > 0.5, "the ball is white fur")
-    #expect(try pixel(pictures.ball, 0, 0).cover == 0, "with nothing round it")
-    for side in 0...1 {
-        let open = try pixel(pictures.eyes[Plush.blinkStep(open: 1)][side], 0.6, 0.5)
-        #expect(open.light < 0.2 && open.cover == 1, "an open eye is dark in its middle")
-        let shut = try pixel(pictures.eyes[Plush.steps - 1][side], 0.5, 0.35)
-        #expect(shut.light > 0.4 || shut.cover < 0.1, "a shut one is fur there")
+    #expect(try pixel(50, 40).light > 0.5, "the ball is white fur")
+    #expect(try pixel(8.5, 8.5).cover < 0.02, "with nothing round it")
+    for x: CGFloat in [41, 59] {
+        for y: CGFloat in [37, 41, 46] { #expect(try pixel(x + 1, y).light < 0.25, "an eye is open and dark at \(x), \(y)") }
     }
-    for side in 0...1 {
-        // How much of each picture is eye: every step of the blink shows less of it than the one before.
-        let dark = try pictures.eyes.map { pair in
-            var count = 0
-            for y in stride(from: CGFloat(0), through: 1, by: 0.05) {
-                for x in stride(from: CGFloat(0), through: 1, by: 0.1) {
-                    let p = try pixel(pair[side], x, y)
-                    if p.cover == 1, p.light < 0.25 { count += 1 }
-                }
-            }
-            return count
-        }
-        #expect(zip(dark, dark.dropFirst()).allSatisfy { $0 > $1 }, "the lid only falls: \(dark)")
-    }
-    for picture in pictures.eyes.flatMap({ $0 }) + pictures.smiles {
-        for (x, y) in [(0.0, 0.0), (1, 0), (0, 1), (1, 1), (0.5, 0), (0.5, 1), (0, 0.5), (1, 0.5)] as [(CGFloat, CGFloat)] {
-            #expect(try pixel(picture, x, y).cover < 0.02, "a patch fades out before its edge")
-        }
-    }
-}
-
-@Test func everyMoodHasItsSmileAndEveryBlinkItsLid() {
-    #expect(Plush.blinkStep(open: 1) == 0)
-    #expect(Plush.blinkStep(open: 0.06) == Plush.steps - 1)
-    #expect(Plush.smileStep(cheer: MascotParams.sleepy.cheer) == 0)
-    #expect(Plush.smileStep(cheer: MascotParams.happy.cheer) == Plush.steps - 1)
-    #expect(Plush.smileStep(cheer: MascotParams.idle.cheer) > Plush.smileStep(cheer: MascotParams.working.cheer))
+    #expect(try pixel(50, 56.7).light < 0.35, "the smile hangs a little")
 }

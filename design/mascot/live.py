@@ -1,10 +1,9 @@
-"""The live mascot's pictures: a fur ball without a face, then the same ball with its face at every step of a blink
-and of a smile. Same hairs every time, so a patch cut round an eye (design/mascot/atlas.py) sits in the fur unseen.
+"""The live mascot's pictures: a fur ball without a face, and the same ball with its face (step 0: eyes open, quiet smile). Same hairs every time, so a patch cut round an eye (design/mascot/atlas.py) sits in the fur unseen.
 
     blender -b --factory-startup --python-exit-code 1 -P design/mascot/live.py -- <out folder> [pixels] [samples] [steps]
 
-Writes ball.png and face-0.png ... (step 0: eyes open, quiet smile; last: eyes shut, widest smile).
-steps: which to render, "ball,0,7"; default all. "icon" writes the app icon's fur, icon.png: the same ball close up,
+Writes ball.png and face-0.png.
+The other steps, a blink and a wider smile, are not used any more. steps: which to render; default "ball,0". "icon" writes the app icon's fur, icon.png: the same ball close up,
 parted for the face, without it. icon.py draws the face and makes every icon from it.
 """
 import math
@@ -20,7 +19,7 @@ out = args[0]
 pixels = int(args[1]) if len(args) > 1 else 1536
 samples = int(args[2]) if len(args) > 2 else 160
 STEPS, ICON = 8, 8  # the icon's face is one more step: eyes open and a big smile, which still curves at 16 px
-steps = args[3].split(",") if len(args) > 3 else ["ball", *map(str, range(STEPS))]
+steps = args[3].split(",") if len(args) > 3 else ["ball", "0"]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene

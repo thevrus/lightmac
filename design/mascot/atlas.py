@@ -1,22 +1,24 @@
-"""Packs the renders of live.py into the one picture the app draws its mascot from.
+r"""Puts the face of live.py's render on its ball: the one picture of the mascot, for the app and the website.
 
-    uv run --no-project --with pillow --with numpy design/mascot/atlas.py <renders folder> Sources/ClmApp/Resources/PlushFur.png
+    uv run --no-project --with pillow --with numpy design/mascot/atlas.py <renders folder> \
+        Sources/ClmApp/Resources/PlushFur.png website/public/plush-fur-light.webp
 
-The faceless ball is at the upper left; right of it each eye at 8 steps of a blink (left eye, right eye, next step);
-under both, the smile at 8 steps. A patch keeps the fur round its eye and fades out, so it melts into the ball's own
-fur wherever it moves. The places here are read by Sources/ClmApp/Design/Plush.swift: change them together.
+The face never changes (owner, 2026-12-29): open eyes and a quiet smile, no blink and no wider grin. The patch round
+each eye and the smile keeps its fur and fades out, lifted to how light the ball is there. The app's picture is
+512 px with a body of 460; the website's has the renders' whole frame round it, 768 parts for a body of 460, is
+lighter, its strands stronger, with a faint rim: on a white page the lit edges would vanish and dent the ball.
 """
 import sys
 
 import numpy as np
 from PIL import Image
 
-SIDE, BALL, STEPS = 768, 512, 8
+SIDE, BALL = 768, 512
 PART = 460 / 76  # pixels in one part of the app's 100-part box
 EYE, MOUTH = (88, 136), (132, 60)
 EYE_AT, MOUTH_AT = (9 * PART, -9 * PART), (0, 6.6 * PART)  # from the ball's middle, y down
 
-folder, out = sys.argv[1], sys.argv[2]
+folder, app, website = sys.argv[1:4]
 
 
 def load(name):
@@ -43,7 +45,7 @@ def soft(a, reach=6):
 def patch(face, ball, at, size, distance, full, gone):
     """The part of `face` round `at`: solid up to `full` px from the feature, clear from `gone` px on.
 
-    The parted fur is darker than the ball's, a grey halo once the patch moves. So past the thin shadow at the
+    The parted fur is darker than the ball's, a grey halo on the ball. So past the thin shadow at the
     feature's edge it is lifted to how light the ball is there."""
     y, x = np.mgrid[0:SIDE, 0:SIDE] + 0.5 - SIDE / 2
     left, top = round(SIDE / 2 + at[0] - size[0] / 2), round(SIDE / 2 + at[1] - size[1] / 2)
@@ -59,48 +61,44 @@ def patch(face, ball, at, size, distance, full, gone):
     return np.clip(light, 0, 1)[middle], (t * t * (3 - 2 * t))[middle]
 
 
-sheet = np.zeros((BALL + MOUTH[1], BALL + 6 * EYE[0] + 16, 2))
+light, cover = ball = load("ball")
+light = light.copy()
 
 
-def put(x, y, light, cover):
-    sheet[y:y + light.shape[0], x:x + light.shape[1]] = np.stack([light, cover], 2)
+def put(at, size, distance, full, gone):
+    left, top = round(SIDE / 2 + at[0] - size[0] / 2), round(SIDE / 2 + at[1] - size[1] / 2)
+    here = np.s_[top:top + size[1], left:left + size[0]]
+    lit, shown = patch(face, ball, at, size, distance, full, gone)
+    light[here] = light[here] * (1 - shown) + lit * shown
 
 
-cut = slice((SIDE - BALL) // 2, (SIDE + BALL) // 2)
-ball = light, cover = load("ball")
-edge = cover.copy()
-edge[cut, cut] = 0
-assert edge.max() < 0.02, "hairs reach past the crop"
-put(0, 0, light[cut, cut], cover[cut, cut])
-
-for step in range(STEPS):
-    face = load(f"face-{step}")
-    half = 7.4 * (1 - 0.9 * step / (STEPS - 1)) * PART
-    r = min(3.6 * PART, half)
-    middle = EYE_AT[1] + 0.84 * (7.4 * PART - half)
-    flat = 3.6 * PART - r
-    for side in (0, 1):
-        cx = EYE_AT[0] * (2 * side - 1)
-
-        def eye(x, y):
-            return np.hypot(np.maximum(abs(x - cx) - flat, 0), np.maximum(abs(y - middle) - (half - r), 0)) - r
-
-        slot = step * 2 + side
-        put(BALL + slot % 6 * EYE[0], slot // 6 * EYE[1], *patch(face, ball, (cx, EYE_AT[1]), EYE, eye, 7, 19))
-    cheer = 0.3 + 0.32 * step / (STEPS - 1)
-    wide, hang = (6.4 + 1.4 * cheer) * PART, max(3, min(6.2, 10.2 * cheer)) / 2 * PART
-    t = np.linspace(-1, 1, 81)
-
-    def mouth(x, y):
-        px, py = wide * t, 5.2 * PART + hang * (1 - t * t)
-        return np.hypot(x[..., None] - px, y[..., None] - py).min(2) - 0.64 * PART
-
-    put(step * MOUTH[0], BALL, *patch(face, ball, MOUTH_AT, MOUTH, mouth, 4, 13))
+face = load("face-0")
+r, half = 3.6 * PART, 7.4 * PART
+for cx in (-EYE_AT[0], EYE_AT[0]):
+    put((cx, EYE_AT[1]), EYE,
+        lambda x, y: np.hypot(x - cx, np.maximum(abs(y - EYE_AT[1]) - (half - r), 0)) - r, 7, 19)
+t = np.linspace(-1, 1, 81)
+wide, hang = 6.82 * PART, 1.53 * PART  # live.py's smile(0)
+put(MOUTH_AT, MOUTH, lambda x, y: np.hypot(
+    x[..., None] - wide * t, y[..., None] - 5.2 * PART - hang * (1 - t * t)).min(2) - 0.64 * PART, 4, 13)
 
 # Shaded fur is lifted, or the ball's foot goes grey on a light page. Eyes and smile are darker than any fur: they stay.
-light = sheet[..., 0]
 t = np.clip((light - 0.22) / 0.2, 0, 1)
-sheet[..., 0] = light + (light**0.62 - light) * t * t * (3 - 2 * t)
-sheet[sheet[..., 1] < 0.004] = 0
-Image.fromarray((sheet * 255).round().astype("uint8"), "LA").save(out, optimize=True)
-print(out, sheet.shape[1], "x", sheet.shape[0])
+light = light + (light**0.62 - light) * t * t * (3 - 2 * t)
+whole = np.stack([light, cover], 2)
+whole[cover < 0.004] = 0
+picture = Image.fromarray((whole * 255).round().astype("uint8"))
+edge = (SIDE - BALL) // 2
+assert cover[:edge].max() < 0.02 and cover[:, :edge].max() < 0.02, "hairs reach past the crop"
+picture.crop((edge, edge, edge + BALL, edge + BALL)).save(app, optimize=True)
+y, x = np.mgrid[0:SIDE, 0:SIDE] + 0.5 - SIDE / 2
+t = np.clip((light - 0.22) / 0.2, 0, 1)
+bright = light + (light**0.6 - light) * t * t * (3 - 2 * t)
+# Shown small, the strands would blur into smooth clay: they are drawn stronger. Eyes and smile are left out of it.
+fur = np.clip((light - 0.3) / 0.2, 0, 1) * np.clip((cover - 0.3) / 0.5, 0, 1)
+for reach, strength in ((3, 0.8), (9, 0.5)):
+    bright = bright + strength * fur * (light - soft(light * fur, reach) / np.maximum(soft(fur, reach), 0.05))
+bright = np.clip(bright, 0, 1)
+t = np.clip((np.hypot(x, y) / 230 - 0.7) / 0.32, 0, 1)
+whole[..., 0] = np.where(cover < 0.004, 0, bright * (1 - 0.05 * t * t * (3 - 2 * t)))
+Image.fromarray((whole * 255).round().astype("uint8")).resize((640, 640), Image.LANCZOS).convert("RGBA").save(website, quality=88, method=6)

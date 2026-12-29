@@ -154,10 +154,11 @@ the cards and the words stay black, white and grey; the data carries the colour.
   `design/mascot/alternates.sh`. The picked icon shows while LightMac runs; closed, macOS shows the app's own.
 - The mascot is white and lives on the Clean hero and the app icon only (owner, 2026-12-24;
   `theMascotLivesOnTheHeroesOnly`; the Folders start page still has it until that page is rebuilt). It is
-  calm: it blinks and breathes a little, turns slowly only while a scan runs, never follows the pointer and does nothing
+  calm: it breathes a little, turns slowly only while a scan runs, never follows the pointer and does nothing
   when clicked. Every other hero is a large number, a headline or a plain
   symbol. Ask shows a symbol over an empty chat and a spinner while an answer is written.
-  On the fur ball the eyes and smile are fixed in the fur and never slide over it, here and on the website.
+  Its face is one picture, here and on the website: open eyes and a quiet smile. It never blinks, shuts its eyes or
+  grins wider (owner, 2026-12-29), and the face never slides over the fur.
 - Type: every text style is a `Type` token (13 body, 11 secondary, one larger title). `DesignSystemTests`
   fails on a size or weight of a screen's own. Hover and selected states are white at 5 to 8 percent
   (`Look.inkTrack`), never a fill of colour.

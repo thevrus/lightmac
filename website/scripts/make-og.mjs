@@ -1,5 +1,5 @@
 /*
-  Draws the share picture (public/og.png, 1200 × 630): the site's sky and clouds, the app's furry face, one line.
+  Draws the share picture (public/og.png, 1200 × 630): the site's sky and clouds, the app's furry face, the home page's headline.
   Run it only to change the picture:  node scripts/make-og.mjs
 */
 import { chromium } from "@playwright/test";
@@ -11,7 +11,7 @@ const inter = await data("../src/fonts/inter-latin.woff2", "font/woff2");
 const grain = await data("../public/backdrop/grain.png", "image/png");
 const left = await data("../public/sky/left.webp", "image/webp");
 const right = await data("../public/sky/right.webp", "image/webp");
-// The app's own sheet of plush parts: the ball, two eyes and the smile.
+// The app's own mascot, face and all.
 const fur = await data("../../Sources/ClmApp/Resources/PlushFur.png", "image/png");
 
 const page = `<!doctype html><meta charset=utf-8><style>
@@ -20,20 +20,16 @@ const page = `<!doctype html><meta charset=utf-8><style>
 body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:Inter;color:#17191c;text-align:center;
 background:linear-gradient(#eef6fe,#d3e6fa 45%,#a9cdf0 100%)}
 .grain{position:absolute;inset:0;background:${grain};opacity:.06}
-h1{position:absolute;top:66px;width:100%;font-size:87px;line-height:1.02;font-weight:600;letter-spacing:-.028em}
-p{position:absolute;top:176px;width:100%;font-size:36px;font-weight:500;letter-spacing:-.01em;color:#34465a}
+h1{position:absolute;top:44px;width:100%;font-size:66px;line-height:1.06;font-weight:600;letter-spacing:-.028em}
+h1 span{color:#34465a}
+p{position:absolute;top:194px;width:100%;font-size:28px;font-weight:500;letter-spacing:-.01em;color:#34465a}
 .cloud{position:absolute;background-size:100% auto;background-repeat:no-repeat;height:900px}
-.face{position:absolute;left:600px;top:536px;transform:scale(1.24);width:0;height:0}
-.face div{position:absolute;background-image:${fur}}
-.ball{left:-240px;top:-240px;width:480px;height:480px;background-position:-17px -16px;filter:brightness(1.07)}
-.l{left:-96px;top:-118px;width:80px;height:126px;background-position:-514px -4px}
-.r{left:16px;top:-118px;width:80px;height:126px;background-position:-605px -4px}
-.m{left:-60px;top:14px;width:120px;height:52px;background-position:-6px -512px}
+.face{position:absolute;left:283px;top:219px;width:635px;height:635px;background:${fur} 0 0/100%;filter:brightness(1.07)}
 </style><div class=grain></div>
 <div class=cloud style="left:-160px;top:296px;width:530px;background-image:${left}"></div>
 <div class=cloud style="right:-176px;top:260px;width:570px;background-image:${right}"></div>
-<h1>Every clean can be undone</h1><p>LightMac, the free Mac cleaner</p>
-<div class=face><div class=ball></div><div class=l></div><div class=r></div><div class=m></div></div>`;
+<h1>Clear the junk your apps leave.<br><span>Keep everything you made.</span></h1><p>LightMac, the free Mac cleaner</p>
+<div class=face></div>`;
 
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });

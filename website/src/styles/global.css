@@ -480,12 +480,10 @@ body {
 }
 
 /*
-  Mascot: the app's white ball (Mascot.astro). The ball takes currentColor; eyes take --mascot-eye.
-  Mascot.astro's script moves it; the markup is the still pose.
+  Mascot: the app's white fur ball (Mascot.astro), one picture. Its script moves it; the markup is the still pose.
 */
 
 .mascot {
-  --mascot-eye: var(--color-canvas);
   flex: none;
   overflow: visible;
 }
@@ -493,34 +491,6 @@ body {
 .mascot.lively {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-
-.mascot-eye {
-  fill: var(--mascot-eye);
-}
-
-.mascot-glint {
-  fill: #ffffff;
-  fill-opacity: 0.85;
-}
-
-.mascot-mouth {
-  fill: none;
-  stroke: var(--mascot-eye);
-  stroke-opacity: 0.25;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-
-/* Plush (Mascot.astro with a face): the fur picture stands in for the ball; the smile is a thin dark thread. */
-.mascot-ball-hidden {
-  opacity: 0;
-}
-
-.mascot-mouth.mascot-mouth-thread {
-  stroke: #2b2523;
-  stroke-opacity: 0.9;
-  stroke-width: 1.35;
 }
 
 .capsule.capsule-small {

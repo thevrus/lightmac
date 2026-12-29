@@ -1,33 +1,19 @@
 ---
 /*
-  The app's default mascot (Sources/ClmApp/Design/Mascot.swift, kind .circle): a ball of radius 38 in a
-  100 box, two slim capsule eyes 7 × 14.5 and a wide, shallow smile that grows a little under the pointer.
-  Happy, never babyish: no big shiny eyes, no steep lean, no small deep grin (MascotGeometry.eyeSize and .smile).
-  The markup is the still pose, so it shows with no script and with Reduce Motion. The script below
-  ports the app's idle life: breathing, a whisper of wobble, wandering looks, uneven blinks; the whole ball
-  leans to the pointer (its face never slides over the fur), cheers up under it, and hops when clicked (lively only).
-  With a face it is plush, as in the app (Sources/ClmApp/Design/Plush.swift): a white fur ball and glossy eyes.
-  The fur (/plush-fur-light.webp) is our own render from design/mascot, with its own light and shade so it shows on
-  white. Without a face it is the flat ball.
+  The app's mascot (Sources/ClmApp/Design/Plush.swift): a white fur ball with open glass eyes and a quiet smile, one
+  picture (/plush-fur-light.webp) rendered in design/mascot. Its face never changes: no blink, no wider grin (owner).
+  The markup is the still pose, so it shows with no script and with Reduce Motion. The script below ports the app's idle
+  life: breathing and wandering looks; the whole ball leans to the pointer and hops when clicked (lively only).
 */
 interface Props {
   size?: number;
-  face?: boolean;
   lively?: boolean;
   class?: string;
 }
 
-const { size = 64, face = true, lively = false, class: className } = Astro.props;
-const plush = face;
-// Gradient ids must be unique per mascot on the page.
-const uid = `m${Math.random().toString(36).slice(2, 8)}`;
+const { size = 64, lively = false, class: className } = Astro.props;
 // The fur picture is 768/460 wider than the ball's body: the stray hairs spill past the outline.
 const furSize = 76 * (768 / 460);
-// Each eye's gloss is drawn in a 0..1 box the script stretches over the eye.
-const eyes = [
-  { x: 37.5, glint: 40 },
-  { x: 55.5, glint: 58 },
-];
 ---
 
 <svg
@@ -37,70 +23,16 @@ const eyes = [
   viewBox="0 0 100 100"
   aria-hidden="true"
   focusable="false"
-  data-face={face ? "1" : undefined}
-  data-plush={plush ? "1" : undefined}
 >
-  {
-    plush && (
-      <defs>
-        <radialGradient id={`${uid}-dome`} cx="0.35" cy="0.28" r="0.95">
-          <stop offset="0" stop-color="#2a2726" />
-          <stop offset="1" stop-color="#060505" />
-        </radialGradient>
-        <radialGradient id={`${uid}-seat`}>
-          <stop offset="0.35" stop-color="#29262e" stop-opacity="0.6" />
-          <stop offset="1" stop-color="#29262e" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id={`${uid}-shine`}>
-          <stop offset="0.7" stop-color="#fff" stop-opacity="0.85" />
-          <stop offset="1" stop-color="#fff" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-    )
-  }
   <g class="mascot-body">
-    <path
-      class:list={["mascot-ball", { "mascot-ball-hidden": plush }]}
-      d="M88 50A38 38 0 1 1 12 50A38 38 0 1 1 88 50Z"
-      fill="currentColor"></path>
-    {
-      plush && (
-        <image
-          class="mascot-fur"
-          href="/plush-fur-light.webp"
-          x={50 - furSize / 2}
-          y={50 - furSize / 2}
-          width={furSize}
-          height={furSize}
-        />
-      )
-    }
-    {
-      eyes.map((e) => (
-        <g class="mascot-eye-g">
-          {plush && (
-            <g class="mascot-seat" transform={`translate(${e.x} 33.75) scale(7 14.5)`}>
-              <ellipse cx="0.5" cy="0.56" rx="0.78" ry="0.62" fill={`url(#${uid}-seat)`} />
-            </g>
-          )}
-          <rect
-            class="mascot-eye"
-            x={e.x}
-            y="33.75"
-            width="7"
-            height="14.5"
-            rx="3.5"
-            style={plush ? `fill:url(#${uid}-dome)` : undefined}></rect>
-          {plush && (
-            <g class="mascot-gloss" transform={`translate(${e.x} 33.75) scale(7 14.5)`}>
-              <ellipse cx="0.37" cy="0.2" rx="0.075" ry="0.085" fill={`url(#${uid}-shine)`} />
-            </g>
-          )}
-          {face && !plush && <circle class="mascot-glint" cx={e.glint} cy="37" r="1.4" />}
-        </g>
-      ))
-    }
-    {face && <path class:list={["mascot-mouth", { "mascot-mouth-thread": plush }]} d="M43 55.2Q50 59.8 57 55.2" />}
+    <image
+      class="mascot-fur"
+      href="/plush-fur-light.webp"
+      x={50 - furSize / 2}
+      y={50 - furSize / 2}
+      width={furSize}
+      height={furSize}
+    />
   </g>
 </svg>
 
@@ -116,14 +48,6 @@ const eyes = [
     const t = Math.min(1, Math.max(0, x));
     return t * t * (3 - 2 * t);
   };
-  // One blink over its own time (s): shut in .045, held a beat, open over .11 (MascotGeometry.lidDip).
-  const lidDip = (p: number) => {
-    if (p < 0 || p > 0.175) return 0;
-    if (p < 0.045) return smooth(p / 0.045);
-    if (p < 0.065) return 1;
-    return 1 - smooth((p - 0.065) / 0.11);
-  };
-
   let pointer: { x: number; y: number; at: number } | null = null;
   window.addEventListener(
     "pointermove",
@@ -131,27 +55,17 @@ const eyes = [
     { passive: true },
   );
 
-  // How cheerful it is when nothing happens, as the app's idle: a quiet smile. 1 is its happiest.
+  // How lively it moves when nothing happens. 1 is under the pointer.
   const REST = 0.45;
 
   type Life = {
     svg: SVGSVGElement;
     body: SVGGElement;
-    ball: SVGPathElement;
-    fur: SVGImageElement | null;
-    eyes: {
-      g: SVGGElement;
-      rect: SVGRectElement;
-      glint: SVGCircleElement | null;
-      gloss: SVGGElement[];
-    }[];
-    mouth: SVGPathElement | null;
+    fur: SVGImageElement;
     lively: boolean;
     seed: number;
     gaze: { x: number; y: number };
     look: { index: number; until: number; x: number; y: number };
-    nextBlink: number;
-    double: boolean;
     cheer: number;
     hovered: boolean;
     hopAt: number;
@@ -165,21 +79,11 @@ const eyes = [
       const life: Life = {
         svg,
         body: svg.querySelector(".mascot-body")!,
-        ball: svg.querySelector(".mascot-ball")!,
-        fur: svg.querySelector(".mascot-fur"),
-        eyes: Array.from(svg.querySelectorAll<SVGGElement>(".mascot-eye-g")).map((g) => ({
-          g,
-          rect: g.querySelector("rect")!,
-          glint: g.querySelector(".mascot-glint"),
-          gloss: Array.from(g.querySelectorAll<SVGGElement>(".mascot-seat, .mascot-gloss")),
-        })),
-        mouth: svg.querySelector(".mascot-mouth"),
+        fur: svg.querySelector(".mascot-fur")!,
         lively,
         seed: i * 17.3 + 3,
         gaze: { x: 0, y: 0 },
         look: { index: 0, until: 0, x: 0, y: 0 },
-        nextBlink: 1.2 + i * 0.7,
-        double: false,
         cheer: REST,
         hovered: false,
         hopAt: -10,
@@ -203,17 +107,6 @@ const eyes = [
   });
   lives.forEach((l) => io.observe(l.svg));
 
-  function ballPath(r: (a: number) => number) {
-    const n = 72;
-    let d = "";
-    for (let k = 0; k < n; k++) {
-      const a = (k / n) * Math.PI * 2;
-      const rr = r(a);
-      d += `${k ? "L" : "M"}${(50 + rr * Math.cos(a)).toFixed(2)} ${(50 + rr * Math.sin(a)).toFixed(2)}`;
-    }
-    return d + "Z";
-  }
-
   let last = performance.now() / 1000;
 
   function tick(nowMs: number) {
@@ -224,12 +117,12 @@ const eyes = [
     for (const L of lives) {
       if (!L.visible) continue;
 
-      // Mood: quietly smiling (REST) or happiest (1) under the pointer and just after a hop, blended.
+      // Mood: calm (REST) or liveliest (1) under the pointer and just after a hop, blended.
       const hopAge = t - L.hopAt;
       const happy = L.hovered || hopAge < 1.2;
       const target = happy ? 1 : REST;
       L.cheer += (target - L.cheer) * Math.min(1, dt * (happy ? 4 : 3));
-      const m = (L.cheer - REST) / (1 - REST); // 0 at rest → 1 happiest
+      const m = (L.cheer - REST) / (1 - REST); // 0 at rest → 1 liveliest
 
       // Breathing and wobble: about half the app's (MascotParams), so it never pulls the eye from the words.
       const breathAmp = 0.008 + 0.008 * m;
@@ -238,19 +131,11 @@ const eyes = [
       // Phase is accumulated, so a change of rate never skips the ball through cycles.
       L.breathPhase += dt * breathRate;
       const breath = 1 + breathAmp * Math.sin(L.breathPhase);
-      L.ball.setAttribute(
-        "d",
-        ballPath((a) => 38 * breath * (1 + 0.012 * wobble * Math.sin(2 * a + t * 1.4))),
+      const stretch = 0.012 * wobble * Math.sin(t * 1.4);
+      L.fur.setAttribute(
+        "transform",
+        `translate(50 50) scale(${(breath * (1 + stretch)).toFixed(4)} ${(breath * (1 - stretch)).toFixed(4)}) translate(-50 -50)`,
       );
-      // The fur breathes with the outline; a wobble on the picture would smear the hairs.
-      if (L.fur) {
-        const sx = breath * (1 + 0.012 * wobble * Math.sin(t * 1.4));
-        const sy = breath * (1 - 0.012 * wobble * Math.sin(t * 1.4));
-        L.fur.setAttribute(
-          "transform",
-          `translate(50 50) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-50 -50)`,
-        );
-      }
 
       // Hop: up and down over .55 s, a squash on take-off and landing.
       let hopY = 0;
@@ -298,55 +183,6 @@ const eyes = [
         "transform",
         `translate(${(50 + L.gaze.x * 0.35).toFixed(2)} ${(88 + hopY + L.gaze.y * 0.6).toFixed(2)}) rotate(${(L.gaze.x * 1.3).toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-50 -88)`,
       );
-
-      // Blinks at uneven gaps, about one in three a quick double.
-      if (t > L.nextBlink + 0.5) {
-        const n = Math.floor(t);
-        L.nextBlink = t + 4 + 5 * hash(n + L.seed, 7.3);
-        L.double = hash(n + L.seed, 4.1) > 0.66;
-      }
-      let dip = lidDip(t - L.nextBlink);
-      if (L.double) dip = Math.max(dip, lidDip(t - L.nextBlink - 0.24));
-      const open = Math.max(0.08, 1 - 0.94 * dip);
-      const shut = 1 - open;
-
-      const eyeLift = Math.max(0, L.cheer - 0.5) * 4;
-      L.eyes.forEach((e, i) => {
-        const side = i === 0 ? -1 : 1;
-        const w = 7 * (1 + 0.14 * shut);
-        const h = 14.5 * open;
-        const cx = side < 0 ? 41 : 59;
-        const cy = 41 - eyeLift + 14.5 * shut * 0.42;
-        const lean = -side * 4 * m;
-        e.rect.setAttribute("x", (cx - w / 2).toFixed(2));
-        e.rect.setAttribute("y", (cy - h / 2).toFixed(2));
-        e.rect.setAttribute("width", w.toFixed(2));
-        e.rect.setAttribute("height", h.toFixed(2));
-        e.rect.setAttribute("rx", (Math.min(w, h) / 2).toFixed(2));
-        // The gloss stretches with the eye, so a blink squeezes the shine and shadow too.
-        for (const part of e.gloss)
-          part.setAttribute(
-            "transform",
-            `translate(${(cx - w / 2).toFixed(2)} ${(cy - h / 2).toFixed(2)}) scale(${w.toFixed(2)} ${h.toFixed(2)})`,
-          );
-        e.g.setAttribute("transform", `rotate(${lean.toFixed(2)} ${cx.toFixed(2)} ${cy.toFixed(2)})`);
-        if (e.glint) {
-          e.glint.setAttribute("cx", (cx - w * 0.12).toFixed(2));
-          e.glint.setAttribute("cy", (cy - h / 2 + 1.6 + w * 0.28).toFixed(2));
-          e.glint.style.opacity = open > 0.6 ? "1" : "0";
-        }
-      });
-
-      if (L.mouth) {
-        const mx = 50;
-        const my = 55.2 - eyeLift * 0.6;
-        const curve = Math.max(3, Math.min(6.2, 10.2 * L.cheer));
-        const half = 6.4 + 1.4 * L.cheer;
-        L.mouth.setAttribute(
-          "d",
-          `M${(mx - half).toFixed(2)} ${my.toFixed(2)}Q${mx.toFixed(2)} ${(my + curve).toFixed(2)} ${(mx + half).toFixed(2)} ${my.toFixed(2)}`,
-        );
-      }
     }
     if (!reduce.matches) requestAnimationFrame(tick);
   }
