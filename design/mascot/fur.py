@@ -23,7 +23,7 @@ rng = np.random.default_rng(3)
 
 VIEW = 2.17 * 768 / 460
 # The ball is seen small, so its hairs are few, long and thick: fine ones blur into felt.
-HAIRS, LENGTH, WIDTH = 90_000, 0.2, 0.0042
+HAIRS, LENGTH, WIDTH = 120_000, 0.2, 0.0038
 SKIN = 0.93  # long hair needs a smaller body to keep the same outline
 
 
@@ -69,7 +69,7 @@ lean -= root * (lean * root).sum(1)[:, None]
 # ------------------------------------------------------------------ hair strands
 n, points = len(root), 6
 s = np.linspace(0, 1, points)
-length = LENGTH * (0.65 + 0.5 * rng.random(n))
+length = LENGTH * np.where(rng.random(n) < 0.16, 0.95 + 0.35 * rng.random(n), 0.55 + 0.4 * rng.random(n))  # stray hairs over an undercoat
 strand = root[:, None] * SKIN + length[:, None, None] * (
     root[:, None] * (s - 0.25 * s * s)[None, :, None] + lean[:, None] * (s**1.6)[None, :, None])
 fur = bpy.data.hair_curves.new("fur")
@@ -91,8 +91,8 @@ bsdf.inputs["Radial Roughness"].default_value = 0.5
 bsdf.inputs["Random Roughness"].default_value = 0.3
 ramp = tree.nodes.new("ShaderNodeValToRGB")
 low, high = ramp.color_ramp.elements
-low.position, low.color = 0.1, (0.5, 0.495, 0.5, 1)
-high.position, high.color = 0.8, (0.95, 0.945, 0.94, 1)
+low.position, low.color = 0.1, (0.5, 0.48, 0.453, 1)
+high.position, high.color = 0.8, (0.96, 0.95, 0.932, 1)
 tree.links.new(tree.nodes.new("ShaderNodeHairInfo").outputs["Intercept"], ramp.inputs[0])
 tree.links.new(ramp.outputs[0], bsdf.inputs["Color"])
 tree.links.new(bsdf.outputs[0], tree.nodes.new("ShaderNodeOutputMaterial").inputs[0])

@@ -13,6 +13,7 @@ import sys
 import bpy
 import numpy as np
 from mathutils import Vector
+from mathutils.kdtree import KDTree
 
 args = sys.argv[sys.argv.index("--") + 1:]
 out = args[0]
@@ -27,15 +28,17 @@ scene = bpy.context.scene
 # The app draws in a 100-part box where the body's radius is 38; the body spans 460 of the picture's 768 parts.
 VIEW = 2.17 * 768 / 460
 B = VIEW / 768 * 460 / 76  # one box part
-HAIRS, LENGTH, WIDTH, SKIN = 250_000, 0.148, 0.0025, 0.961
-ROOTS, EXPOSURE = 0.27, 0.27
+HAIRS, WIDTH, SKIN = 520_000, 0.0023, 0.955
+ROOTS, EXPOSURE = 0.37, 0.46
 if steps == ["icon"]:  # so close, the same hairs look like grey wire: more and finer ones, lighter at the root
-    HAIRS, WIDTH, ROOTS, EXPOSURE = 900_000, 0.0014, 0.5, 0.62
+    HAIRS, WIDTH, ROOTS, EXPOSURE = 900_000, 0.0014, 0.76, 1.06
 elif steps == ["wink"]:  # wink.py imports this file and draws its own face
-    HAIRS, WIDTH, ROOTS, EXPOSURE, LENGTH, SKIN = 420_000, 0.0021, 0.42, 0.3, 0.165, 0.95
+    HAIRS, WIDTH, ROOTS, EXPOSURE = 720_000, 0.0019, 0.72, 0.8
 
 EYE_X, EYE_Z, EYE_R, EYE_HALF = 9 * B, 9 * B, 3.6 * B, 7.4 * B
-MOUTH_Z, MOUTH_R = -5.2 * B, 0.95 * B
+MOUTH_Z, MOUTH_R = -5.2 * B, 0.64 * B  # atlas.py cuts the smile out by the same radius
+# The fur closes in on the smile: parted by its full width, bare skin shows above it. icon.py draws a bolder one.
+PARTING = (0.95 if steps == ["icon"] else 0.2) * B
 
 
 def lid(step):
@@ -65,11 +68,11 @@ def on_ball(x, z, r=1.0):
 
 
 # ------------------------------------------------------------------ the ball under the fur
-bpy.ops.mesh.primitive_uv_sphere_add(segments=192, ring_count=96, radius=SKIN)
+bpy.ops.mesh.primitive_uv_sphere_add(segments=192, ring_count=96, radius=SKIN - 0.01)
 bpy.ops.object.shade_smooth()
 bpy.context.object.data.materials.append(principled("skin", Base_Color=(0.4, 0.4, 0.41, 1), Roughness=1))
 
-rng = np.random.default_rng(3)
+rng = np.random.default_rng(7)
 i = np.arange(HAIRS)
 z = np.clip(1 - 2 * (i + 0.5) / HAIRS + rng.normal(0, 0.6 / HAIRS**0.5, HAIRS), -1, 1)
 a = i * math.pi * (3 - 5**0.5) + rng.normal(0, 1.2 / HAIRS**0.5, HAIRS)
@@ -88,11 +91,22 @@ def waves(p, frequency, seed):
     return total / 40**0.5
 
 
-# Broad sweeps; the small tufts come and go over the ball. Strong even ones read as a golf ball at the app's size.
-LEAN = (np.array([0, 0, -0.5]) + 0.22 * waves(ROOT, 3, 10) + 0.24 * waves(ROOT, 11, 11)
-        + 0.18 * np.clip(0.5 + 0.55 * waves(ROOT, 4.5, 21)[:, :1], 0, 1) * waves(ROOT, 30, 22)
-        + rng.normal(0, 0.24, (HAIRS, 3)))
-GROW = LENGTH * (0.6 + 0.55 * rng.random(HAIRS))
+# Two coats, as on an animal: a short dense undercoat, and long stray guard hairs that make the outline fluffy.
+GUARD = rng.random(HAIRS) < 0.16
+GROW = np.where(GUARD, 0.15 + 0.075 * rng.random(HAIRS), 0.075 + 0.075 * rng.random(HAIRS))
+# Broad sweeps, and each hair a little its own way.
+LEAN = (np.array([0, 0, -0.5]) + 0.24 * waves(ROOT, 3, 10) + 0.22 * waves(ROOT, 11, 11)
+        + rng.normal(0, 1, (HAIRS, 3)) * np.where(GUARD, 0.3, 0.17)[:, None])
+# Small clumps: neighbours lean to a shared middle, some clumps tighter than others, guard hairs only half as much.
+CLUMPS = 5200
+middles = rng.normal(size=(CLUMPS, 3))
+middles /= np.linalg.norm(middles, axis=1)[:, None]
+lookup = KDTree(CLUMPS)
+for number, spot in enumerate(middles):
+    lookup.insert(spot, number)
+lookup.balance()
+mine = np.fromiter((lookup.find(spot)[1] for spot in ROOT), int, HAIRS)
+LEAN += (middles[mine] - ROOT) * ((0.35 + 0.5 * rng.random(CLUMPS))[mine] * np.where(GUARD, 0.5, 1) / GROW)[:, None]
 
 hair = bpy.data.materials.new("hair")
 hair.use_nodes = True
@@ -100,53 +114,21 @@ tree = hair.node_tree
 tree.nodes.clear()
 bsdf = tree.nodes.new("ShaderNodeBsdfHairPrincipled")
 bsdf.parametrization = "COLOR"
-bsdf.inputs["Roughness"].default_value = 0.38
+bsdf.inputs["Roughness"].default_value = 0.3
 bsdf.inputs["Radial Roughness"].default_value = 0.5
 bsdf.inputs["Random Roughness"].default_value = 0.3
 ramp = tree.nodes.new("ShaderNodeValToRGB")
 low, high = ramp.color_ramp.elements  # dark roots keep the strands apart
-low.position, low.color = 0.12, (ROOTS, ROOTS, ROOTS + 0.01, 1)
-high.position, high.color = 0.8, (0.94, 0.937, 0.935, 1)
+low.position, low.color = 0.12, (ROOTS, 0.96 * ROOTS, 0.905 * ROOTS, 1)
+high.position, high.color = 0.85, (0.96, 0.95, 0.932, 1)
 tree.links.new(tree.nodes.new("ShaderNodeHairInfo").outputs["Intercept"], ramp.inputs[0])
 tree.links.new(ramp.outputs[0], bsdf.inputs["Color"])
 tree.links.new(bsdf.outputs[0], tree.nodes.new("ShaderNodeOutputMaterial").inputs[0])
 
 
-
-def glass(name):
-    """Black glass, painted by the way it faces: a mirror would show the studio lamps as square windows. Black in
-    the middle, a soft sheen from the upper left, a grey rim where the dome turns away."""
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    t = m.node_tree
-    t.nodes.clear()
-    rim = t.nodes.new("ShaderNodeLayerWeight")
-    rim.inputs["Blend"].default_value = 0.5
-    edge = t.nodes.new("ShaderNodeValToRGB")
-    edge.color_ramp.elements[0].position, edge.color_ramp.elements[0].color = 0.45, (0.002, 0.002, 0.0025, 1)
-    edge.color_ramp.elements[1].position, edge.color_ramp.elements[1].color = 0.93, (0.075, 0.075, 0.08, 1)
-    facing = t.nodes.new("ShaderNodeVectorMath")
-    facing.operation = "DOT_PRODUCT"
-    facing.inputs[1].default_value = Vector((-0.62, -0.62, 0.48)).normalized()
-    sheen = t.nodes.new("ShaderNodeValToRGB")
-    sheen.color_ramp.elements[0].position, sheen.color_ramp.elements[0].color = 0.45, (0, 0, 0, 1)
-    sheen.color_ramp.elements[1].position, sheen.color_ramp.elements[1].color = 1.0, (0.022, 0.022, 0.024, 1)
-    both = t.nodes.new("ShaderNodeMixRGB")
-    both.blend_type, both.inputs[0].default_value = "ADD", 1
-    light = t.nodes.new("ShaderNodeEmission")
-    t.links.new(rim.outputs["Facing"], edge.inputs[0])
-    t.links.new(t.nodes.new("ShaderNodeNewGeometry").outputs["Normal"], facing.inputs[0])
-    t.links.new(facing.outputs["Value"], sheen.inputs[0])
-    t.links.new(edge.outputs[0], both.inputs[1])
-    t.links.new(sheen.outputs[0], both.inputs[2])
-    t.links.new(both.outputs[0], light.inputs[0])
-    t.links.new(light.outputs[0], t.nodes.new("ShaderNodeOutputMaterial").inputs[0])
-    return m
-
-
-eye = glass("eye")
-thread = principled("mouth", Base_Color=(0.012, 0.011, 0.012, 1), Roughness=0.42, Specular_IOR_Level=0.4)
-shine = principled("shine", Base_Color=(0, 0, 0, 1), Emission_Color=(1, 1, 1, 1), Emission_Strength=1.3)
+# Real glass: the point of light in each eye is the key lamp's reflection. The fill lamp is hidden from reflections.
+eye = principled("eye", Base_Color=(0.004, 0.003, 0.003, 1), Roughness=0.05, IOR=1.45, Specular_IOR_Level=0.3)
+thread = principled("mouth", Base_Color=(0.02, 0.015, 0.013, 1), Roughness=1, Specular_IOR_Level=0.05)
 drawn = []
 
 
@@ -212,7 +194,7 @@ def grow(step):
         to_mouth = apart[np.arange(HAIRS), nearest]
         d_eye = np.linalg.norm(to_eye, axis=1) - r
         # Hair hangs down: it is parted further above the smile, or it would cover it.
-        d_mouth = np.linalg.norm(to_mouth, axis=1) - MOUTH_R - 0.02 * (to_mouth[:, 1] > 0)
+        d_mouth = np.linalg.norm(to_mouth, axis=1) - PARTING - 0.02 * (to_mouth[:, 1] > 0)
         clear = np.where(front, np.minimum(d_eye, d_mouth), 9.0)
         away = np.where((d_eye < d_mouth)[:, None], to_eye, to_mouth)
         away /= np.linalg.norm(away, axis=1)[:, None] + 1e-9
@@ -256,33 +238,31 @@ def face(step):
             tube([on_ball(cx + v, cz, 1.045) for v in np.linspace(-EYE_R + r, EYE_R - r, 24)], r, eye)
             continue
         tube([on_ball(cx, cz + v, 0.985) for v in np.linspace(-run, run, 24)], r, eye)
-        if lid(step) > 0.5:  # one point of light, the same in both eyes
-            left, up = 0.3 * r, run + 0.12 * r
-            depth = math.sqrt(r * r - left * left)
-            ball(on_ball(cx, cz + up, 0.985) + Vector((-left, -depth * 0.985, 0)), 0.235 * r, shine, (1, 0.4, 1.3))
-    tube([on_ball(x, z, 1.055) for x, z in mouth_line(step, 48)], MOUTH_R, thread)
+    tube([on_ball(x, z, 1.025) for x, z in mouth_line(step, 48)], MOUTH_R, thread)
 
 
-# ------------------------------------------------------------------ light: one strong key from the upper left
-def lamp(at, size, energy, color=(1, 1, 1)):
+# ------------------------------------------------------------------ light: a soft key from the upper left, two lamps behind for a bright edge
+def lamp(at, size, energy, color=(1, 1, 1), reflected=True):
     light = bpy.data.lights.new("lamp", "AREA")
     light.shape, light.size, light.energy, light.color = "DISK", size, energy, color
     o = bpy.data.objects.new("lamp", light)
-    o.location = at
+    o.location, o.visible_glossy = at, reflected
     o.rotation_euler = (-Vector(at)).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(o)
 
 
-lamp((-3.4, -2.7, 3.4), 1.8, 305, (1, 0.99, 0.975))
-lamp((3.2, -4.2, -0.6), 4.5, 185, (0.96, 0.975, 1))
-lamp((3.4, 1.6, 1.6), 1.6, 22)
-lamp((-3.4, 1.8, 0.2), 1.6, 22)
+# Icons are seen tiny: more even light, or their foot goes grey.
+KEY, FILL, SKY = (215, 400, 0.45) if steps in (["icon"], ["wink"]) else (330, 95, 0.24)
+lamp((-3.2, -3.4, 3.8), 1.7, KEY, (1, 0.965, 0.92))
+lamp((4, -3.6, -0.4), 4, FILL, (0.93, 0.965, 1), reflected=False)  # its reflection would turn the eyes grey
+lamp((3, 3, 2.6), 1.8, 95, (0.95, 0.975, 1))
+lamp((-3.4, 3, 1.2), 1.8, 55, (1, 0.97, 0.93))
 world = bpy.data.worlds.new("world")
 scene.world = world
 world.use_nodes = True
 sky = next(node for node in world.node_tree.nodes if node.type == "BACKGROUND")
 sky.inputs[0].default_value = (0.95, 0.97, 1, 1)
-sky.inputs[1].default_value = 0.36
+sky.inputs[1].default_value = SKY
 
 camera = bpy.data.cameras.new("camera")
 camera.type, camera.ortho_scale = "ORTHO", VIEW
@@ -294,7 +274,7 @@ scene.camera = eye_point
 scene.render.engine = "CYCLES"
 c = scene.cycles
 c.samples, c.use_denoising, c.denoising_input_passes = samples, True, "RGB_ALBEDO_NORMAL"
-c.use_adaptive_sampling, c.adaptive_threshold = True, 0.02
+c.use_adaptive_sampling, c.adaptive_threshold = True, 0.01
 c.max_bounces, c.transmission_bounces, c.glossy_bounces, c.diffuse_bounces = 14, 12, 10, 4
 scene.cycles_curves.shape = "RIBBONS"
 prefs = bpy.context.preferences.addons["cycles"].preferences

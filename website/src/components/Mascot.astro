@@ -44,8 +44,8 @@ const eyes = [
     plush && (
       <defs>
         <radialGradient id={`${uid}-dome`} cx="0.35" cy="0.28" r="0.95">
-          <stop offset="0" stop-color="#3b3b3b" />
-          <stop offset="1" stop-color="#060606" />
+          <stop offset="0" stop-color="#2a2726" />
+          <stop offset="1" stop-color="#060505" />
         </radialGradient>
         <radialGradient id={`${uid}-seat`}>
           <stop offset="0.35" stop-color="#29262e" stop-opacity="0.6" />
@@ -93,7 +93,7 @@ const eyes = [
             style={plush ? `fill:url(#${uid}-dome)` : undefined}></rect>
           {plush && (
             <g class="mascot-gloss" transform={`translate(${e.x} 33.75) scale(7 14.5)`}>
-              <ellipse cx="0.37" cy="0.2" rx="0.115" ry="0.055" fill={`url(#${uid}-shine)`} />
+              <ellipse cx="0.37" cy="0.2" rx="0.075" ry="0.085" fill={`url(#${uid}-shine)`} />
             </g>
           )}
           {face && !plush && <circle class="mascot-glint" cx={e.glint} cy="37" r="1.4" />}

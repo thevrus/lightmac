@@ -93,10 +93,14 @@ for step in range(STEPS):
 
     def mouth(x, y):
         px, py = wide * t, 5.2 * PART + hang * (1 - t * t)
-        return np.hypot(x[..., None] - px, y[..., None] - py).min(2) - 0.95 * PART
+        return np.hypot(x[..., None] - px, y[..., None] - py).min(2) - 0.64 * PART
 
     put(step * MOUTH[0], BALL, *patch(face, ball, MOUTH_AT, MOUTH, mouth, 4, 13))
 
+# Shaded fur is lifted, or the ball's foot goes grey on a light page. Eyes and smile are darker than any fur: they stay.
+light = sheet[..., 0]
+t = np.clip((light - 0.22) / 0.2, 0, 1)
+sheet[..., 0] = light + (light**0.62 - light) * t * t * (3 - 2 * t)
 sheet[sheet[..., 1] < 0.004] = 0
 Image.fromarray((sheet * 255).round().astype("uint8"), "LA").save(out, optimize=True)
 print(out, sheet.shape[1], "x", sheet.shape[0])
