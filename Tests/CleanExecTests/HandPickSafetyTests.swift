@@ -171,6 +171,24 @@ import Testing
         #expect(plan.items.isEmpty && f.reason(plan, app)?.hasPrefix("a project with unsaved changes") == true, "\(plan.refused)")
     }
 
+    /// A rebase that set edits aside and stopped halfway: git calls the project clean, and no stash names the edits.
+    @Test func editsARebaseSetAsideAreUnsavedWork() throws {
+        guard Self.hasGit else { return }
+        let f = Fixture()
+        let app = try project(f)
+        f.file("Projects/work/app/two.swift", "two")
+        #expect(Self.git(app, "add", "-A") == 0 && Self.git(app, "commit", "-q", "-m", "two") == 0)
+        #expect(Self.git(app, "push", "-q", "origin", "HEAD:refs/heads/main") == 0 && Self.git(app, "fetch", "-q", "origin") == 0)
+        #expect(judged(f, app).0 == .none)
+        let main = app + "/src/main.swift"
+        f.file("Projects/work/app/src/main.swift", "set aside")
+        #expect(Self.git(app, "rebase", "--autostash", "--exec", "false", "HEAD~1") != 0)
+        #expect(try String(contentsOfFile: main, encoding: .utf8) == "print(1)", "the edit is out of the way")
+        #expect(judged(f, app).1?.hasPrefix("a project with unsaved changes") == true)
+        #expect(Self.git(app, "rebase", "--abort") == 0)
+        #expect(try String(contentsOfFile: main, encoding: .utf8) == "set aside")
+    }
+
     /// The verdict on the project, and what the remover says of it.
     func judged(_ f: Fixture, _ app: String) -> (UnsavedWork.Verdict, String?) {
         let plan = remover(f).plan([handPick(app)], maxTier: .idle, picked: [app])

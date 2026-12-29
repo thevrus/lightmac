@@ -1,7 +1,7 @@
 import Foundation
 
 /// Whether a folder holds a project with work that exists only on this Mac: changes git has not saved in a commit,
-/// commits no remote has (on a branch, on no branch, or under a tag made here), or a stash. A project whose files git was
+/// commits no remote has (on a branch, on no branch, or under a tag made here), a stash, or a rebase not finished. A project whose files git was
 /// told not to look at, or whose history another checkout outside the folder needs, is `unknown`: it stays too. It asks git the same way the build-folder rules do (`Git`). The remover's guard
 /// asks it for a folder picked by hand (`RemovalGuard.handPickRefusal`).
 ///
@@ -73,6 +73,8 @@ public enum UnsavedWork {
             if loose > 0 || tagged { return .unsaved(project: repo) }
             guard let stash = git.hasStash(repo) else { return .unknown("git could not say") }
             if stash { return .unsaved(project: repo) }
+            guard let halfway = git.isHalfwayThrough(repo) else { return .unknown("git could not say") }
+            if halfway { return .unsaved(project: repo) }
             guard let hidden = git.filesNotLookedAt(repo) else { return .unknown("git could not say") }
             if hidden { return .unknown(notLookedAt(repo)) }
             guard let others = checkouts(of: repo, outside: real) else { return .unknown("a folder inside could not be read") }
@@ -189,6 +191,13 @@ extension Git {
         return r.output.split(separator: "\0").contains {
             ($0.first == "S" || $0.first?.isLowercase == true) && Paths.exists(repo + "/" + $0.dropFirst(2))
         }
+    }
+
+    /// Whether a rebase or a merge that set edits aside (`--autostash`) stopped before its end. The edits are then in no
+    /// stash and no branch, and `status` is clean: only git's own folder names them. nil when that folder cannot be found.
+    func isHalfwayThrough(_ repo: String) -> Bool? {
+        guard let dir = Dependencies.gitDir(repo), Paths.isDir(dir) else { return nil }
+        return ["rebase-merge", "rebase-apply", "MERGE_AUTOSTASH"].contains { Paths.exists(dir + "/" + $0) }
     }
 
     func hasStash(_ repo: String) -> Bool? {
