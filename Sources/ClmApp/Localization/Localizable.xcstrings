@@ -31102,7 +31102,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Aktualisierung wurde nicht abgeschlossen"
+            "value": "Aktualisierung nicht abgeschlossen"
           }
         },
         "en": {
@@ -31272,7 +31272,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "LightMac wird beendet, um die Aktualisierung abzuschließen…"
+            "value": "LightMac wird beendet…"
           }
         },
         "en": {

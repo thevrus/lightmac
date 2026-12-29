@@ -45,3 +45,28 @@ import Testing
     #expect(height("Install and relaunch", "Later") == Look.alertButton)
     #expect(height("Installieren und ganz neu starten", "Später erinnern") == 2 * Look.alertButton + Space.pair)
 }
+
+/// Dragged low, then found an update with long notes: it grew off the screen, and its buttons with it.
+@MainActor @Test(.clicksAlone) func aWindowNearTheFootOfTheScreenKeepsItsButtonsOnIt() async throws {
+    let panel = UpdateWindow()
+    panel.show(.checking)
+    let window = try #require(panel.window)
+    let screen = try #require(window.screen).visibleFrame
+    window.setFrameOrigin(CGPoint(x: screen.minX + 100, y: screen.minY))
+    panel.show(.found(version: "2", notes: String(repeating: "A line of notes.\n", count: 40), canInstall: true))
+    // Until it has stopped growing, however busy the Mac is.
+    var last = CGRect.zero
+    for _ in 0..<100 where last != window.frame || window.frame.height < 300 {
+        last = window.frame
+        try await Task.sleep(for: .milliseconds(200))
+    }
+    #expect(window.frame.minY >= screen.minY)
+    #expect(window.frame.minX == screen.minX + 100)
+
+    // Put away and brought back, it opens where it was left.
+    let left = window.frame
+    panel.model.close()
+    panel.orderFront()
+    #expect(window.frame == left)
+    panel.closeQuietly()
+}

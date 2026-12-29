@@ -191,7 +191,8 @@ struct AlertButtons: View {
         .background {
             // A button has one key, and the OK's is Return.
             if other == nil, let main {
-                Button(main.title, action: main.action).keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true)
+                Button(main.title, action: main.action).keyboardShortcut(.cancelAction)
+                    .opacity(0).focusable(false).allowsHitTesting(false).accessibilityHidden(true)
             }
         }
     }
@@ -215,14 +216,29 @@ private struct AlertButtonStyle: ButtonStyle {
     var ink: Color
     var fill: Color
 
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(Type.point).foregroundStyle(ink).lineLimit(1).fixedSize()
-            .padding(.horizontal, Space.item)
-            .frame(maxWidth: .infinity)
-            .frame(height: Look.alertButton)
-            .background(fill, in: Capsule())
-            .presses(configuration.isPressed)
+    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration, ink: ink, fill: fill) }
+
+    private struct Face: View {
+        var configuration: ButtonStyleConfiguration
+        var ink: Color
+        var fill: Color
+        @State private var hovered = false
+
+        var body: some View {
+            configuration.label
+                .font(Type.point).foregroundStyle(ink).lineLimit(1).fixedSize()
+                // Tight, so two buttons are the same width for as long as their words allow it.
+                .padding(.horizontal, Space.pair)
+                .frame(maxWidth: .infinity)
+                .frame(height: Look.alertButton)
+                // Under the pointer the fill takes a little of its words' colour: darker on white, lighter on dark.
+                .background(ink.opacity(hovered ? 0.1 : 0), in: Capsule())
+                .background(fill, in: Capsule())
+                .contentShape(.focusEffect, Capsule())
+                .presses(configuration.isPressed)
+                .onHover { hovered = $0 }
+                .moves(with: hovered, Motion.quick)
+        }
     }
 }
 

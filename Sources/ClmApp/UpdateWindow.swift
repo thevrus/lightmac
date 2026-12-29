@@ -56,8 +56,8 @@ struct UpdateView: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             switch model.stage {
-            case .checking, .quitting: ProgressView().progressViewStyle(.linear)
-            case .working(_, let fraction, _): ProgressView(value: fraction).progressViewStyle(.linear)
+            case .checking, .quitting: ProgressView().progressViewStyle(.linear).accessibilityLabel(title)
+            case .working(_, let fraction, _): ProgressView(value: fraction).progressViewStyle(.linear).accessibilityLabel(title)
             case .found(_, let notes, _) where !notes.isEmpty: UpdateNotes(text: notes)
             case .found, .ended: EmptyView()
             }
@@ -65,7 +65,7 @@ struct UpdateView: View {
         }
     }
 
-    private var title: String {
+    var title: String {
         switch model.stage {
         case .checking: L10n.t("Checking for updates…")
         case .ended(let title, _), .working(let title, _, _): title
@@ -75,7 +75,7 @@ struct UpdateView: View {
         }
     }
 
-    private var detail: String? {
+    var detail: String? {
         switch model.stage {
         case .checking, .found: model.version.map { L10n.t("You have version %@", $0) }
         case .ended(_, let detail): detail
@@ -163,18 +163,19 @@ final class UpdateWindow: NSObject, NSWindowDelegate {
 
     func orderFront(asked: Bool = true) {
         let window = window ?? makeWindow()
+        fit(window, isNew: self.window == nil)
         self.window = window
-        fit(window)
         guard asked else { return window.orderFrontRegardless() }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate()
     }
 
-    /// The stage's own height, the top edge staying where it is. A window on screen grows with what fades in, unless the
-    /// Mac asks for less motion; one that is not opens at its size.
-    private func fit(_ window: NSWindow) {
-        let size = NSHostingController(rootView: UpdateView(model: model)).sizeThatFits(in: CGSize(width: Look.updateWidth, height: 0))
-        guard window.isVisible else {
+    /// The stage's own height, the top edge staying where the person left it, unless the buttons would then stand below
+    /// the screen. A window on screen grows with what fades in, unless the Mac asks for less motion.
+    private func fit(_ window: NSWindow, isNew: Bool) {
+        let view = UpdateView(model: model)
+        let size = NSHostingController(rootView: view).sizeThatFits(in: CGSize(width: Look.updateWidth, height: 0))
+        guard !isNew else {
             window.setContentSize(size)
             window.center()
             return
@@ -182,6 +183,10 @@ final class UpdateWindow: NSObject, NSWindowDelegate {
         var frame = window.frame
         frame.origin.y += frame.height - size.height
         frame.size = size
+        if let screen = window.screen { frame.origin.y = max(frame.origin.y, screen.visibleFrame.minY) }
+        guard window.isVisible else { return window.setFrame(frame, display: false) }
+        // The window was read out when it opened; what it says now is not, by itself.
+        AccessibilityNotification.Announcement([view.title, view.detail].compactMap(\.self).joined(separator: "\n")).post()
         guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return window.setFrame(frame, display: true) }
         NSAnimationContext.runAnimationGroup { context in
             context.duration = Motion.window
