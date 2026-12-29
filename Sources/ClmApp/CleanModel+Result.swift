@@ -22,14 +22,13 @@ extension CleanModel {
         }
     }
 
-    /// Whether the toolbar offers Scan Again: only while the main button is something else (Clean, Undo, Deep Clean),
+    /// Whether the toolbar offers Scan Again: only while the main button is something else (Clean, Undo),
     /// and never while work runs.
     func scanInToolbar() -> Bool {
         if isBusy { return false }
         switch phase {
         case .found: return !(plan?.items.isEmpty ?? true)
         case .cleaned: return !trashEmptied
-        case .undone: return canRetryUndo
         default: return false
         }
     }

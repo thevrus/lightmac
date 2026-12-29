@@ -108,6 +108,7 @@ struct CleanView: View {
                 // The button is what a press touched: it never fades along with the page.
                 CleanButton().answersAtOnce(to: model.result)
                 if case .found = model.phase { MoreToRemove() }
+                if model.canRetryUndo { UndoAgain() }
                 // The caption under the button: quiet, centred, on the page; no pinned footer.
                 VStack(spacing: Space.line) { SafetyNote() }
             }
@@ -174,6 +175,17 @@ struct MoreToRemove: View {
             ) { app.open(.list(.review)) }
             .heroLinks()
         }
+    }
+}
+
+/// Under Scan again, quiet, when an undo left something behind: tries those again.
+struct UndoAgain: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        Button(L10n.t("Try Undo again")) { Task { await app.clean.undo() } }
+            .modifier(KeyMark(key: KeyboardShortcut("z", modifiers: .command)))
+            .heroLinks()
     }
 }
 
@@ -291,6 +303,7 @@ struct CleanStatus: View {
             case .undoing: Text(L10n.t("From the Trash to where it was."))
             case .undone(_, let result):
                 Text(L10n.t("%@ back in place", itemCount(result.restored.count)))
+                if !result.failed.isEmpty { Text(L10n.t("%@ couldn’t go back", itemCount(result.failed.count))) }
             }
         }
         .monospacedDigit()
@@ -433,11 +446,9 @@ struct CleanButton: View {
                 }
             }
         case .undone:
-            if model.canRetryUndo {
-                QuietButton(title: L10n.t("Undo"), undoKey: true) { await model.undo() }
-            } else {
-                CleanPrimaryButton(title: L10n.t("Scan again")) { await model.scan() }
-            }
+            // Always a way on: what could not go back may never go back (an app made a new copy in its place), so
+            // Undo again is the quiet link under this (`UndoAgain`), never the only button.
+            CleanPrimaryButton(title: L10n.t("Scan again")) { await model.scan() }
         }
     }
 }

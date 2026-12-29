@@ -1,6 +1,8 @@
 @testable import CleanExec
 @testable import CleanKit
+import AppKit
 import Foundation
+import SwiftUI
 import Testing
 import Uninstall
 @testable import ClmApp
@@ -699,6 +701,32 @@ private final class Picky: Remover, @unchecked Sendable {
     #expect(!clean.canRetryUndo)
     #expect(told == [["/h/c"]], "what came back the first time is not counted twice")
     if case .undone(_, let result) = clean.phase { #expect(Set(result.restored) == ["/h/a", "/h/c"]) } else { Issue.record("not undone") }
+}
+
+/// An item whose place an app took again can never go back: the page must still offer the next scan, not Undo alone.
+@MainActor @Test func aPartialUndoStillOffersAScan() async throws {
+    let app = await scanned([cleanItem("/h/a"), cleanItem("/h/b"), cleanItem("/h/c")], Picky())
+    await app.clean.clean()
+    await app.clean.undo()
+    #expect(app.clean.canRetryUndo)
+    let host = NSHostingView(rootView: CleanView().environment(app).frame(width: 900, height: 700))
+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 700), styleMask: .titled, backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.contentView = host
+    host.layoutSubtreeIfNeeded()
+    try await Task.sleep(for: .milliseconds(700))
+    if let out = ProcessInfo.processInfo.environment["CLM_SHOT_OUT"], let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) {
+        host.cacheDisplay(in: host.bounds, to: rep)
+        try rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: out))
+    }
+    // Return is the page's main button: it scans.
+    let key = try #require(
+        NSEvent.keyEvent(
+            with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber, context: nil,
+            characters: "\r", charactersIgnoringModifiers: "\r", isARepeat: false, keyCode: 36))
+    #expect(window.performKeyEquivalent(with: key))
+    for _ in 0..<100 where app.clean.result != .found { try await Task.sleep(for: .milliseconds(20)) }
+    #expect(app.clean.result == .found)
 }
 
 @MainActor @Test func whatAFreshLookNoLongerOffersSaysWhyItStayed() async {
