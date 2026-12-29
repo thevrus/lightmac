@@ -108,7 +108,7 @@ enum PaletteEntries {
             app.tools.askDesktop()
         }
         add("eject", "Eject All Disks") {
-            // The toast that says it is safe to unplug, or names the disk in use, is on the Tools page.
+            // The toast that says it is safe to unplug is on the Tools page.
             app.go(.toolkit)
             app.openMainWindow()
             app.tools.ejectDisks()

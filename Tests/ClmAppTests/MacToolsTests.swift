@@ -1,5 +1,6 @@
 // Internet Speed and Eject All Disks: what networkQuality's output becomes, and the words each tool leaves behind.
 
+import CleanKit
 import Foundation
 import Testing
 
@@ -28,7 +29,69 @@ import Testing
 @MainActor @Test func ejectSaysWhatHappened() {
     #expect(QuickTools.ejectWords(EjectResult(ejected: 0)) == "No disks to eject")
     #expect(QuickTools.ejectWords(EjectResult(ejected: 2)).hasPrefix("Ejected 2 disks"))
-    #expect(QuickTools.ejectWords(EjectResult(ejected: 0, busy: "Backup")).contains("“Backup” is in use"))
+    #expect(QuickTools.ejectWords(EjectResult(ejected: 0, busy: BusyDisk(name: "Backup", mount: "/Volumes/Backup"))).contains("“Backup”"))
+}
+
+/// Ejects only once `app` has quit, as a real disk would.
+@MainActor private func toolsWithBusyDisk(
+    _ holders: [DiskHolder], quits: Bool = true, asked: Locked<[String]>
+) -> QuickTools {
+    let open = Locked(Set(holders.compactMap(\.app)))
+    var quitter = AppQuitter.fake()
+    quitter.canQuit = { app in open.update { $0.contains(app) } }
+    quitter.quit = { app in
+        asked.update { $0.append(app) }
+        if quits { open.update { _ = $0.remove(app) } }
+        return true
+    }
+    var mac = MacTools.inMemory()
+    mac.ejectDisks = {
+        open.update { $0.isEmpty } && !holders.contains { $0.app == nil }
+            ? EjectResult(ejected: 1)
+            : EjectResult(ejected: 0, busy: BusyDisk(name: "Backup", mount: "/Volumes/Backup", holders: holders))
+    }
+    return QuickTools(desktop: .inMemory(), mac: mac, quitter: quitter, patience: .milliseconds(50))
+}
+
+private let photos = DiskHolder(
+    name: "Photos", app: "/System/Applications/Photos.app", paths: ["/Volumes/Backup/Library/a.db", "/Volumes/Backup/Library/b.db"])
+
+@MainActor @Test func aBusyDiskNamesItsAppAndQuitsOnlyAfterYes() async throws {
+    let asked = Locked<[String]>([])
+    let tools = toolsWithBusyDisk([photos], asked: asked)
+    tools.ejectDisks()
+    while tools.ejecting { await Task.yield() }
+    let question = try #require(tools.question)
+    #expect(question.title == "“Backup” is in use")
+    #expect(question.rows.map(\.name) == ["Photos"])
+    #expect(question.rows.map(\.note) == ["Using Library/a.db and 1 more"])
+    #expect(question.button == "Quit and Eject")
+    #expect(asked.update { $0 } == [], "nothing quits before the yes")
+
+    question.answer([])
+    while tools.ejecting { await Task.yield() }
+    #expect(asked.update { $0 } == ["/System/Applications/Photos.app"])
+    #expect(tools.notice?.text == "Ejected 1 disk. It is safe to unplug.")
+}
+
+@MainActor @Test func anAppThatStaysOpenKeepsItsDisk() async throws {
+    let tools = toolsWithBusyDisk([photos], quits: false, asked: Locked([]))
+    tools.ejectDisks()
+    while tools.ejecting { await Task.yield() }
+    try #require(tools.question).answer([])
+    while tools.ejecting { await Task.yield() }
+    #expect(tools.notice?.text == "Photos is still open, so “Backup” was not ejected.")
+}
+
+@MainActor @Test func aToolInTerminalIsNamedAndNothingIsOfferedToQuit() async throws {
+    let shell = DiskHolder(name: "zsh", app: nil, inside: "Terminal", paths: ["/Volumes/Backup"])
+    let tools = toolsWithBusyDisk([photos, shell], asked: Locked([]))
+    tools.ejectDisks()
+    while tools.ejecting { await Task.yield() }
+    let question = try #require(tools.question)
+    #expect(question.button == nil)
+    #expect(question.rows.last?.name == "zsh running in Terminal")
+    #expect(question.rows.last?.note == "Using Backup")
 }
 
 @MainActor @Test func aSpeedTestKeepsItsFiguresAndToastsTheVerdict() async {

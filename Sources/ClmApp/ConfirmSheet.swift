@@ -34,6 +34,8 @@ struct ListedQuestion: Identifiable {
         var owner: Owner?
         /// Its note must be seen before a yes: its app starts open.
         var caution = false
+        /// Shown instead of the path, for a row that is an app and not a file.
+        var name: String?
     }
 
     /// The rows by app, in the order the apps are first named. Empty, so the list stays flat, for one app alone, for rows
@@ -188,7 +190,7 @@ struct ConfirmSheet: View {
     }
 
     private func file(_ row: ListedQuestion.Row) -> some View {
-        FileRow(name: Paths.tilde(row.path), note: row.note, size: row.size, path: row.path)
+        FileRow(name: row.name ?? Paths.tilde(row.path), note: row.note, size: row.size, path: row.path)
     }
 }
 

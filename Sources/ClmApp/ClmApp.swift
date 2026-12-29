@@ -421,7 +421,7 @@ final class AppModel {
         brewTools = BrewToolsModel(tools: services.brewTools)
         ask = AskModel(services: services, removals: removals, settings: settings)
         ignore = IgnoreModel(store: services.ignore)
-        tools = QuickTools(desktop: services.system.desktop(), mac: services.system.mac())
+        tools = QuickTools(desktop: services.system.desktop(), mac: services.system.mac(), quitter: services.quitter)
         backgroundWork = services.system.backgroundWork
         welcomesNewPeople = services.system.backgroundWork
         let background = services.system.backgroundWork

@@ -1,4 +1,5 @@
 import AppKit
+import CleanKit
 import SwiftUI
 
 // Small tools that sit outside the main path: in the Tools menu and the menu bar panel. None removes a file.
@@ -57,10 +58,15 @@ final class QuickTools {
     var notice: SuccessNotice?
     private let desktop: DesktopIcons
     private let mac: MacTools
+    private let quitter: AppQuitter
+    /// How long an app gets to quit: it may be asking about unsaved work.
+    private let patience: Duration
 
-    init(desktop: DesktopIcons, mac: MacTools = .inMemory()) {
+    init(desktop: DesktopIcons, mac: MacTools = .inMemory(), quitter: AppQuitter = .fake(), patience: Duration = .seconds(30)) {
         self.desktop = desktop
         self.mac = mac
+        self.quitter = quitter
+        self.patience = patience
         desktopHidden = desktop.read()
     }
 
@@ -73,14 +79,77 @@ final class QuickTools {
         Task {
             let result = await mac.ejectDisks()
             ejecting = false
+            tell(result)
+        }
+    }
+
+    /// A toast, or the question when it is known what holds the disk.
+    private func tell(_ result: EjectResult) {
+        if let busy = result.busy, !busy.holders.isEmpty {
+            question = inUse(busy, ejected: result.ejected)
+        } else {
             notice = SuccessNotice(text: Self.ejectWords(result))
         }
     }
 
+    /// Names what holds the disk. Offers to quit it only when that can work: every holder is an app that may be asked.
+    /// A tool in a Terminal window, or a copy Finder is making, is the person's to end.
+    private func inUse(_ disk: BusyDisk, ejected: Int) -> ListedQuestion {
+        let apps = disk.holders.compactMap(\.app).filter { quitter.canQuit($0) }
+        let canQuitAll = apps.count == disk.holders.count
+        return ListedQuestion(
+            title: ejected > 0
+                ? L10n.t("Ejected %lld. “%@” is in use.", ejected, disk.name) : L10n.t("“%@” is in use", disk.name),
+            message: canQuitAll
+                ? L10n.t("Quit what is using it, then eject. An app can ask you to save first.")
+                : L10n.t("Close what is using it, then eject again."),
+            rows: disk.holders.map { Self.row($0, on: disk) },
+            button: canQuitAll ? L10n.t("Quit and Eject") : nil
+        ) { [weak self] in self?.quitAndEject(apps, disk: disk) }
+    }
+
+    static func row(_ holder: DiskHolder, on disk: BusyDisk) -> ListedQuestion.Row {
+        let first = holder.paths.first ?? disk.mount
+        let rest = first.dropFirst(disk.mount.count).drop { $0 == "/" }
+        let place = rest.isEmpty ? disk.name : String(rest)
+        return ListedQuestion.Row(
+            path: holder.app ?? first,
+            note: holder.paths.count > 1
+                ? L10n.t("Using %@ and %lld more", place, holder.paths.count - 1) : L10n.t("Using %@", place),
+            name: holder.inside.map { L10n.t("%@ running in %@", holder.name, $0) } ?? holder.name)
+    }
+
+    /// Answered yes: asks only the apps the question named to quit, as ⌘Q does, waits for them, then ejects. An app
+    /// that stays open (its save question was cancelled) keeps its disk, and nothing is forced.
+    private func quitAndEject(_ apps: [String], disk: BusyDisk) {
+        guard !ejecting else { return }
+        ejecting = true
+        Task {
+            defer { ejecting = false }
+            for app in apps { _ = quitter.quit(app) }
+            let clock = ContinuousClock()
+            let deadline = clock.now.advanced(by: patience)
+            while apps.contains(where: { quitter.canQuit($0) }), clock.now < deadline { try? await Task.sleep(for: .milliseconds(200)) }
+            if let open = apps.first(where: { quitter.canQuit($0) }) {
+                let name = disk.holders.first { $0.app == open }?.name ?? ""
+                notice = SuccessNotice(text: L10n.t("%@ is still open, so “%@” was not ejected.", name, disk.name))
+                return
+            }
+            var result = await mac.ejectDisks()
+            // macOS can take a moment to let go after an app quits.
+            for _ in 0..<2 where result.busy?.mount == disk.mount {
+                try? await Task.sleep(for: .seconds(1))
+                let again = await mac.ejectDisks()
+                result = EjectResult(ejected: result.ejected + again.ejected, busy: again.busy)
+            }
+            tell(result)
+        }
+    }
+
     static func ejectWords(_ result: EjectResult) -> String {
-        if let busy = result.busy {
+        if let busy = result.busy?.name {
             return result.ejected == 0
-                ? L10n.t("“%@” is in use. Close what is open on it and try again.", busy)
+                ? L10n.t("macOS may still be using “%@”. Wait a moment, then try again.", busy)
                 : L10n.t("Ejected %lld. “%@” is in use.", result.ejected, busy)
         }
         switch result.ejected {

@@ -1,4 +1,5 @@
 import AppKit
+import CleanKit
 import SwiftUI
 
 // Two Mac tools on the Tools page, beside Keep Screen On and Clean Screen: Eject All Disks and Internet Speed. Neither
@@ -7,7 +8,14 @@ import SwiftUI
 /// How many disks Eject All Disks let go of, and the first one that would not (it is in use).
 struct EjectResult: Equatable {
     var ejected: Int
-    var busy: String?
+    var busy: BusyDisk?
+}
+
+/// A disk that would not eject, and what holds it. No holders: nothing LightMac may look at (macOS itself, mostly).
+struct BusyDisk: Equatable {
+    var name: String
+    var mount: String
+    var holders: [DiskHolder] = []
 }
 
 /// What `networkQuality` measured: bits per second each way, and responsiveness in round trips per minute.
@@ -75,8 +83,12 @@ struct MacTools {
                         // A second volume of a drive already ejected went with it: not busy, just gone.
                         let mounted = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: nil) ?? []
                         guard mounted.contains(where: { $0.standardizedFileURL == url.standardizedFileURL }) else { continue }
-                        // In use: a file is open on it or a copy is running. It stays, and the toast names it.
-                        if result.busy == nil { result.busy = values.volumeName ?? url.lastPathComponent }
+                        // In use: a file is open on it or a copy is running. It stays, and the question names what holds it.
+                        if result.busy == nil {
+                            result.busy = BusyDisk(
+                                name: values.volumeName ?? url.lastPathComponent, mount: url.path,
+                                holders: DiskHolders.read(on: url.path) ?? [])
+                        }
                     }
                 }
                 return result

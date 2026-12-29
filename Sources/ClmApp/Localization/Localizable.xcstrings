@@ -28291,36 +28291,308 @@
         }
       }
     },
-    "“%@” is in use. Close what is open on it and try again.": {
+    "%@ is still open, so “%@” was not ejected.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„%@“ ist in Gebrauch. Schließe, was darauf offen ist, und versuche es erneut."
+            "value": "%@ ist noch geöffnet, daher wurde „%@“ nicht ausgeworfen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” is in use. Close what is open on it and try again."
+            "value": "%@ is still open, so “%@” was not ejected."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» está en uso. Cierra lo que tenga abierto e inténtalo de nuevo."
+            "value": "%@ sigue abierta, así que «%@» no se expulsó."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« %@ » est utilisé. Ferme ce qui est ouvert dessus et réessaie."
+            "value": "%@ est encore ouverte, « %@ » n’a donc pas été éjecté."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%@」は使用中です。開いているものを閉じてもう一度お試しください。"
+            "value": "%@がまだ開いているため、「%@」は取り出されませんでした。"
+          }
+        }
+      }
+    },
+    "Close what is using it, then eject again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe, was darauf zugreift, und wirf dann erneut aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close what is using it, then eject again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra lo que lo está usando y vuelve a expulsarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferme ce qui l’utilise, puis éjecte à nouveau."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用しているものを閉じてから、もう一度取り出してください。"
+          }
+        }
+      }
+    },
+    "Quit and Eject": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden und auswerfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit and Eject"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salir y expulsar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter et éjecter"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了して取り出す"
+          }
+        }
+      }
+    },
+    "Quit what is using it, then eject. An app can ask you to save first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beende, was darauf zugreift, und wirf dann aus. Eine App kann dich vorher zum Sichern auffordern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit what is using it, then eject. An app can ask you to save first."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cierra lo que lo está usando y expúlsalo. Una app puede pedirte guardar antes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitte ce qui l’utilise, puis éjecte. Une app peut te demander d’enregistrer avant."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用中のアプリを終了してから取り出します。先に保存の確認が表示されることがあります。"
+          }
+        }
+      }
+    },
+    "Using %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwendet %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を使用中"
+          }
+        }
+      }
+    },
+    "Using %@ and %lld more": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwendet %@ und %lld weitere"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using %@ and %lld more"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa %@ y %lld más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise %@ et %lld de plus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@とほか%lld件を使用中"
+          }
+        }
+      }
+    },
+    "macOS may still be using “%@”. Wait a moment, then try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS verwendet „%@“ möglicherweise noch. Warte einen Moment und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS may still be using “%@”. Wait a moment, then try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede que macOS siga usando «%@». Espera un momento e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS utilise peut-être encore « %@ ». Patiente un instant, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSが「%@」をまだ使用している可能性があります。少し待ってからもう一度お試しください。"
+          }
+        }
+      }
+    },
+    "“%@” is in use": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist in Gebrauch"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is in use"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» está en uso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est utilisé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」は使用中です"
+          }
+        }
+      }
+    },
+    "%@ running in %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, läuft in %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ running in %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, en ejecución en %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, en cours dans %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@で実行中の%1$@"
           }
         }
       }
