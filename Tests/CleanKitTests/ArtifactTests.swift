@@ -73,6 +73,8 @@ struct FakeGit: Sendable {
             let args = Array(argv.dropFirst(5))
             switch args[0] {
             case "status": return CommandResult(status: 0, output: me.status)
+            // `GitTrust`: the folder is the repository's top, and it has no setting of its own.
+            case "rev-parse", "config": return CommandResult(status: 0, output: "")
             case "ls-files":
                 let specs = args.filter { $0.hasPrefix(":(") }.compactMap { s in
                     s.firstIndex(of: ")").map { String(s[s.index(after: $0)...]) }

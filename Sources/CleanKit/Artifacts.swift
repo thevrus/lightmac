@@ -984,12 +984,19 @@ struct ArtifactMatcher: Sendable {
 struct Git: Sendable {
     /// Runs `git` with `--no-optional-locks` added: a `git status` may otherwise rewrite `.git/index`, and that write
     /// would look like the user working in the project, so the next check would hold the folder. Other commands pass as given.
+    /// `git status` is not run at all in a repository that could make it start a program (`GitTrust`): git "could not say".
     let runner: CommandRunner
     var timeout: TimeInterval = 15
 
     init(runner: CommandRunner, timeout: TimeInterval = 15) {
         self.runner = CommandRunner { argv, timeout in
-            runner.run(argv.first == "git" ? ["git", "--no-optional-locks"] + argv.dropFirst() : argv, timeout)
+            guard argv.first == "git" else { return runner.run(argv, timeout) }
+            let ask: ([String]) -> CommandResult? = { runner.run(["git", "--no-optional-locks"] + $0, timeout) }
+            let args = Array(argv.dropFirst())
+            if GitTrust.readsFiles(args) {
+                guard let repo = GitTrust.folder(args), GitTrust.runsNothing(repo, ask: ask) else { return nil }
+            }
+            return ask(args)
         }
         self.timeout = timeout
     }

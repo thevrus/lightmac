@@ -96,7 +96,7 @@ extension Providers {
     }
 
     /// The checkout a record names, in its `gitdir` file: a full path, or one from the record's own folder.
-    private static func checkout(of record: String) -> String? {
+    static func checkout(of record: String) -> String? {
         guard let text = try? String(contentsOfFile: record + "/gitdir", encoding: .utf8) else { return nil }
         let dot = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard dot.hasSuffix("/.git") else { return nil }

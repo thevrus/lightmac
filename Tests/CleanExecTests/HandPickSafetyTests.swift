@@ -171,6 +171,99 @@ import Testing
         #expect(plan.items.isEmpty && f.reason(plan, app)?.hasPrefix("a project with unsaved changes") == true, "\(plan.refused)")
     }
 
+    /// The verdict on the project, and what the remover says of it.
+    func judged(_ f: Fixture, _ app: String) -> (UnsavedWork.Verdict, String?) {
+        let plan = remover(f).plan([handPick(app)], maxTier: .idle, picked: [app])
+        return (UnsavedWork.check(app, home: f.home, runner: .live), plan.items.isEmpty ? f.reason(plan, app) : nil)
+    }
+
+    @Test func aCommitOnNoBranchIsUnsavedWork() throws {
+        guard Self.hasGit else { return }
+        let f = Fixture()
+        let app = try project(f)
+        #expect(Self.git(app, "checkout", "-q", "--detach") == 0)
+        #expect(judged(f, app).0 == .none, "on no branch, but the remote has the commit")
+        f.file("Projects/work/app/late.swift", "late")
+        #expect(Self.git(app, "add", "-A") == 0 && Self.git(app, "commit", "-q", "-m", "late") == 0)
+        #expect(judged(f, app).1?.hasPrefix("a project with unsaved changes") == true)
+        // Only a tag holds it now.
+        #expect(Self.git(app, "tag", "keep") == 0 && Self.git(app, "checkout", "-q", "-") == 0)
+        #expect(judged(f, app).1?.hasPrefix("a project with unsaved changes") == true)
+        try f.fm.removeItem(atPath: app + "/.git/logs")
+        #expect(judged(f, app).0 == .unknown("git could not say"), "no log to say where the tag came from")
+    }
+
+    @Test func aTagThatCameWithACloneIsNotUnsavedWork() throws {
+        guard Self.hasGit else { return }
+        let f = Fixture()
+        let app = try project(f)
+        // An old release on the remote: a tag whose commit is on no branch there.
+        f.file("Projects/work/app/old.swift", "old")
+        #expect(Self.git(app, "checkout", "-q", "--detach") == 0 && Self.git(app, "add", "-A") == 0)
+        #expect(Self.git(app, "commit", "-q", "-m", "release") == 0 && Self.git(app, "tag", "v1") == 0)
+        #expect(Self.git(app, "push", "-q", "origin", "v1") == 0)
+        let clone = f.home + "/Projects/clone"
+        #expect(Self.git(f.root, "clone", "-q", "-b", "main", f.root + "/remote.git", clone) == 0)
+        #expect(judged(f, clone).0 == .none)
+        #expect(Self.git(clone, "checkout", "-q", "v1") == 0)
+        #expect(judged(f, clone).0 == .none, "looking at the release makes nothing new")
+        // Nor does a worktree made from it, whose log starts with a line that says nothing.
+        let release = f.home + "/Projects/release"
+        #expect(Self.git(clone, "worktree", "add", "-q", "--detach", release, "v1") == 0)
+        #expect(judged(f, release).0 == .none)
+        // A log line with no commits in it is passed over.
+        f.file("Projects/clone/.git/logs/HEAD", "\t\n")
+        #expect(judged(f, release).0 == .none)
+    }
+
+    @Test func aFileGitWasToldNotToLookAtKeepsTheProject() throws {
+        guard Self.hasGit else { return }
+        let f = Fixture()
+        let app = try project(f)
+        for (mark, unmark) in [("--assume-unchanged", "--no-assume-unchanged"), ("--skip-worktree", "--no-skip-worktree")] {
+            #expect(Self.git(app, "update-index", mark, "src/main.swift") == 0)
+            f.file("Projects/work/app/src/main.swift", "an edit git does not report")
+            for path in [app, app + "/src"] {
+                #expect(judged(f, path).1?.contains("git was told not to look at some files in app") == true, "\(mark) \(path)")
+            }
+            f.file("Projects/work/app/src/main.swift", "print(1)")
+            #expect(Self.git(app, "update-index", unmark, "src/main.swift") == 0)
+        }
+        // A sparse checkout: the marked file is not on disk, so no edit can hide in it.
+        #expect(Self.git(app, "update-index", "--skip-worktree", "src/main.swift") == 0)
+        try f.fm.removeItem(atPath: app + "/src/main.swift")
+        #expect(judged(f, app).0 == .none)
+    }
+
+    @Test func aProjectAnotherCheckoutNeedsStays() throws {
+        guard Self.hasGit else { return }
+        let f = Fixture()
+        let app = try project(f)
+        let other = f.home + "/Projects/other"
+        #expect(Self.git(app, "worktree", "add", "-q", "--detach", other) == 0)
+        #expect(judged(f, app).1?.contains("the checkout other outside it needs its git history") == true)
+        #expect(judged(f, other).0 == .none, "the checkout itself may go")
+        #expect(judged(f, f.home + "/Projects").0 == .none, "both go together")
+        // Its folder is gone: only a lock (a drive that is not connected) still speaks for it.
+        #expect(Self.git(app, "worktree", "lock", other) == 0)
+        try f.fm.removeItem(atPath: other)
+        #expect(judged(f, app).1 != nil)
+        #expect(Self.git(app, "worktree", "unlock", "other") == 0)
+        #expect(judged(f, app).0 == .none)
+    }
+
+    @Test func aProjectWithItsOwnFilterStaysAndTheFilterNeverRuns() throws {
+        guard Self.hasGit else { return }
+        let f = Fixture()
+        let app = try project(f)
+        let ran = f.root + "/ran"
+        #expect(Self.git(app, "config", "filter.x.clean", "touch '\(ran)'; cat") == 0)
+        f.file("Projects/work/app/.git/info/attributes", "* filter=x")
+        f.file("Projects/work/app/src/main.swift", "print(3)")
+        #expect(judged(f, app).1?.hasPrefix("could not check it") == true)
+        #expect(!f.fm.fileExists(atPath: ran))
+    }
+
     @Test func aLookThatCannotFinishKeepsTheFolder() throws {
         let f = Fixture()
         let top = f.home + "/Library/Caches/tree"

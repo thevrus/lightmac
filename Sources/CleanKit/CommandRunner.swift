@@ -51,7 +51,14 @@ enum LiveCommand {
         env["GIT_OPTIONAL_LOCKS"] = "0"  // reading git state must not write to the repository
         env["GIT_TERMINAL_PROMPT"] = "0"
         env["LC_ALL"] = "C"
-        if let name = argv.first, (name as NSString).lastPathComponent == "brew" {
+        let tool = argv.first.map { ($0 as NSString).lastPathComponent }
+        if tool == "git" {
+            // A partial clone would fetch what it lacks: no network, and no program its settings name for that. Git before
+            // 2.45 does not know the first one; allowing no protocol stops it there. Not for brew, whose own git fetches.
+            env["GIT_NO_LAZY_FETCH"] = "1"
+            env["GIT_ALLOW_PROTOCOL"] = "none"
+        }
+        if tool == "brew" {
             env["HOMEBREW_NO_ANALYTICS"] = "1"
             if env["HOMEBREW_NO_AUTO_UPDATE"] == nil { env["HOMEBREW_NO_AUTO_UPDATE"] = "1" }
         }

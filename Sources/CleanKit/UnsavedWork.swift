@@ -1,7 +1,8 @@
 import Foundation
 
 /// Whether a folder holds a project with work that exists only on this Mac: changes git has not saved in a commit,
-/// commits no remote has, or a stash. It asks git the same way the build-folder rules do (`Git`). The remover's guard
+/// commits no remote has (on a branch, on no branch, or under a tag made here), or a stash. A project whose files git was
+/// told not to look at, or whose history another checkout outside the folder needs, is `unknown`: it stays too. It asks git the same way the build-folder rules do (`Git`). The remover's guard
 /// asks it for a folder picked by hand (`RemovalGuard.handPickRefusal`).
 ///
 /// Bounded so it cannot hang on a huge tree: it looks at any depth but lists at most `budget` folders, checks at most
@@ -41,6 +42,8 @@ public enum UnsavedWork {
             let rel = String(real.dropFirst(repo.count + 1))
             guard let n = git.dirtyFiles(repo, in: rel) else { return .unknown("git could not say") }
             if n > 0 { return .unsaved(project: repo) }
+            guard let hidden = git.filesNotLookedAt(repo, in: rel) else { return .unknown("git could not say") }
+            if hidden { return .unknown(notLookedAt(repo)) }
         }
         guard isDir else { return .none }
         // Projects at or inside it, at any depth.
@@ -64,10 +67,39 @@ public enum UnsavedWork {
             if dirty > 0 { return .unsaved(project: repo) }
             guard let ahead = git.unsentCommits(repo) else { return .unknown("git could not say") }
             if ahead > 0 { return .unsaved(project: repo) }
+            guard let loose = git.commitsOnlyCheckedOut(repo), let tagged = git.taggedOnlyHere(repo) else {
+                return .unknown("git could not say")
+            }
+            if loose > 0 || tagged { return .unsaved(project: repo) }
             guard let stash = git.hasStash(repo) else { return .unknown("git could not say") }
             if stash { return .unsaved(project: repo) }
+            guard let hidden = git.filesNotLookedAt(repo) else { return .unknown("git could not say") }
+            if hidden { return .unknown(notLookedAt(repo)) }
+            guard let others = checkouts(of: repo, outside: real) else { return .unknown("a folder inside could not be read") }
+            if let other = others.first {
+                return .unknown("the checkout \((other as NSString).lastPathComponent) outside it needs its git history")
+            }
         }
         return .none
+    }
+
+    private static func notLookedAt(_ repo: String) -> String {
+        "git was told not to look at some files in \((repo as NSString).lastPathComponent)"
+    }
+
+    /// Worktrees of `repo` outside `folder`: their history is in `repo`'s `.git`, so they stop working without it. One
+    /// that is locked counts even when its folder is not there (a drive not connected). nil when they cannot be listed.
+    static func checkouts(of repo: String, outside folder: String) -> [String]? {
+        let records = repo + "/.git/worktrees"
+        // A worktree or submodule has a `.git` file, and its history is somewhere else.
+        guard Paths.isDir(repo + "/.git"), Paths.exists(records) else { return [] }
+        guard let entries = Dir.read(records) else { return nil }
+        let pick = Paths.fold(Paths.resolved(folder))
+        return entries.filter(\.isDir).compactMap { e in
+            let record = records + "/" + e.name
+            guard let root = Providers.checkout(of: record), !Paths.isInside(Paths.fold(root), pick) else { return nil }
+            return Paths.exists(root + "/.git") || Paths.exists(record + "/locked") ? root : nil
+        }.sorted()
     }
 
     /// The nearest folder above `path` that holds `.git`, inside one of `homes` (the home folder as written and as the
@@ -103,6 +135,60 @@ extension Git {
             r.status == 0
         else { return nil }
         return Int(r.output.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// Commits checked out here that no branch, remote or tag has: work done on a "detached HEAD". `--all` with every
+    /// reference left out is HEAD alone, and unlike `HEAD` it is no error in a repository with no commit yet.
+    func commitsOnlyCheckedOut(_ repo: String) -> Int? {
+        let args = ["rev-list", "--count", "--single-worktree", "--exclude=refs/*", "--all", "--not", "--branches", "--remotes", "--tags"]
+        guard let r = run(repo, args), r.status == 0 else { return nil }
+        return Int(r.output.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// Whether only a tag holds a commit made on this Mac. A clone brings tags whose commits are on no remote branch (an
+    /// old release), and git does not say where a tag came from, but its log of HEAD does: it names what was committed
+    /// here. nil when there are such commits and no log.
+    func taggedOnlyHere(_ repo: String) -> Bool? {
+        guard let r = run(repo, ["rev-list", "--tags", "--not", "--branches", "--remotes"]), r.status == 0 else { return nil }
+        let commits = Set(r.output.split(separator: "\n"))
+        guard !commits.isEmpty else { return false }
+        guard let dir = Dependencies.gitDir(repo) else { return nil }
+        var common = dir
+        if let text = try? String(contentsOfFile: dir + "/commondir", encoding: .utf8) {
+            let named = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            common = named.hasPrefix("/") ? named : dir + "/" + named
+        }
+        let worktrees = (Dir.read(common + "/worktrees") ?? []).map { common + "/worktrees/" + $0.name }
+        let logs = Set([dir, common] + worktrees).compactMap { FileManager.default.contents(atPath: $0 + "/logs/HEAD") }
+        guard !logs.isEmpty else { return nil }
+        return logs.contains { log in
+            String(decoding: log, as: UTF8.self).split(separator: "\n").contains { line in
+                // "<old> <new> <name> <mail> <time> <zone>\t<what happened>"
+                let halves = line.split(separator: "\t", maxSplits: 1)
+                guard let ids = halves.first?.split(separator: " ", maxSplits: 2), ids.count > 1, commits.contains(ids[1]) else {
+                    return false
+                }
+                // A new worktree starts its log at the commit it was made from, with no old commit and no words.
+                if halves.count == 1, ids[0].allSatisfy({ $0 == "0" }) { return false }
+                return Self.madeACommit(halves.count > 1 ? halves[1] : "")
+            }
+        }
+    }
+
+    /// Whether a line of git's log of HEAD made a commit, not moved to one that was there. Unknown wording counts as made.
+    static func madeACommit(_ what: Substring) -> Bool {
+        if what.hasPrefix("commit") { return true }
+        return !["clone:", "checkout:", "reset:", "rebase (start):", "rebase (finish):"].contains(where: what.hasPrefix)
+            && !what.hasSuffix(": Fast-forward")
+    }
+
+    /// Whether files on disk (at or below `rel`) are marked "assume unchanged" or "skip worktree": git says nothing of
+    /// edits to them. A sparse checkout marks the files it left out the same way, but those are not on disk.
+    func filesNotLookedAt(_ repo: String, in rel: String? = nil) -> Bool? {
+        guard let r = run(repo, ["ls-files", "-v", "-z"] + (rel.map { ["--", Self.pathspec($0)] } ?? [])), r.status == 0 else { return nil }
+        return r.output.split(separator: "\0").contains {
+            ($0.first == "S" || $0.first?.isLowercase == true) && Paths.exists(repo + "/" + $0.dropFirst(2))
+        }
     }
 
     func hasStash(_ repo: String) -> Bool? {

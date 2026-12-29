@@ -26,5 +26,8 @@ import Testing
         #expect(hooked["GIT_DIR"] == nil && hooked["GIT_WORK_TREE"] == nil && hooked["HOME"] == "/h")
         #expect(env["HOMEBREW_NO_ANALYTICS"] == nil)
         #expect(env["GIT_OPTIONAL_LOCKS"] == "0")
+        #expect(env["GIT_NO_LAZY_FETCH"] == "1" && env["GIT_ALLOW_PROTOCOL"] == "none")
+        let brew = LiveCommand.environment(for: ["brew", "update"], base: [:])
+        #expect(brew["GIT_NO_LAZY_FETCH"] == nil && brew["GIT_ALLOW_PROTOCOL"] == nil, "brew's git may fetch")
     }
 }
