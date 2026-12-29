@@ -117,12 +117,11 @@ enum UpdateFeed {
         private var updater: SPUUpdater!
         @Published private(set) var started = false
         private var watch: NSKeyValueObservation?
-        private let panel = UpdatePanel()
+        private let panel = UpdateWindow()
         private var pending: ((SPUUserUpdateChoice) -> Void)?
         private var afterInstall: ((SPUUserUpdateChoice) -> Void)?
         private var wantsInstall = false
         private var downloadCancel: (() -> Void)?
-        private var checking: NSWindow?
         private var checkingCancel: (() -> Void)?
         private var expected: UInt64 = 0
         private var received: UInt64 = 0
@@ -132,8 +131,7 @@ enum UpdateFeed {
             lastCheck = UserDefaults.standard.object(forKey: UpdateFeed.lastCheckKey) as? Date
             updater = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: self, delegate: self)
             panel.onInstall = { [weak self] in self?.installClicked() }
-            panel.onCancel = { [weak self] in self?.cancelDownload() }
-            panel.onUserClose = { [weak self] in self?.userClosed() }
+            panel.onClose = { [weak self] in self?.userClosed() }
         }
 
         /// Sparkle keeps the delegate weakly. The app holds this object for the whole run.
@@ -204,10 +202,10 @@ enum UpdateFeed {
         /// No valid update. Up to date only when on the latest version (or newer): too old or too new an OS
         /// is not up to date, it is stuck.
         func updaterDidNotFindUpdate(_ updater: SPUUpdater, error: Error) {
-            let reason = ((error as NSError).userInfo[SPUNoUpdateFoundReasonKey] as? NSNumber)?.intValue
+            let upToDate = Self.isUpToDate(error)
             Task { @MainActor in
                 self.readyVersion = nil
-                self.foundNothing = reason == 1 || reason == 2
+                self.foundNothing = upToDate
             }
         }
 
@@ -235,22 +233,23 @@ enum UpdateFeed {
 
         func showUserInitiatedUpdateCheck(cancellation: @escaping () -> Void) {
             checkingCancel = cancellation
-            let window = checking ?? makeCheckingWindow()
-            checking = window
-            window.center()
-            window.makeKeyAndOrderFront(nil)
+            panel.show(.checking)
         }
 
         func showUpdateFound(with appcastItem: SUAppcastItem, state: SPUUserUpdateState, reply: @escaping (SPUUserUpdateChoice) -> Void) {
-            closeChecking()
+            checkingCancel = nil
             wantsInstall = false
             downloadCancel = nil
             pending = reply
             afterInstall = nil
             expected = 0
             received = 0
-            let notes = notes(from: appcastItem.itemDescription)
-            panel.showChoice(version: appcastItem.displayVersionString, notes: notes, canInstall: !appcastItem.isInformationOnlyUpdate)
+            let notes = UpdateFeed.plainNotes(appcastItem.itemDescription ?? "")
+            panel.show(
+                .found(
+                    version: appcastItem.displayVersionString,
+                    notes: notes.isEmpty ? L10n.t("No release notes for this version.") : notes,
+                    canInstall: !appcastItem.isInformationOnlyUpdate))
         }
 
         /// Required by `SPUUserDriver`. Sparkle 2.10.1 only calls these after it has already downloaded
@@ -260,43 +259,54 @@ enum UpdateFeed {
 
         func showUpdateReleaseNotesFailedToDownloadWithError(_ error: Error) {}
 
+        /// Not found is good news only on the newest version; a Mac too old or too new for the update hears why.
         func showUpdateNotFoundWithError(_ error: Error) async {
-            closeChecking()
-            tell(error.localizedDescription)
+            checkingCancel = nil
+            if Self.isUpToDate(error) {
+                let version = panel.model.version.map { L10n.t("You have version %@", $0) }
+                await panel.showEnd(title: L10n.t("LightMac is up to date"), detail: version ?? "")
+            } else {
+                await panel.showEnd(title: L10n.t("No update for this Mac"), detail: error.localizedDescription)
+            }
         }
 
         func showUpdaterError(_ error: Error) async {
-            closeChecking()
-            panel.closeQuietly()
-            tell(error.localizedDescription)
+            let title = checkingCancel == nil ? L10n.t("The update did not finish") : L10n.t("Could not check for updates")
+            checkingCancel = nil
+            await panel.showEnd(title: title, detail: error.localizedDescription)
+        }
+
+        /// On the latest version, or on a newer one than the feed has.
+        private nonisolated static func isUpToDate(_ error: Error) -> Bool {
+            let reason = ((error as NSError).userInfo[SPUNoUpdateFoundReasonKey] as? NSNumber)?.intValue
+            return reason == 1 || reason == 2
         }
 
         func showDownloadInitiated(cancellation: @escaping () -> Void) {
             downloadCancel = cancellation
             expected = 0
             received = 0
-            panel.showProgress(status: "Downloading the update…", cancellable: true)
+            panel.show(.working(title: L10n.t("Downloading the update…"), fraction: nil, canCancel: true))
         }
 
         func showDownloadDidReceiveExpectedContentLength(_ expectedContentLength: UInt64) {
             expected = expectedContentLength
             received = 0
-            panel.setFraction(0, indeterminate: expectedContentLength == 0)
+            panel.setFraction(expectedContentLength == 0 ? nil : 0)
         }
 
         func showDownloadDidReceiveData(ofLength length: UInt64) {
             received += length
-            let fraction = expected > 0 ? min(1, Double(received) / Double(expected)) : 0
-            panel.setFraction(fraction, indeterminate: expected == 0)
+            panel.setFraction(expected > 0 ? min(1, Double(received) / Double(expected)) : nil)
         }
 
         func showDownloadDidStartExtractingUpdate() {
             downloadCancel = nil
-            panel.showProgress(status: "Preparing to relaunch…", cancellable: false)
+            panel.show(.working(title: L10n.t("Preparing to relaunch…"), fraction: nil, canCancel: false))
         }
 
         func showExtractionReceivedProgress(_ progress: Double) {
-            panel.setFraction(progress, indeterminate: false)
+            panel.setFraction(progress)
         }
 
         func showReady(toInstallAndRelaunch reply: @escaping (SPUUserUpdateChoice) -> Void) {
@@ -304,7 +314,7 @@ enum UpdateFeed {
                 reply(.install)
             } else if pending == nil {
                 pending = reply
-                panel.showChoice(version: nil, notes: nil, canInstall: true)
+                panel.show(.found(version: nil, notes: "", canInstall: true))
             } else {
                 afterInstall = reply
             }
@@ -313,8 +323,8 @@ enum UpdateFeed {
         func showInstallingUpdate(withApplicationTerminated applicationTerminated: Bool, retryTerminatingApplication: @escaping () -> Void)
         {
             downloadCancel = nil
-            let line = applicationTerminated ? "Installing and relaunching…" : "Quitting so the update can finish…"
-            panel.showProgress(status: line, cancellable: false)
+            let line = applicationTerminated ? L10n.t("Installing and relaunching…") : L10n.t("Quitting so the update can finish…")
+            panel.show(.working(title: line, fraction: nil, canCancel: false))
         }
 
         func showUpdateInstalledAndRelaunched(_ relaunched: Bool) async {
@@ -326,8 +336,8 @@ enum UpdateFeed {
             afterInstall = nil
             wantsInstall = false
             downloadCancel = nil
+            checkingCancel = nil
             panel.closeQuietly()
-            closeChecking()
         }
 
         func showUpdateInFocus() {
@@ -344,13 +354,11 @@ enum UpdateFeed {
             next?(.install)
         }
 
-        private func cancelDownload() {
-            let cancel = downloadCancel
-            downloadCancel = nil
-            cancel?()
-        }
-
+        /// Closed or cancelled: stops the check or the download that was running, and answers a waiting question with no.
         private func userClosed() {
+            let stopCheck = checkingCancel
+            checkingCancel = nil
+            stopCheck?()
             let cancel = downloadCancel
             downloadCancel = nil
             cancel?()
@@ -361,192 +369,6 @@ enum UpdateFeed {
             afterInstall = nil
             reply?(.dismiss)
             next?(.dismiss)
-        }
-
-        private func notes(from text: String?) -> NSAttributedString {
-            let plain = UpdateFeed.plainNotes(text ?? "")
-            if plain.isEmpty { return NSAttributedString(string: "No release notes for this version.") }
-            return NSAttributedString(string: plain)
-        }
-
-        private func tell(_ text: String) {
-            let alert = NSAlert()
-            alert.messageText = text
-            alert.addButton(withTitle: "OK")
-            alert.runModal()
-        }
-
-        private func closeChecking() {
-            checkingCancel = nil
-            checking?.orderOut(nil)
-        }
-
-        private func makeCheckingWindow() -> NSWindow {
-            let window = NSWindow(
-                contentRect: NSRect(origin: .zero, size: Look.updateCheck),
-                styleMask: [.titled],
-                backing: .buffered,
-                defer: false
-            )
-            window.title = "Check for Updates"
-            window.isReleasedWhenClosed = false
-            let label = NSTextField(labelWithString: "Checking for updates…")
-            let cancel = NSButton(title: "Cancel", target: self, action: #selector(cancelCheckClicked))
-            cancel.bezelStyle = .rounded
-            label.translatesAutoresizingMaskIntoConstraints = false
-            cancel.translatesAutoresizingMaskIntoConstraints = false
-            window.contentView?.addSubview(label)
-            window.contentView?.addSubview(cancel)
-            if let content = window.contentView {
-                NSLayoutConstraint.activate([
-                    label.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 20),
-                    label.centerYAnchor.constraint(equalTo: content.centerYAnchor),
-                    cancel.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20),
-                    cancel.centerYAnchor.constraint(equalTo: content.centerYAnchor),
-                ])
-            }
-            return window
-        }
-
-        @objc private func cancelCheckClicked() {
-            let cancel = checkingCancel
-            checkingCancel = nil
-            checking?.orderOut(nil)
-            cancel?()
-        }
-    }
-
-    /// The update window: release notes, and one Install and relaunch button. Cancel replaces that button
-    /// only while a download the user already accepted is still going.
-    @MainActor
-    private final class UpdatePanel: NSObject, NSWindowDelegate {
-        var onInstall: (() -> Void)?
-        var onCancel: (() -> Void)?
-        var onUserClose: (() -> Void)?
-        private let window: NSWindow
-        private let status = NSTextField(labelWithString: "")
-        private let notes = NSTextView()
-        private let progress = NSProgressIndicator()
-        private let button = NSButton()
-        private var ignoreClose = false
-        private var mode = Mode.choice
-
-        private enum Mode { case choice, cancel }
-
-        override init() {
-            window = NSWindow(
-                contentRect: NSRect(origin: .zero, size: Look.updatePrompt),
-                styleMask: [.titled, .closable],
-                backing: .buffered,
-                defer: false
-            )
-            super.init()
-            window.delegate = self
-            window.title = "Update available"
-            window.isReleasedWhenClosed = false
-            status.maximumNumberOfLines = 2
-            status.lineBreakMode = .byWordWrapping
-            notes.isEditable = false
-            notes.isSelectable = true
-            notes.isRichText = true
-            notes.drawsBackground = false
-            notes.textContainerInset = NSSize(width: 4, height: 4)
-            notes.isVerticallyResizable = true
-            notes.isHorizontallyResizable = false
-            notes.autoresizingMask = [.width]
-            notes.textContainer?.widthTracksTextView = true
-            progress.minValue = 0
-            progress.maxValue = 1
-            progress.isIndeterminate = true
-            progress.usesThreadedAnimation = false
-            progress.isHidden = true
-            button.bezelStyle = .rounded
-            button.target = self
-            button.action = #selector(buttonClicked)
-            let scroll = NSScrollView()
-            scroll.hasVerticalScroller = true
-            scroll.drawsBackground = false
-            scroll.borderType = .bezelBorder
-            scroll.documentView = notes
-            status.translatesAutoresizingMaskIntoConstraints = false
-            scroll.translatesAutoresizingMaskIntoConstraints = false
-            progress.translatesAutoresizingMaskIntoConstraints = false
-            button.translatesAutoresizingMaskIntoConstraints = false
-            guard let content = window.contentView else { return }
-            content.addSubview(status)
-            content.addSubview(scroll)
-            content.addSubview(progress)
-            content.addSubview(button)
-            NSLayoutConstraint.activate([
-                status.topAnchor.constraint(equalTo: content.topAnchor, constant: 16),
-                status.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 16),
-                status.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -16),
-                scroll.topAnchor.constraint(equalTo: status.bottomAnchor, constant: 8),
-                scroll.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 16),
-                scroll.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -16),
-                scroll.bottomAnchor.constraint(equalTo: progress.topAnchor, constant: -12),
-                progress.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 16),
-                progress.trailingAnchor.constraint(equalTo: button.leadingAnchor, constant: -12),
-                progress.centerYAnchor.constraint(equalTo: button.centerYAnchor),
-                button.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -16),
-                button.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -16),
-            ])
-        }
-
-        func showChoice(version: String?, notes replacement: NSAttributedString?, canInstall: Bool) {
-            mode = .choice
-            window.title = "Update available"
-            if let version { status.stringValue = "Version \(version) is ready." }
-            if let replacement { notes.textStorage?.setAttributedString(replacement) }
-            progress.isHidden = true
-            button.isHidden = !canInstall
-            button.title = "Install and relaunch"
-            button.keyEquivalent = "\r"
-            orderFront()
-        }
-
-        func replaceNotes(_ replacement: NSAttributedString) {
-            notes.textStorage?.setAttributedString(replacement)
-        }
-
-        func showProgress(status text: String, cancellable: Bool) {
-            status.stringValue = text
-            progress.isHidden = false
-            progress.isIndeterminate = true
-            progress.startAnimation(nil)
-            button.isHidden = !cancellable
-            if cancellable {
-                mode = .cancel
-                button.title = "Cancel"
-                button.keyEquivalent = ""
-            }
-            orderFront()
-        }
-
-        func setFraction(_ fraction: Double, indeterminate: Bool) {
-            progress.isIndeterminate = indeterminate
-            if indeterminate { progress.startAnimation(nil) } else { progress.doubleValue = fraction }
-        }
-
-        func orderFront() {
-            window.center()
-            window.makeKeyAndOrderFront(nil)
-            NSApp.activate()
-        }
-
-        func closeQuietly() {
-            ignoreClose = true
-            window.orderOut(nil)
-            ignoreClose = false
-        }
-
-        func windowWillClose(_ notification: Notification) {
-            guard !ignoreClose else { return }
-            onUserClose?()
-        }
-
-        @objc private func buttonClicked() {
-            if mode == .cancel { onCancel?() } else { onInstall?() }
         }
     }
 

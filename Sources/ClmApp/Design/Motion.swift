@@ -17,6 +17,8 @@ enum Motion {
     static let turning = Animation.linear(duration: 1)
     /// The light crossing a page of stand-ins until its first reading, repeated by the caller. Never with less motion.
     static let sweep = Animation.easeInOut(duration: 1.6)
+    /// An AppKit window growing or shrinking to its new content, in step with `standard` inside it.
+    static let window: TimeInterval = 0.3
 }
 
 extension View {

@@ -125,8 +125,14 @@ enum Look {
     static let analyzeList: CGFloat = 300
     static let report = CGSize(width: 520, height: 420)
     static let reportStart = CGSize(width: 560, height: 600)
-    static let updateCheck = CGSize(width: 320, height: 96)
-    static let updatePrompt = CGSize(width: 480, height: 380)
+    /// The window LightMac's own updates run in: one width for every stage, so it only grows downwards.
+    static let updateWidth: CGFloat = 340
+    static let updateIcon: CGFloat = 64
+    /// The clear margin the icon's picture carries, taken off so its edge stands on the words' edge.
+    static let updateIconMargin: CGFloat = 6
+    static let updateNotes: CGFloat = 200
+    /// A button in an alert of our own, as tall as macOS's.
+    static let alertButton: CGFloat = 32
     /// A progress bar on its own line, at most.
     static let settingsWidth: CGFloat = 540
     static let settingsListHeight: CGFloat = 360

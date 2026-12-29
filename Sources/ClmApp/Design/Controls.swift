@@ -164,6 +164,62 @@ extension View {
 
 }
 
+/// The buttons at the foot of an alert of our own, as macOS lays its own out: side by side, sharing the width, and one
+/// over the other when a language's words need more room. The main one is last in the row, first in the stack.
+struct AlertButtons: View {
+    struct Choice {
+        var title: String
+        var action: @MainActor () -> Void
+    }
+
+    /// Return presses it.
+    var main: Choice?
+    /// Escape presses it.
+    var other: Choice?
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Space.pair) {
+                otherButton
+                mainButton
+            }
+            VStack(spacing: Space.pair) {
+                mainButton
+                otherButton
+            }
+        }
+    }
+
+    @ViewBuilder private var mainButton: some View {
+        if let main {
+            Button(action: main.action) { Text(main.title) }
+                .buttonStyle(AlertButtonStyle(ink: Look.onPrimary, fill: Look.primaryFill)).keyboardShortcut(.defaultAction)
+        }
+    }
+
+    @ViewBuilder private var otherButton: some View {
+        if let other {
+            Button(action: other.action) { Text(other.title) }
+                .buttonStyle(AlertButtonStyle(ink: Look.warmInk, fill: Look.inkTrack)).keyboardShortcut(.cancelAction)
+        }
+    }
+}
+
+private struct AlertButtonStyle: ButtonStyle {
+    var ink: Color
+    var fill: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(Type.point).foregroundStyle(ink).lineLimit(1).fixedSize()
+            .padding(.horizontal, Space.item)
+            .frame(maxWidth: .infinity)
+            .frame(height: Look.alertButton)
+            .background(fill, in: Capsule())
+            .presses(configuration.isPressed)
+    }
+}
+
 struct PrimaryButton: View {
     var title: String
     var busy = false
