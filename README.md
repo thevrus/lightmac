@@ -78,7 +78,7 @@ LightMac has no account and never sends anything about your files. It goes onlin
 - find, install and update apps through Homebrew
 - check for its own updates
 - test your internet speed, when you press that button
-- send anonymous usage counts, such as "a scan finished", which you can turn off in Settings > Privacy
+- send anonymous usage counts, such as "a scan finished", only if you turn them on in Settings > Privacy
 
 The counts never include a file, folder or app name. The [full list of events](Sources/ClmApp/Analytics.swift) is in one file.
 

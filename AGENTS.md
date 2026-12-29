@@ -28,7 +28,7 @@ Product scope and milestones: `docs/v1.md`. Sources and licenses: `docs/research
 **Dangerous or slow**
 - `clm scan` and `Walker.measure` on `~` read the whole home folder (16 s+, heavy I/O). Tests use fixture trees, never the real home.
 - Do not run `brew install/uninstall/upgrade` in tests or by default; use `--dry-run` or read the JSON API.
-- No malware scanning, no network calls except Homebrew's API, Sparkle's feed, anonymous usage counts, and macOS's own `networkQuality` run only when the person presses Internet Speed on Tools. Usage counts go only through `Analytics` (`Sources/ClmApp/Analytics.swift`): on once the welcome has said so, with a switch in Settings (owner, 2026-12-24), a closed list of events, never a path, file, app or cask name, sizes only as ranges. Adding an event or changing the default needs review.
+- No malware scanning, no network calls except Homebrew's API, Sparkle's feed, anonymous usage counts, and macOS's own `networkQuality` run only when the person presses Internet Speed on Tools. Usage counts go only through `Analytics` (`Sources/ClmApp/Analytics.swift`): off until the person turns them on in Settings (owner, 2026-12-29), a closed list of events, never a path, file, app or cask name, sizes only as ranges. Adding an event or changing the default needs review.
 
 **Surprising decisions**
 - All Swift, no Rust core: measured within 10-20% of Rust (docs/research.md). Speed comes from `getattrlistbulk` and the saved index, not the language. Never use `FileManager` enumeration on hot paths (6x slower).
