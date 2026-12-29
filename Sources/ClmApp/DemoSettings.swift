@@ -126,6 +126,9 @@ enum DemoStep: String, CaseIterable, Sendable {
     case optimizing
     case analyze
     case analyzed
+    case biggest
+    case biggestQuestion = "biggest-question"
+    case biggestMoved = "biggest-moved"
     case startup
     case ask
     case askTicked = "ask-ticked"

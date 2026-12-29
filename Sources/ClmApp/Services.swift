@@ -97,6 +97,8 @@ struct Services: Sendable {
     var quitter: AppQuitter
     /// Analyze: the items of one folder, handed on as they are measured. False when it cannot be opened. Read-only.
     var folderMap: @Sendable (_ folder: String, _ batch: @escaping @Sendable ([FolderEntry]) -> Void) async -> Bool
+    /// Folders > Biggest files: the person's own big files in the home folder. `stop` ends it early. Read-only.
+    var biggestFiles: @Sendable (_ stop: @escaping @Sendable () -> Bool) async -> BiggestFilesReport
     /// Optimize: what Run Maintenance reads, and the fixed repairs. The fakes read no folder and run nothing.
     var maintenance: Maintenance
     /// Developer > Docker: Docker's own prune behind a question. `.none` runs nothing and shows no row.
@@ -337,6 +339,9 @@ extension Services {
                 await FolderMap.measure(entries, batch: batch)
                 return true
             },
+            biggestFiles: { stop in
+                await Task.detached(priority: .userInitiated) { BiggestFilesFinder().find(stop: stop) }.value
+            },
             maintenance: .live,
             docker: sandboxed ? .none : DockerCleanup(runner: .live),
             brewCleanup: sandboxed ? HomebrewCleanup(brew: nil) : .live(),
@@ -476,6 +481,7 @@ extension Services {
             }),
             quitter: .fake(),
             folderMap: FakeFolders.map,
+            biggestFiles: { _ in FakeFolders.biggest },
             maintenance: .fake,
             docker: .none,
             brewCleanup: HomebrewCleanup(brew: nil),

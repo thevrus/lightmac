@@ -603,8 +603,8 @@ private struct SidebarHeaderTrailing: View {
         if need.folded { measuredFolded = measure } else { measuredFull = measure }
     }
 
-    /// One segmented control where lists share a row: Installed | Left Behind. Clean's results pills,
-    /// which switch something no row lists, keep the same slot.
+    /// One segmented control where lists share a row: Installed | Left Behind. Clean's results pills
+    /// and those of Folders, which switch something no row lists, keep the same slot.
     @ViewBuilder private var segment: some View {
         if let app, app.tab == .uninstall || app.tab == .leftovers {
             SubTabTrack(
@@ -613,7 +613,7 @@ private struct SidebarHeaderTrailing: View {
                 fill: Look.inkTrack
             ) { $0 == .leftovers ? L10n.t("Left Behind") : L10n.t("Installed") }
             .environment(\.subTabFont, folded ? Type.subNav : Type.toolbar)
-        } else if app?.tab == .clean, let pills = state?.pills?.view {
+        } else if app?.tab == .clean || app?.tab == .folders, let pills = state?.pills?.view {
             pills.environment(\.subTabFont, folded ? Type.subNav : Type.toolbar)
         }
     }
@@ -1402,7 +1402,7 @@ extension View {
             .padding(.horizontal, Look.margin)
     }
 
-    /// A page's own pills in the header's trailing edge: Clean's results, the one list the sidebar does not carry.
+    /// A page's own pills in the header's trailing edge: Clean's results and Folders, whose lists the sidebar does not carry.
     func sectionTabs<T: Hashable>(_ tabs: [T], selection: Binding<T>, title: @escaping (T) -> String) -> some View {
         modifier(SectionTabs(tabs: tabs, selection: selection, title: title))
     }

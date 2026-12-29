@@ -10,8 +10,24 @@ private extension FolderEntry {
     @MainActor var icon: RowIcon { RowIcon(file: path, isFolder: isApp ? false : isFolder) }
 }
 
-/// Analyze: where the space is. A map and a list of one folder; click to go in, hover to select, right click to act.
+/// Folders: the map of one folder at a time, or the biggest files from everywhere in the home folder.
 struct AnalyzeView: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        @Bindable var model = app.analyze
+        Group {
+            switch model.pill {
+            case .folders: FolderMapView()
+            case .biggest: BiggestFilesView(model: app.biggest)
+            }
+        }
+        .sectionTabs(FoldersPill.allCases, selection: $model.pill) { $0.title }
+    }
+}
+
+/// Analyze: where the space is. A map and a list of one folder; click to go in, hover to select, right click to act.
+private struct FolderMapView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {

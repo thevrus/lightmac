@@ -31,6 +31,12 @@ final class AnalyzeModel {
     /// Uninstall does not list that app. Set by the app; a picked app never goes to the Trash from here.
     @ObservationIgnored var openUninstall: (String) async -> Bool = { _ in false }
 
+    /// Told after a move, and after Undo with the paths that are back: Biggest Files keeps its own list.
+    @ObservationIgnored var onMove: (RemovalRecord) -> Void = { _ in }
+    @ObservationIgnored var onPutBack: ([String]) -> Void = { _ in }
+    /// Which of the page's two lists shows.
+    var pill = FoldersPill.folders
+
     init(services: Services, removals: Removals) {
         self.services = services
         self.removals = removals
@@ -57,7 +63,10 @@ final class AnalyzeModel {
         return out
     }
 
-    func start() async { await open(Paths.home) }
+    func start() async {
+        pill = .folders
+        await open(Paths.home)
+    }
 
     func open(_ path: String) async {
         run?.cancel()
@@ -259,6 +268,7 @@ final class AnalyzeModel {
                 return
             }
             moved = record
+            onMove(record)
             if selected?.path == entry.path { selected = nil }
             cache = cache.filter { !entry.path.hasPrefix($0.key) && !$0.key.hasPrefix(entry.path) }
             // The user may have opened another folder meanwhile; that one has its own list.
@@ -280,6 +290,7 @@ final class AnalyzeModel {
         moving = true
         do {
             let result = try await removals.undo(record.id, with: services.remover, name: "analyze")
+            onPutBack(result.restored)
             // What is still in the Trash can be tried again.
             if result.failed.isEmpty { moved = nil }
             if let stuck = result.failed.first {

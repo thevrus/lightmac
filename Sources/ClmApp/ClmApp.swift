@@ -277,6 +277,7 @@ final class AppModel {
     let status: StatusModel
     let optimize: OptimizeModel
     let analyze: AnalyzeModel
+    let biggest: BiggestFilesModel
     let fresh: FreshModel
     let deps: DependenciesModel
     /// Developer > Docker: Docker's own prune, after a question.
@@ -400,6 +401,7 @@ final class AppModel {
         status = StatusModel(services: services)
         optimize = OptimizeModel(services: services, removals: removals)
         analyze = AnalyzeModel(services: services, removals: removals)
+        biggest = BiggestFilesModel(services: services, removals: removals)
         fresh = FreshModel(services: services)
         deps = DependenciesModel(services: services, removals: removals)
         docker = DockerModel(docker: services.docker)
@@ -459,6 +461,7 @@ final class AppModel {
             }
         }
         analyze.lastScan = { [weak self] in self?.clean.everything }
+        biggest.mover.lastScan = { [weak self] in self?.clean.everything }
         analyze.openUninstall = { [weak self] path in
             guard let self else { return false }
             if !uninstall.loaded { await uninstall.load() }

@@ -88,6 +88,8 @@ the cards and the words stay black, white and grey; the data carries the colour.
   a tick that is on (`Look.tickFill`). No gradients and no glows.
 - The Analyze map is the exception: its tiles are flat pastels by rank (`Hue.map`), only to tell neighbours apart.
   Ink words at the bottom left, no icons, the same in light and dark (the owner, 2026-12-24).
+- Folders has two pills: the map, and Biggest files (`BiggestFilesView`), one list from the whole home folder. Nothing is
+  read before its button or selected for you; files in folders LightMac never moves from get Show in Finder, not Trash.
 - What macOS manages (purgeable space too), and what is nobody's kind, stays grey.
 
 ## Glass
@@ -124,8 +126,8 @@ the cards and the words stay black, white and grey; the data carries the colour.
   Tools (`ToolsView`) is a grid of tiles (`ToolTile`, on Status's card surface), one per tool, in two groups:
   Quick tools (Keep Screen On, Clean Screen, Hide Desktop Icons; a switch shows a green "On" or a quiet "Off")
   and More tools (Ask, Tidy Up, Startup, AI Tools where AI tools are installed, History). Each tile is a symbol,
-  a name and one plain line; clicking it runs the tool, flips the switch or opens the page. The one list the
-  sidebar does not carry keeps its pills in the header's trailing edge: Clean's Results (`sectionTabs`).
+  a name and one plain line; clicking it runs the tool, flips the switch or opens the page. The lists the
+  sidebar does not carry keep their pills in the header's trailing edge: Clean's Results and Folders (`sectionTabs`).
   Lists sort by plain words at the right of their header (`SortHeader`): the order in force bold, the rest
   quiet. The keys stay: Command 1 to 5 for the sections, 6 to 8 for Ask, Tidy Up and Startup, Command Y for
   History, Command Shift [ and ] between a section's tabs, Command K for the command bar, Command F for a

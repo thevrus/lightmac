@@ -519,6 +519,17 @@
             case .analyzed:
                 app.go(.folders)
                 await app.analyze.start()
+            case .biggest, .biggestQuestion, .biggestMoved:
+                await app.clean.scan()
+                app.go(.folders)
+                app.analyze.pill = .biggest
+                await app.biggest.look()
+                if step != .biggest, let file = app.biggest.files.first(where: \.movable) { app.biggest.ask(file) }
+                if step == .biggestMoved, let question = app.biggest.mover.question {
+                    // The fakes' remover: it keeps a record and touches no file.
+                    app.biggest.mover.question = nil
+                    question.run()
+                }
             case .startup: app.go(.startup)
             case .fixes:
                 app.go(.speedUp)

@@ -157,6 +157,9 @@ public enum ActionList {
             name: "Measure a folder for Analyze", why: "The CLI keeps only the essential commands; this stays in the app.",
             services: ["folderMap"]),
         AppOnly(
+            name: "List your biggest files", why: "The CLI keeps only the essential commands; this stays in the app.",
+            services: ["biggestFiles"]),
+        AppOnly(
             name: "Live status numbers", why: "The CLI keeps only the essential commands; this stays in the app.",
             services: ["metrics", "activity"]),
         AppOnly(

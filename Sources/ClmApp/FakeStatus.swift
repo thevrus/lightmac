@@ -52,6 +52,22 @@ enum FakeMetrics {
 }
 
 enum FakeFolders {
+    static var biggest: BiggestFilesReport {
+        func file(_ path: String, _ gb: Double, _ opened: BigFile.Opened, movable: Bool = true) -> BigFile {
+            BigFile(
+                path: Paths.home + "/" + path, bytes: UInt64(gb * 1e9), modified: Date(timeIntervalSinceNow: -90 * 86_400), opened: opened,
+                movable: movable)
+        }
+        func ago(_ days: Double) -> BigFile.Opened { .at(Date(timeIntervalSinceNow: -days * 86_400)) }
+        return BiggestFilesReport(files: [
+            file("Movies/Holiday 2024/raw.mov", 18.2, ago(420), movable: false),
+            file("Downloads/ubuntu-24.04-desktop-arm64.iso", 5.9, .never(arrived: nil)),
+            file("Downloads/Screen Recording.mov", 3.4, ago(35)),
+            file("old-backup.zip", 1.9, .unknown),
+            file("Documents/thesis/interviews.wav", 0.7, ago(210), movable: false),
+        ])
+    }
+
     static let map: @Sendable (String, @escaping @Sendable ([FolderEntry]) -> Void) async -> Bool = { folder, batch in
         let sizes: [(String, Double)] = [
             ("Library", 130.9), ("Virtual Machines", 68.7), ("Developer", 57.5), (".ollama", 46.2), ("Downloads", 39.2), ("Movies", 26.3),

@@ -109,6 +109,22 @@ private struct Turning: View {
         stage.expectReachable(["Search tools"])
     }
 
+    /// Folders' two lists are switched in the header only: without its pills nobody reaches Biggest files.
+    @Test(arguments: panelWidths) func foldersReachesBiggestFiles(panel: CGFloat) async throws {
+        let stage = Stage(.tab(.folders), panel: panel, access: true)
+        defer { stage.close() }
+        try await stage.settle()
+        stage.expectReachable(["Folders", "Biggest files"])
+        stage.control("Biggest files")?.perform()
+        try await stage.until("the other list is on show") { stage.app.analyze.pill == .biggest }
+        await stage.app.biggest.look()
+        try await stage.until("a list can be looked for again") { stage.control("Check again") != nil }
+        try await stage.settle()
+        stage.expectReachable(["Folders", "Biggest files", "Check again"], titled: false)
+        stage.control("Folders")?.perform()
+        try await stage.until("and back") { stage.app.analyze.pill == .folders }
+    }
+
     /// What the app asks of the person stands at the sidebar's foot, whole, and never among the page's controls.
     @Test(arguments: [true, false]) func diskAccessStandsAtTheSidebarsFoot(access: Bool) async throws {
         let stage = Stage(.tab(.uninstall), panel: 1, access: access)
