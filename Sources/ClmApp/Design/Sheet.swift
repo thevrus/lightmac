@@ -40,6 +40,11 @@ struct Sheet<Content: View, Buttons: View>: View {
     }
 }
 
+/// What the window's height, or the smallest window's, leaves for a list beside the fixed parts around it.
+@MainActor private func windowRoom(beside fixed: CGFloat) -> CGFloat {
+    max(NSApp?.mainWindow?.contentLayoutRect.height ?? 0, Look.window.height) - fixed
+}
+
 /// Every row of a list in a sheet, scrolling past a point: an answer covers only what could be read. The list is
 /// never taller than `SheetList.most`, so the sheet fits the smallest window, and while rows are hidden below, its
 /// bottom edge fades, and the scroller shows.
@@ -53,8 +58,7 @@ struct SheetList<Rows: View>: View {
     /// The tallest a list in a sheet gets: with the title, a three-line message and the buttons, the sheet stays inside
     /// the window. The smallest window holds `sheetListMost`; a bigger window shows that many more rows.
     @MainActor static var most: CGFloat {
-        let window = NSApp.mainWindow?.contentLayoutRect.height ?? Look.window.height
-        return max(Look.sheetListMost, window - (Look.window.height - Look.sheetListMost))
+        windowRoom(beside: Look.window.height - Look.sheetListMost)
     }
 
     var body: some View {
@@ -81,28 +85,21 @@ struct SheetList<Rows: View>: View {
 struct PopoverScroll<Content: View>: View {
     var most = Self.windowMost
     @ViewBuilder var content: () -> Content
-    /// The content's own height once laid out.
-    @State private var fits: CGFloat?
 
     /// What the window's height leaves after the popover's title, button and insets. A popover hangs off a row inside
     /// the window, so one no taller than the window has room on the screen.
-    @MainActor static var windowMost: CGFloat {
-        max(NSApp?.mainWindow?.contentLayoutRect.height ?? 0, Look.window.height) - Look.popoverChrome
-    }
+    @MainActor static var windowMost: CGFloat { windowRoom(beside: Look.popoverChrome) }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.item) { content() }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .onGeometryChange(for: CGFloat.self) {
-                    $0.size.height
-                } action: {
-                    fits = $0
-                }
         }
         .scrollBounceBehavior(.basedOnSize)
         .fadesWhereMoreHides()
-        .frame(height: min(most, fits ?? most))
+        // The content's own height from the first layout. Measured and then set, a short popover opened tall and shrank.
+        .frame(maxHeight: most)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

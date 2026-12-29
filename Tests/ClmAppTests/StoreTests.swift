@@ -777,34 +777,25 @@ private final class Editions: AppInstaller, @unchecked Sendable {
 
 /// Cards wider than their columns ran over the gaps between them and off the page's edges.
 @MainActor @Test(arguments: [500.0, 760, 1150]) func cardsKeepTheirGapAndStayInsideThePage(width: Double) {
-    final class Seen { var frames: [Int: CGRect] = [:] }
-    let seen = Seen()
+    let places = Places()
     let row = CardRow {
         ForEach(0..<8, id: \.self) { i in
-            AppCard(icon: .generic, name: "An App", line: "Fast browser that blocks trackers out of the box") {
+            let line = i.isMultiple(of: 2) ? "Notes" : "Fast browser that blocks trackers out of the box, and more"
+            AppCard(icon: .generic, name: "An App", line: line) {
             } control: {
                 AppControls(price: nil) { AppButton("Get", app: "An App") {} }
             }
-            .onGeometryChange(for: CGRect.self) {
-                $0.frame(in: .named("page"))
-            } action: {
-                seen.frames[i] = $0
-            }
+            .placed("\(i)", places)
         }
     }
     .frame(width: width)
-    .coordinateSpace(.named("page"))
-    let host = NSHostingView(rootView: row)
-    host.frame = NSRect(x: 0, y: 0, width: width, height: 1200)
-    let window = NSWindow(contentRect: host.frame, styleMask: .borderless, backing: .buffered, defer: false)
-    window.isReleasedWhenClosed = false
-    window.contentView = host
-    host.layoutSubtreeIfNeeded()
-    let lines = Dictionary(grouping: seen.frames.values) { $0.minY.rounded() }
-    #expect(seen.frames.count == 8 && lines.values.contains { $0.count > 1 })
+    _ = hosted(row, CGSize(width: width, height: 1200))
+    let lines = Dictionary(grouping: places.at.values) { $0.minY.rounded() }
+    #expect(places.at.count == 8 && lines.values.contains { $0.count > 1 })
     for line in lines.values {
         let cards = line.sorted { $0.minX < $1.minX }
         #expect(cards.allSatisfy { $0.minX >= -0.5 && $0.maxX <= width + 0.5 })
         for (left, right) in zip(cards, cards.dropFirst()) { #expect(abs(right.minX - left.maxX - Space.item) < 1) }
+        #expect(cards.allSatisfy { abs($0.height - cards[0].height) < 0.5 }, "one line of words or two, the buttons stand level")
     }
 }

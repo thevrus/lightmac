@@ -1,3 +1,4 @@
+import AppKit
 import Testing
 
 /// Tests run side by side in one process, which has one mouse: a click sent to one window between another's press and
@@ -31,6 +32,17 @@ struct ClicksAlone: TestTrait, TestScoping {
         func pass() {
             if waiting.isEmpty { taken = false } else { waiting.removeFirst().resume() }
         }
+    }
+}
+
+/// A click in a window, wherever the window is. Only in a test marked `.clicksAlone`.
+@MainActor func click(_ window: NSWindow, at point: NSPoint, count: Int = 1) async throws {
+    for kind in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+        let event = NSEvent.mouseEvent(
+            with: kind, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+            windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: count, pressure: 1)
+        window.sendEvent(try #require(event))
+        try await Task.sleep(for: .milliseconds(30))
     }
 }
 

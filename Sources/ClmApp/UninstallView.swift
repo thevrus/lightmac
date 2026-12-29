@@ -323,9 +323,7 @@ private struct AppRow: View {
             Text(installed.name).font(Type.heading).foregroundStyle(Look.warmInk)
             if let session, let plan = session.plan {
                 PopoverScroll {
-                    AppPlan(
-                        plan: plan, model: session, undone: session.undone[installed.id],
-                        record: session.removed[installed.id], simple: true)
+                    AppPlan(plan: plan, model: session)
                 }
                 footer(session)
             }
@@ -343,9 +341,7 @@ private struct AppRow: View {
                 refusal.quitMayLift
             {
                 PrimaryPillButton(title: "Quit \(installed.name)") {
-                    running.terminate()
-                    for _ in 0..<50 where !running.isTerminated { try? await Task.sleep(for: .milliseconds(100)) }
-                    await session.quitApp()
+                    session.quit(running)
                 }
                 .help("Asks \(installed.name) to quit, as Quit in its menu does. It can still ask to save your work.")
             } else {
@@ -368,41 +364,17 @@ private struct AppRow: View {
 private struct AppPlan: View {
     var plan: UninstallPlan
     var model: UninstallModel
-    var undone: UndoResult?
-    var record: RemovalRecord?
-    /// In the details popover: listed and picking from the first look, with no sentence or button of its own.
-    var simple = false
 
     @Environment(AppModel.self) private var app
-    @State private var listed = false
-    @State private var choosing = false
-    @State private var asking = false
-
-    private var picking: Bool { choosing || simple }
 
     var body: some View {
         let refused = Set(model.removal?.refused.map(\.path) ?? [])
-        // Read only when nothing can be chosen: everything it has. Else, not choosing, only what goes.
-        let shown =
-            !model.offers || picking
-            ? plan.leftovers.filter(\.preselected)
-            : goingLeftovers(refused)
+        let shown = plan.leftovers.filter(\.preselected)
         let maybe = plan.leftovers.filter { !$0.preselected }
-        let kept = plan.leftovers.filter { !model.ticked.contains($0.id) }
-        let stays = plan.leftovers.filter { model.ticked.contains($0.id) && refused.contains($0.path) }
         Group {
             if let refusal = model.appRefusal {
-                note(lines: refusal.words(for: plan.app.name) + notes) {
-                    // The popover's foot has this same button, always on screen.
-                    if simple {
-                        EmptyView()
-                    } else if let running, refusal.quitMayLift {
-                        Button("Quit \(plan.app.name)") { model.quit(running) }
-                            .help("Asks \(plan.app.name) to quit, as Quit in its menu does. It can still ask to save your work.")
-                    } else {
-                        Button("Show in Finder") { Finder.reveal(plan.app.path) }
-                    }
-                }
+                // No button here: the popover's foot has it, always on screen.
+                note(lines: refusal.words(for: plan.app.name) + notes)
             } else if !notes.isEmpty {
                 note(lines: notes) {
                     if let running {
@@ -413,7 +385,7 @@ private struct AppPlan: View {
                     }
                 }
             }
-            if let undone, !undone.failed.isEmpty { UnderRow { RefusalList(refusals: undone.failed) } }
+            if let undone = model.undone[plan.app.id], !undone.failed.isEmpty { UnderRow { RefusalList(refusals: undone.failed) } }
             if let stuck = model.stranded[plan.app.id], !stuck.isEmpty {
                 UnderRow {
                     VStack(alignment: .leading, spacing: Space.line) {
@@ -421,36 +393,27 @@ private struct AppPlan: View {
                         RefusalList(refusals: stuck)
                     }
                 }
-            } else if let record, record.moved.isEmpty, !record.refused.isEmpty, model.appRefusal == nil {
+            } else if let record = model.removed[plan.app.id], record.moved.isEmpty, !record.refused.isEmpty, model.appRefusal == nil {
                 UnderRow { RefusalList(refusals: record.refused) }
             }
-            UnderRow { RevealButton(title: title(refused), open: $listed) }
-            if listed || simple {
-                if !model.isTrashed(plan.app) {
+            head(title(refused))
+            if !model.isTrashed(plan.app) {
+                PlanRow(
+                    choice: .none, title: "The app", place: place(plan.app.path), path: plan.app.path,
+                    size: plan.app.bytes.bytesText)
+            }
+            ForEach(shown) { leftover($0) }
+            if !maybe.isEmpty {
+                if model.offers { head("These might not be \(plan.app.name)'s. They stay unless you select them.") }
+                ForEach(maybe) { leftover($0) }
+            }
+            if !plan.kept.isEmpty {
+                // What the app's package installed: named with the reason, never a row to tick.
+                head("These stay")
+                ForEach(plan.kept, id: \.path) { kept in
                     PlanRow(
-                        choice: .none, title: "The app", place: place(plan.app.path), path: plan.app.path,
-                        size: plan.app.bytes.bytesText)
-                }
-                ForEach(shown) { leftover($0) }
-                if !model.offers || picking, !maybe.isEmpty {
-                    if model.offers { head("These might not be \(plan.app.name)'s. They stay unless you select them.") }
-                    ForEach(maybe) { leftover($0) }
-                } else if model.offers && !picking, !kept.isEmpty {
-                    head(
-                        kept.count == 1
-                            ? "1 more thing stays: it might not be \(plan.app.name)'s, or you kept it. Choose Items to look at it."
-                            : "\(kept.count) more things stay: they might not be \(plan.app.name)'s, or you kept them. Choose Items to look at them."
-                    )
-                }
-                if !plan.kept.isEmpty || (!picking && !stays.isEmpty) {
-                    // What the app's package installed, and what the remover will not take: named with the reason, never a row to tick.
-                    head("These stay")
-                    if !picking { ForEach(stays) { leftover($0) } }
-                    ForEach(plan.kept, id: \.path) { kept in
-                        PlanRow(
-                            choice: .none, title: UninstallWords.kind(of: kept.path), place: place(kept.path), path: kept.path,
-                            note: kept.reason)
-                    }
+                        choice: .none, title: UninstallWords.kind(of: kept.path), place: place(kept.path), path: kept.path,
+                        note: kept.reason)
                 }
             }
         }
@@ -481,7 +444,7 @@ private struct AppPlan: View {
     }
 
     /// The caution lines with what to do about them under the lines, never squeezed in at the trailing edge.
-    @ViewBuilder private func note<Action: View>(lines: [String], @ViewBuilder action: () -> Action) -> some View {
+    private func note<Action: View>(lines: [String], @ViewBuilder action: () -> Action = { EmptyView() }) -> some View {
         UnderRow {
             VStack(alignment: .leading, spacing: Space.pair) {
                 VStack(alignment: .leading, spacing: Space.line) {
@@ -503,17 +466,13 @@ private struct AppPlan: View {
         "\((path as NSString).lastPathComponent) in \(Paths.tilde((path as NSString).deletingLastPathComponent))"
     }
 
-    private func kind(_ path: String, in plan: UninstallPlan) -> String {
-        plan.leftovers.first { $0.path == path }.map(UninstallWords.kind(of:)) ?? UninstallWords.kind(of: path)
-    }
-
     private func leftover(_ l: Leftover) -> some View {
         let on = model.ticked.contains(l.id)
         let refusal = on && model.offers ? model.removal?.refused.first { $0.path == l.path }?.reason : nil
         return PlanRow(
-            choice: picking && model.offers ? .pick(on: on) { model.set(l, ticked: !on) } : .none,
+            choice: model.offers ? .pick(on: on) { model.set(l, ticked: !on) } : .none,
             title: UninstallWords.kind(of: l), place: place(l.path), path: l.path,
-            note: refusal.map { "Left alone: \($0)" } ?? (l.preselected || !picking ? "" : l.reason.sentence),
+            note: refusal.map { "Left alone: \($0)" } ?? (l.preselected ? "" : l.reason.sentence),
             size: l.sizeUnknown ? "size unknown" : l.bytes.bytesText, help: "\(l.confidence.title): \(l.reason)")
     }
 }

@@ -434,7 +434,6 @@ struct GroupList: View {
     var ticks: RowTicks
     var kept = false
     var openApps: [String: String] = [:]
-    @State private var listHeight = Look.reviewListHeight
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.item) {
@@ -445,26 +444,16 @@ struct GroupList: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            ScrollView {
-                VStack(alignment: .leading, spacing: Space.item) {
-                    ForEach(ItemFold.of(group)) { fold in
-                        if fold.items.count == 1 {
-                            ReviewItemRow(
-                                item: fold.items[0], ticks: ticks, keptWhy: kept ? KeptWords.why(fold.items[0], apps: openApps) : nil)
-                        } else {
-                            FoldedItemsRow(fold: fold, ticks: ticks)
-                        }
+            PopoverScroll(most: Look.reviewListHeight) {
+                ForEach(ItemFold.of(group)) { fold in
+                    if fold.items.count == 1 {
+                        ReviewItemRow(
+                            item: fold.items[0], ticks: ticks, keptWhy: kept ? KeptWords.why(fold.items[0], apps: openApps) : nil)
+                    } else {
+                        FoldedItemsRow(fold: fold, ticks: ticks)
                     }
                 }
-                .onGeometryChange(for: CGFloat.self) {
-                    $0.size.height
-                } action: {
-                    listHeight = $0
-                }
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .fadesWhereMoreHides()
-            .frame(height: min(listHeight, Look.reviewListHeight))
             // Without a `Fold` around them the rows leave their ticks and pictures out.
             .environment(\.foldColumns, FoldColumns(tick: ticks != .none, icon: true))
         }

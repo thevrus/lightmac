@@ -766,7 +766,7 @@ extension Look {
     /// Extra space between a caption's lines: 12 pt text at about 1.45, so one that wraps still reads as lines.
     static let detailLeading: CGFloat = 3
     /// The narrowest an app's card gets, its inset included.
-    static let shelfCellWidth: CGFloat = 232
+    static let appCardMin: CGFloat = 232
     /// Ask's command list: the typed command's column.
     static let commandWidth: CGFloat = 84
     static let paletteTop = Space.unit * 24

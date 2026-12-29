@@ -4,27 +4,23 @@ import Testing
 
 @testable import ClmApp
 
-@MainActor private final class LaidOut { var height = 0.0 }
+@MainActor private final class LaidOut { var heights: [Double] = [] }
 
-/// The height a view takes in a window with room to spare, once it has settled.
-@MainActor private func laidOutHeight(_ view: some View) async throws -> Double {
+/// Every height a view takes in a window with room to spare, from its first layout until it has settled.
+@MainActor private func laidOutHeights(_ view: some View) async throws -> [Double] {
     let box = LaidOut()
-    let host = NSHostingView(
-        rootView: view.frame(width: Look.sheetWidth)
+    let host = hosted(
+        view.frame(width: Look.sheetWidth)
             .onGeometryChange(for: CGFloat.self) {
                 $0.size.height
             } action: {
-                box.height = $0
+                box.heights.append($0)
             }
-            .frame(maxHeight: .infinity, alignment: .top))
-    let window = NSWindow(
-        contentRect: NSRect(x: 0, y: 0, width: Look.sheetWidth, height: 1200), styleMask: .borderless, backing: .buffered, defer: false)
-    window.isReleasedWhenClosed = false
-    window.contentView = host
-    host.layoutSubtreeIfNeeded()
+            .frame(maxHeight: .infinity, alignment: .top),
+        CGSize(width: Look.sheetWidth, height: 1200))
     try await Task.sleep(for: .milliseconds(300))
     host.layoutSubtreeIfNeeded()
-    return box.height
+    return box.heights
 }
 
 @MainActor private func lines(_ count: Int) -> some View {
@@ -34,19 +30,20 @@ import Testing
 /// An app with many leftovers made its popover taller than the screen, with the title and the button cut off.
 @MainActor @Test(arguments: [(rows: 40, height: 300.0), (rows: 3, height: 60.0)])
 func aPopoversListScrollsPastItsMostAndElseFits(rows: Int, height: Double) async throws {
-    let laid = try await laidOutHeight(PopoverScroll(most: 300) { lines(rows) })
-    #expect(laid == height)
+    let laid = try await laidOutHeights(PopoverScroll(most: 300) { lines(rows) })
+    #expect(laid == [height], "right from the first layout: a popover that opens tall and then shrinks jumps")
 }
 
 /// With its title and button, a popover with a long list is no taller than the smallest window.
 @MainActor @Test func aLongPopoverFitsTheSmallestWindow() async throws {
-    let laid = try await laidOutHeight(
+    let heights = try await laidOutHeights(
         VStack(alignment: .leading, spacing: Space.item) {
             Text("Raycast").font(Type.heading)
             PopoverScroll(most: Look.window.height - Look.popoverChrome) { lines(60) }
             PrimaryPillButton(title: "Quit Raycast") {}
         }
         .panel())
+    let laid = try #require(heights.last)
     #expect(laid > Look.window.height - Look.popoverChrome, "the title and the button are laid out too")
     #expect(laid <= Look.window.height)
 }

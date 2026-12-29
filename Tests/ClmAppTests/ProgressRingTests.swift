@@ -30,34 +30,20 @@ private struct Control: View {
 /// click took the install back without a word.
 @MainActor @Test(.clicksAlone) func aSecondClickOnGetDoesNotStopTheInstallItStarted() async throws {
     let row = Row()
-    let window = NSWindow(
-        contentRect: NSRect(x: -9_000, y: -9_000, width: 120, height: 60), styleMask: .borderless, backing: .buffered, defer: false)
-    window.isReleasedWhenClosed = false
-    window.alphaValue = 0
-    window.ignoresMouseEvents = true
-    window.contentView = NSHostingView(rootView: Control(row: row))
-    window.orderFrontRegardless()
+    let window = try #require(offscreen(Control(row: row), CGSize(width: 120, height: 60)).window)
     defer { window.close() }
     try await Task.sleep(for: .milliseconds(100))
-    func click(_ count: Int) async throws {
-        for kind in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
-            let event = NSEvent.mouseEvent(
-                with: kind, location: NSPoint(x: 60, y: 30), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
-                windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: count, pressure: 1)
-            window.sendEvent(try #require(event))
-            try await Task.sleep(for: .milliseconds(30))
-        }
-    }
-    try await click(1)
+    let ring = NSPoint(x: 60, y: 30)
+    try await click(window, at: ring)
     #expect(row.installing)
     try await Task.sleep(for: .milliseconds(100))
-    try await click(2)
+    try await click(window, at: ring, count: 2)
     #expect(row.stops == 0, "the second click was meant for Get")
 
     // After that the ring stops the download, as before. Waited for with room: the suite runs many tests at once.
     for _ in 0..<50 where row.stops == 0 {
         try await Task.sleep(for: .milliseconds(200))
-        try await click(1)
+        try await click(window, at: ring)
     }
     #expect(row.stops == 1)
 }

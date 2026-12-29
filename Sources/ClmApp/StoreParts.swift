@@ -112,7 +112,7 @@ struct CardRow<Content: View>: View {
     var body: some View {
         // The cards take as many columns as the page column holds: no card cut off at the edge.
         LazyVGrid(
-            columns: [GridItem(.adaptive(minimum: Look.shelfCellWidth), spacing: Space.item, alignment: .top)],
+            columns: [GridItem(.adaptive(minimum: Look.appCardMin), spacing: Space.item, alignment: .top)],
             alignment: .leading, spacing: Space.item
         ) { content }
     }
@@ -171,7 +171,11 @@ struct AppCard<Control: View>: View {
                     AppPicture(icon: icon, size: Look.appCardIcon).marginOutside([.top, .leading])
                     VStack(alignment: .leading, spacing: Space.line) {
                         Text(name).font(Type.heading).lineLimit(1)
-                        Text(line).detail().lineLimit(2, reservesSpace: true)
+                        // Room for two lines, or the buttons of one row stand uneven. `reservesSpace` forgets the leading.
+                        ZStack(alignment: .topLeading) {
+                            Text(verbatim: " \n ").detail().hidden()
+                            Text(line).detail().lineLimit(2)
+                        }
                     }
                     .multilineTextAlignment(.leading)
                 }

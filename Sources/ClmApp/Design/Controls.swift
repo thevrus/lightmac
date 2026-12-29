@@ -342,8 +342,9 @@ struct Spinner: View {
 /// The App Store's ring on a row that installs or updates: it fills as the download comes in, and turns while
 /// Homebrew does not say how far it is. With `stop`, a click stops it, and the square says so.
 ///
-/// The ring takes the place of the button just pressed, under the pointer. For its first second it stops nothing and
-/// shows no square, or the second click of a double click would take back what the first one started.
+/// The ring takes the place of the button just pressed, under the pointer. For its first second, or as long as this Mac
+/// waits for a double click, it stops nothing and does not say it would, or the second click of a double click would
+/// take back what the first one started.
 struct ProgressRing: View {
     var fraction: Double?
     var label: String
@@ -358,12 +359,13 @@ struct ProgressRing: View {
                 ring.overlay {
                     RoundedRectangle(cornerRadius: Look.stopRadius).fill(Look.accent).frame(width: Look.stopMark, height: Look.stopMark)
                         .opacity(stops ? 1 : 0)
+                        .moves(with: stops, Motion.quick)
                 }
                 .contentShape(Circle())
             }
-            .buttonStyle(.plain).help("Stop").accessibilityLabel("Stop \(label)")
+            .buttonStyle(.plain).help(stops ? "Stop" : "").accessibilityLabel(stops ? "Stop \(label)" : label)
             .task {
-                try? await Task.sleep(for: .seconds(1))
+                try? await Task.sleep(for: .seconds(max(1, NSEvent.doubleClickInterval)))
                 if !Task.isCancelled { stops = true }
             }
         } else {
@@ -375,7 +377,7 @@ struct ProgressRing: View {
     @ViewBuilder private var ring: some View {
         if let fraction {
             StatusArc(value: max(0.02, min(1, fraction)), tone: Look.accent, lineWidth: 2, track: Look.muted.opacity(0.3))
-                .frame(width: 18, height: 18)
+                .frame(width: Look.progressRing, height: Look.progressRing)
                 .animation(Motion.quick, value: fraction)
                 .accessibilityValue("\(Int(fraction * 100)) percent")
         } else {

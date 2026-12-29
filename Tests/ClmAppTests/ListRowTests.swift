@@ -193,14 +193,7 @@ extension View {
     let window = try #require(host.window)
     try await Task.sleep(for: .milliseconds(100))
     func click(_ x: CGFloat, row: Int) async throws {
-        for kind in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
-            let event = NSEvent.mouseEvent(
-                with: kind, location: NSPoint(x: x, y: height - (CGFloat(row) + 0.5) * Look.rowHeight), modifierFlags: [],
-                timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil, eventNumber: 0,
-                clickCount: 1, pressure: 1)
-            window.sendEvent(try #require(event))
-            try await Task.sleep(for: .milliseconds(30))
-        }
+        try await ClmAppTests.click(window, at: NSPoint(x: x, y: height - (CGFloat(row) + 0.5) * Look.rowHeight))
     }
     // The edge, the gap after the checkbox, the words, the edge past the control.
     for x in [4, 34, 200, 496] as [CGFloat] { try await click(x, row: 0) }
@@ -259,7 +252,7 @@ extension View {
 }
 
 /// As `hosted`, in a window that is open but cannot be seen: clicks and VoiceOver reach only an open one.
-@MainActor private func offscreen(_ view: some View, _ size: CGSize) -> NSHostingView<AnyView> {
+@MainActor func offscreen(_ view: some View, _ size: CGSize) -> NSHostingView<AnyView> {
     let host = hosted(view, size)
     host.window?.alphaValue = 0
     host.window?.ignoresMouseEvents = true
