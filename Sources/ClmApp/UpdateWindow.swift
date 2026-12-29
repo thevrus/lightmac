@@ -79,7 +79,9 @@ struct UpdateView: View {
         switch model.stage {
         case .checking, .found: model.version.map { L10n.t("You have version %@", $0) }
         case .ended(_, let detail): detail
-        case .working, .quitting: nil
+        // What Later means here: the update is ready, and goes in at the next quit, whoever asks for it.
+        case .quitting: L10n.t("The update installs when LightMac quits.")
+        case .working: nil
         }
     }
 

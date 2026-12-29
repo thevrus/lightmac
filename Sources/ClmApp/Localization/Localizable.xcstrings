@@ -31368,6 +31368,40 @@
           }
         }
       }
+    },
+    "The update installs when LightMac quits.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Aktualisierung wird installiert, wenn LightMac beendet wird."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The update installs when LightMac quits."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La actualización se instala cuando LightMac se cierra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mise à jour s’installe lorsque LightMac se ferme."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LightMacの終了時にアップデートがインストールされます。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

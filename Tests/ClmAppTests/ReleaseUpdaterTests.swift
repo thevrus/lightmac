@@ -26,6 +26,18 @@ import Testing
     updates.panel.model.close()
     #expect(downloads == 1)
     #expect(checks == 1, "the check before it is over")
+
+    // Hidden once it is unpacking: the download is over, and the yes still stands.
+    var ready: [SPUUserUpdateChoice] = []
+    updates.found(version: "2", notes: "", canInstall: true, asked: true) { _ in }
+    updates.panel.model.install()
+    updates.showDownloadInitiated { downloads += 1 }
+    updates.showDownloadDidStartExtractingUpdate()
+    updates.panel.model.close()
+    #expect(downloads == 1, "hiding cancels nothing")
+    #expect(updates.panel.window?.isVisible == false)
+    updates.showReady { ready.append($0) }
+    #expect(ready == [.install])
 }
 
 @MainActor @Test(.clicksAlone) func laterAndInstallEachAnswerOnce() {
@@ -52,6 +64,10 @@ import Testing
 @MainActor @Test(.clicksAlone) func aRefusedQuitCanBeTriedAgainOrPutOff() {
     let updates = ReleaseUpdater()
     var quits = 0
+    var answers: [SPUUserUpdateChoice] = []
+    updates.found(version: "2", notes: "", canInstall: true, asked: true) { answers.append($0) }
+    updates.panel.model.install()
+    updates.showReady { answers.append($0) }
     updates.showInstallingUpdate(withApplicationTerminated: false) { quits += 1 }
     #expect(updates.panel.model.stage == .quitting)
     updates.panel.model.quit()
@@ -59,6 +75,7 @@ import Testing
     #expect(quits == 2)
     updates.panel.model.close()
     #expect(updates.panel.window?.isVisible == false)
+    #expect(answers == [.install, .install], "Later only hides the window")
     // Check for Updates brings it back, still able to quit.
     updates.showUpdateInFocus()
     #expect(updates.panel.window?.isVisible == true)
