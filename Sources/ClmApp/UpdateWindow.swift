@@ -187,7 +187,10 @@ final class UpdateWindow: NSObject, NSWindowDelegate {
         guard window.isVisible else { return window.setFrame(frame, display: false) }
         // The window was read out when it opened; what it says now is not, by itself.
         AccessibilityNotification.Announcement([view.title, view.detail].compactMap(\.self).joined(separator: "\n")).post()
-        guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return window.setFrame(frame, display: true) }
+        // macOS runs no animation for a window nobody can see, as behind a locked screen: it would keep its old size.
+        guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion, window.occlusionState.contains(.visible) else {
+            return window.setFrame(frame, display: true)
+        }
         NSAnimationContext.runAnimationGroup { context in
             context.duration = Motion.window
             context.timingFunction = CAMediaTimingFunction(name: .easeOut)
