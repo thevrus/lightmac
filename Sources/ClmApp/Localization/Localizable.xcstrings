@@ -7545,6 +7545,40 @@
         }
       }
     },
+    "%1$@ grew by %2$@ since the last scan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: seit dem letzten Scan um %2$@ gewachsen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ grew by %2$@ since the last scan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: creció %2$@ desde el último escaneo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : %2$@ de plus depuis la dernière analyse"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@は前回のスキャンから%2$@増えました"
+          }
+        }
+      }
+    },
     "Files over 250 MB, and files over 50 MB you have not opened in 6 months. Apps, photo libraries, app data and code projects are left out.": {
       "localizations": {
         "de": {
@@ -17955,36 +17989,36 @@
         }
       }
     },
-    "Leaves the Trash on %@. Until then, Undo puts everything back.": {
+    "The space is free once this leaves the Trash on %@, or when you empty it. Until then, Undo puts everything back.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verlässt den Papierkorb am %@. Bis dahin holt Rückgängig alles zurück."
+            "value": "Der Platz ist frei, sobald dies am %@ den Papierkorb verlässt oder wenn du ihn leerst. Bis dahin holt Rückgängig alles zurück."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leaves the Trash on %@. Until then, Undo puts everything back."
+            "value": "The space is free once this leaves the Trash on %@, or when you empty it. Until then, Undo puts everything back."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sale de la Papelera el %@. Hasta entonces, Deshacer lo devuelve todo."
+            "value": "El espacio queda libre cuando esto salga de la Papelera el %@, o cuando la vacíes. Hasta entonces, Deshacer lo devuelve todo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quitte la Corbeille le %@. D’ici là, Annuler remet tout en place."
+            "value": "L’espace est libéré quand ceci quitte la Corbeille le %@, ou quand tu la vides. D’ici là, Annuler remet tout en place."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@にゴミ箱から消えます。それまでは「元に戻す」ですべて戻せます。"
+            "value": "%@にゴミ箱から消えるか、ゴミ箱を空にすると、空き容量が増えます。それまでは「元に戻す」ですべて戻せます。"
           }
         }
       }
@@ -20773,6 +20807,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "ゴミ箱を空にする"
+          }
+        }
+      }
+    },
+    "Empty the Trash to free the space. Until then, Undo puts everything back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leere den Papierkorb, um den Platz freizugeben. Bis dahin holt Rückgängig alles zurück."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty the Trash to free the space. Until then, Undo puts everything back."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vacía la Papelera para liberar el espacio. Hasta entonces, Deshacer lo devuelve todo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vide la Corbeille pour libérer l’espace. D’ici là, Annuler remet tout en place."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空き容量を増やすには、ゴミ箱を空にしてください。それまでは「元に戻す」ですべて戻せます。"
           }
         }
       }

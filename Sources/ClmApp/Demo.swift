@@ -292,8 +292,9 @@
                 await app.clean.scan()
             case .first:
                 break
-            case .found:
+            case .found, .grew:
                 app.go(.clean)
+                await app.clean.showPrevious()
                 await app.clean.scan()
             case .deep, .deeponly, .deepsecond:
                 // The made-up developer Mac: its recently used caches are rows of Clean's one number.

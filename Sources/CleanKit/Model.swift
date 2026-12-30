@@ -76,6 +76,8 @@ public struct Report: Codable, Sendable {
     public var scannedAt: Int64
     public var seconds: Double
     public var items: [Item]
+    /// What the scan looked at and left out (`Scanner.scope`). Two reports with the same one can be compared; nil with none.
+    public var scope: String? = nil
 
     public func bytes(upTo plan: Plan) -> UInt64 {
         items.filter { $0.tier <= plan.maxTier }.reduce(0) { $0 + $1.bytes }

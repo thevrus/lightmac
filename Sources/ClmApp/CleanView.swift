@@ -107,7 +107,10 @@ struct CleanView: View {
                 if case .found = model.phase { CleanLinks() }
                 // The button is what a press touched: it never fades along with the page.
                 CleanButton().answersAtOnce(to: model.result)
-                if case .found = model.phase { MoreToRemove() }
+                if case .found = model.phase {
+                    MoreToRemove()
+                    WhatGrew()
+                }
                 if model.canRetryUndo { UndoAgain() }
                 // The caption under the button: quiet, centred, on the page; no pinned footer.
                 VStack(spacing: Space.line) { SafetyNote() }
@@ -173,6 +176,21 @@ struct MoreToRemove: View {
                     ? L10n.t("1 more thing you could remove (%@)", size)
                     : L10n.t("%lld more things you could remove (%@)", left.count, size)
             ) { app.open(.list(.review)) }
+            .heroLinks()
+        }
+    }
+}
+
+/// Under that, quiet: what took the most new space since the scan before. Opens the list that holds it.
+struct WhatGrew: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        if let grew = app.clean.grewLine {
+            Button(grew.text) {
+                app.clean.listSearch = grew.search
+                app.open(.list(grew.list))
+            }
             .heroLinks()
         }
     }
@@ -291,7 +309,7 @@ struct CleanStatus: View {
                 } else if !model.trashEmptied, let day = app.settings.leavesTrash(record) {
                     Text(
                         L10n.t(
-                            "Leaves the Trash on %@. Until then, Undo puts everything back.",
+                            "The space is free once this leaves the Trash on %@, or when you empty it. Until then, Undo puts everything back.",
                             day.formatted(.dateTime.month(.wide).day())))
                 } else {
                     Text(

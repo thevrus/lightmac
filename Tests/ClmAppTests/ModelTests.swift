@@ -265,6 +265,32 @@ private final class SteppedScanner: ScanService, @unchecked Sendable {
     #expect(model.previous == nil)
 }
 
+@MainActor @Test func cleanSaysWhatGrewSinceTheLastScanAndWhichListHoldsIt() async throws {
+    let was = Report(scannedAt: 1, seconds: 1, items: [item("/h/a", 1_000_000_000)], scope: "fake")
+    let now = Report(scannedAt: 2, seconds: 1, items: [item("/h/a", 1_000_000_000), item("/h/r", 6_000_000_000, .review)])
+    let services = Services.fakes(scanner: FakeScanService(report: now), lastReport: was)
+    let model = CleanModel(services: services, removals: Removals(), settings: settings())
+    await model.showPrevious()
+    await model.scan()
+    let grew = try #require(model.grewLine)
+    #expect(grew.text == "/h/r grew by 6.0 GB since the last scan" && grew.list == .review && grew.search == "/h/r")
+    // Scanned again with nothing new, there is nothing to say; nor after a first scan.
+    await model.scan()
+    #expect(model.grewLine == nil)
+    let first = CleanModel(services: .fakes(scanner: FakeScanService(report: now)), removals: Removals(), settings: settings())
+    await first.scan()
+    #expect(first.grewLine == nil)
+    // What an undo put back did not grow, and a list with something hidden from it is no measure.
+    let undone = Removals()
+    let after = CleanModel(services: services, removals: undone, settings: settings())
+    await after.showPrevious()
+    _ = try? await undone.undo("x", with: services.remover)
+    await after.scan()
+    #expect(after.grewLine == nil && after.report?.scope != nil)
+    after.applyIgnores(IgnoreList(paths: ["/h/r"]))
+    #expect(after.report?.scope == nil)
+}
+
 @MainActor @Test func undoOffersTheNewestRemovalWhateverTheHistoryOrder() async throws {
     let remover = RecordingRemover()
     let old = try await remover.execute(RemovalPlan(items: [item("/h/old", 1)], refused: []))

@@ -532,6 +532,7 @@ extension Services {
             remover: remover,
             uninstaller: FakeUninstaller(apps: [FakeUninstaller.slack, FakeUninstaller.xcode] + demoApps),
             dependencies: { .demo },
+            lastReport: step == .grew ? Fakes.beforeGrowth : nil,
             // What `Fakes.buildMac` puts in the Trash.
             trash: TrashControl(usage: { TrashShare(fromClmfm: 0, total: 7_300_000_000) }, empty: { _, _ in nil }),
             fullDiskAccess: !settings.noFullDiskAccess,

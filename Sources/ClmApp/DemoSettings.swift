@@ -31,6 +31,8 @@ enum DemoStep: String, CaseIterable, Sendable {
     case home
     case first
     case found
+    /// Clean after a scan that found more than the one before: the line that says what grew.
+    case grew
     case deep
     case deeponly
     case deepsecond

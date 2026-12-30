@@ -1,5 +1,6 @@
 import Darwin
 import Dispatch
+import CryptoKit
 import Foundation
 
 public struct ScanOptions: Sendable {
@@ -153,11 +154,13 @@ public struct Scanner: Sendable {
         shown.formUnion(expansion.items.filter { $0.bytes >= options.minBytes }.map(\.path))
         items += expansion.items
         Self.holdAtFloor(&items, rules: catalog.enabled)
-        items = (options.ignore ?? IgnoreList.load()).apply(items).filter { !young.contains($0.path) }
+        let ignore = options.ignore ?? IgnoreList.load()
+        items = ignore.apply(items).filter { !young.contains($0.path) }
         items.sort { $0.bytes > $1.bytes }
         let seconds = Date().timeIntervalSince(start)
-        let all = Report(scannedAt: options.now, seconds: seconds, items: items)
-        let report = Report(scannedAt: options.now, seconds: seconds, items: items.filter { shown.contains($0.path) })
+        let scope = Self.scope(catalog, minBytes: options.minBytes, ignore: ignore, home: home)
+        let all = Report(scannedAt: options.now, seconds: seconds, items: items, scope: scope)
+        let report = Report(scannedAt: options.now, seconds: seconds, items: items.filter { shown.contains($0.path) }, scope: scope)
         var stats = measured.stats
         if var index = measured.index, let url = options.index.url {
             index.report = report
@@ -191,6 +194,30 @@ public struct Scanner: Sendable {
     /// caller's filter (a broken launch agent is a few hundred bytes), never to hide more.
     static func minBytes(_ rule: Rule, _ options: ScanOptions) -> UInt64 {
         min(options.minBytes, rule.min_bytes.map { UInt64(max(0, $0)) } ?? .max)
+    }
+
+    /// Changes when a scan would find or show something else on the same disk: other rules, another size floor, another
+    /// hidden list, or Full Disk Access given or taken away. Nil when the hidden list cannot be read.
+    static func scope(_ catalog: Catalog, minBytes: UInt64, ignore: IgnoreList, home: String) -> String? {
+        guard !ignore.damaged else { return nil }
+        // Every field of every rule: what a rule finds depends on nearly all of them.
+        let rules = Data(catalog.enabled.map(Self.written).joined(separator: "\n").utf8)
+        let rest = [
+            "\(minBytes)", "\(ProblemReport.diskAccess(home: home))", ignore.paths.sorted().joined(separator: "\n"),
+            ignore.rules.sorted().joined(separator: "\n"),
+        ]
+        // Hashed: the report is saved and printed as JSON, and the hidden list is nobody else's business.
+        return SHA256.hash(data: rules + Data(rest.joined(separator: "\u{0}").utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// A rule in words that are the same at every launch: a dictionary's own order is not. Without the note on how it was
+    /// checked, which changes nothing it finds.
+    private static func written(_ rule: Rule) -> String {
+        var rule = rule
+        let contains = (rule.contains ?? [:]).map { "\($0)=\($1)" }.sorted()
+        let params = (rule.params ?? [:]).map { "\($0)=\($1)" }.sorted()
+        (rule.contains, rule.params, rule.verification) = (nil, nil, nil)
+        return "\(rule)\(contains)\(params)"
     }
 
     /// Changes when the rules that pick paths change, or the home folder does.

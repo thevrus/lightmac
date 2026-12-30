@@ -37,6 +37,8 @@ final class Removals {
     @ObservationIgnored var onJournalChanged: (@MainActor () async -> Void)?
     /// Told before every Undo, whether or not it works: what the person wanted back never leaves the Trash by itself.
     @ObservationIgnored var onUndo: ((String) -> Void)?
+    /// How many Undos were asked for since launch.
+    @ObservationIgnored private(set) var undos = 0
 
     @ObservationIgnored private var workers: [(name: String, busy: @MainActor () -> Bool)] = []
     /// Removals inside `exclusive`, the one at work and those waiting at the gate.
@@ -67,6 +69,7 @@ final class Removals {
     func undo(_ id: String, with remover: any Remover, name: String? = nil) async throws -> UndoResult {
         if let late = tooLate(id) { return late }
         onUndo?(id)
+        undos += 1
         return try await exclusive(name: name) { try await remover.undo(id) }
     }
 
@@ -74,6 +77,7 @@ final class Removals {
     func undo(_ id: String, with remover: UninstallRemover, name: String? = nil) async throws -> UndoResult {
         if let late = tooLate(id) { return late }
         onUndo?(id)
+        undos += 1
         return try await exclusive(name: name) { try await remover.undo(id) }
     }
 

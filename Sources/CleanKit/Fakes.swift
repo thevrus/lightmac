@@ -73,6 +73,17 @@ public enum Fakes {
     }()
 }
 
+extension Fakes {
+    /// The sample report as the scan before might have found it: its biggest item 6 GB smaller, or gone.
+    public static var beforeGrowth: Report {
+        var before = report
+        before.scope = "fake"
+        guard let i = before.items.indices.max(by: { before.items[$0].bytes < before.items[$1].bytes }) else { return before }
+        before.items[i].measure.bytes -= min(before.items[i].bytes, 6_000_000_000)
+        return before
+    }
+}
+
 public struct FakeScanService: ScanService {
     public var report: Report
     public init(report: Report = Fakes.report) { self.report = report }
@@ -81,6 +92,7 @@ public struct FakeScanService: ScanService {
         // A scan just ran: it is dated now, not when the sample was written.
         var fresh = report
         fresh.scannedAt = Int64(Date().timeIntervalSince1970)
+        fresh.scope = fresh.scope ?? "fake"
         return fresh
     }
 }

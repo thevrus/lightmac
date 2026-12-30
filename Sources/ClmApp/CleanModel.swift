@@ -90,6 +90,18 @@ final class CleanModel {
     @ObservationIgnored var runningApps: @Sendable () -> [String: String] = { QuitHint.regularApps() }
     /// The scan before the one on screen, for "what grew?".
     private(set) var earlier: Report?
+    /// What grew most since then, by a gigabyte or more. Worked out once, when a scan ends.
+    private(set) var growth: Growth?
+    @ObservationIgnored private var undosSeen = 0
+
+    /// "Xcode build files grew by 6 GB since the last scan", and the list that holds it.
+    var grewLine: (text: String, list: DetailsFilter, search: String)? {
+        guard let growth, let item = report?.items.first(where: { $0.path == growth.item }),
+            let list = [DetailsFilter.clean, .review, .kept].first(where: { items($0).contains { $0.path == item.path } })
+        else { return nil }
+        let name = services.askRules.first { $0.id == growth.rule }?.name ?? item.name
+        return (L10n.t("%1$@ grew by %2$@ since the last scan", name, growth.grewBy.bytesText), list, item.name)
+    }
     /// Items an answer in Ask pointed at, listed on Clean until dismissed. Looking only: they change no plan.
     var shown: [AskItem] = []
     var details: DetailsFilter? {
@@ -245,6 +257,8 @@ final class CleanModel {
         if let r = report {
             var kept = r
             kept.items = list.apply(r.items)
+            // Without all it found, it is no measure for the next scan (`Growth`).
+            if kept.items.count < r.items.count { kept.scope = nil }
             report = kept
         }
         if let p = planned {
@@ -566,6 +580,11 @@ final class CleanModel {
         report = scan.report
         everything = scan.all
         earlier = before
+        let now = scan.report
+        // What an undo put back since is bigger again, but it did not grow.
+        let putBack = removals.undos != undosSeen
+        undosSeen = removals.undos
+        growth = putBack ? nil : await Background.run { before.flatMap { Growth.most(from: $0, to: now) } }
         if let report { onScanned?(report) }
         phase = .planning
         // Clean's own plan is junk, cold and idle only (AGENTS.md); the recently used rows are added beside it and judged
