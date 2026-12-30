@@ -181,6 +181,54 @@ private let oneClick: Set<Tier> = [.junk, .cold, .idle]
     #expect(got[".cache/pypoetry"]?.0 == .review)
 }
 
+@Test func whatDenoProgramsSavedIsNeverOneClick() {
+    let t = Tree()
+    t.file("Library/Caches/deno/npm/registry.npmjs.org/a.tgz")
+    t.file("Library/Caches/deno/location_data/abc/kv.sqlite3")
+    t.file(".cache/deno/deps/a.js")
+    t.file(".cache/deno/deno_history.txt")
+    let rules = ["deno.cache", "clmfm.deno.caches"].map { here(rule($0), t) }
+    let got = tiers(
+        rules.flatMap { Scanner.candidates($0) }
+            + [Candidate(path: t.root + "/Library/Caches/deno/location_data/abc", rule: rule("system.app-caches"), fromEach: true)],
+        home: t.root)
+    for p in ["Library/Caches/deno", ".cache/deno", "Library/Caches/deno/location_data/abc"] { #expect(got[p]?.0 == .review, "\(p)") }
+    // The downloads beside them still go.
+    for p in ["Library/Caches/deno/npm", ".cache/deno/deps"] { #expect(got[p]?.0 == .cold, "\(p)") }
+    #expect(!got.keys.contains { $0.hasSuffix("/location_data") || $0.hasSuffix("/deno_history.txt") })
+    // Nothing saved: the whole cache goes, as before.
+    let u = Tree()
+    u.file("Library/Caches/deno/npm/a.tgz")
+    #expect(tiers(Scanner.candidates(here(rule("deno.cache"), u)), home: u.root)["Library/Caches/deno"]?.0 == .cold)
+}
+
+@Test func aPnpmStoreProjectsRunFromIsNeverOneClick() {
+    func tier(_ files: [String], _ path: String) -> Tier? {
+        let t = Tree()
+        for f in files { t.file(f) }
+        return tiers(Scanner.candidates(here(rule("pnpm.store"), t)), home: t.root)[path]?.0
+    }
+    let link = "links/@/react/19.0.0/abc/node_modules/react/index.js"
+    #expect(tier(["Library/pnpm/store/v10/files/00/a"], "Library/pnpm/store") == .cold)
+    #expect(tier(["Library/pnpm/store/v10/files/00/a", "Library/pnpm/store/v10/" + link], "Library/pnpm/store") == .review)
+    // From v11 on, `links` or not: Python environments and crates that projects link to live there too.
+    #expect(tier(["Library/pnpm/store/v11/files/00/a"], "Library/pnpm/store") == .review)
+    #expect(tier([".local/share/pnpm/store/v12/files/00/a"], ".local/share/pnpm/store") == .review)
+    #expect(tier(["Library/pnpm/store/v11-rc/files/00/a"], "Library/pnpm/store") == .review)
+    // Listed version by version: the old one goes, the one in use stays.
+    let both = [".pnpm-store/v3/files/00/a", ".pnpm-store/v11/files/00/a"]
+    #expect(tier(both, ".pnpm-store/v3") == .cold)
+    #expect(tier(both, ".pnpm-store/v11") == .review)
+    // A broader or a narrower rule cannot take it either.
+    let t = Tree()
+    t.file("Library/pnpm/store/v11/" + link)
+    let any = rule("system.app-caches")
+    let got = tiers(
+        ["Library/pnpm", "Library/pnpm/store/v11/links"].map { Candidate(path: t.root + "/" + $0, rule: any, fromEach: false) },
+        home: t.root)
+    for p in ["Library/pnpm", "Library/pnpm/store/v11/links"] { #expect(got[p]?.0 == .review, "\(p)") }
+}
+
 /// Only the real path counts: `..` or a link out of a cache folder is not in one.
 @Test func aTaggedFolderReachedThroughACacheFolderIsStillTheUsers() throws {
     let t = Tree()
@@ -301,14 +349,16 @@ private func cargoProject(_ t: Tree, _ p: String) {
 
 @Test func anOldPartOfACacheUsedTodayIsNotOneClick() {
     let t = Tree()
-    let parts = ["Library/Caches/pdm/http", "Library/Caches/Coursier/v1"]
-    for p in parts + ["Library/Caches/pdm/wheels", "Library/Caches/Coursier/v2"] { t.file(p + "/x") }
+    let parts = ["Library/Caches/pdm/http", "Library/Caches/Coursier/v1", "Library/Caches/deno/npm"]
+    for p in parts + ["Library/Caches/pdm/wheels", "Library/Caches/Coursier/v2", "Library/Caches/deno/location_data/a"] { t.file(p + "/x") }
     var options = ScanOptions()
     options.minBytes = 0
     options.index = .off
     options.ignore = IgnoreList()
     options.home = t.root
-    let rules = ["hatch.cache", "jvm.other-caches", "clmfm.pdm.caches", "clmfm.coursier.downloads"].map { here(rule($0), t) }
+    let rules = [
+        "hatch.cache", "jvm.other-caches", "deno.cache", "clmfm.pdm.caches", "clmfm.coursier.downloads", "clmfm.deno.caches",
+    ].map { here(rule($0), t) }
     func scan() -> [String: Tier] {
         let items = Scanner(catalog: Catalog(rules: rules), options: options).runAll(progress: nil).all.items
         return Dictionary(uniqueKeysWithValues: items.map { (String($0.path.dropFirst(t.root.count + 1)), $0.tier) })
@@ -318,6 +368,7 @@ private func cargoProject(_ t: Tree, _ p: String) {
     for p in parts { #expect(unused[p] == .cold, "\(p)") }
     t.file("Library/Caches/pdm/wheels/new.whl")
     t.file("Library/Caches/Coursier/v2/new")
+    t.file("Library/Caches/deno/location_data/a/new")
     let used = scan()
     for p in parts { #expect(used[p] == .hot, "\(p)") }
 }

@@ -34,7 +34,7 @@ scripts/bench/speed.sh --real              # the same on your own home, only whe
 
 ## Last recorded result
 
-2026-12-22, clm at `e2199645`, `CLM_RECENT=1`, macOS 27.3: 54 of 62 junk cases in the plan, 0 of 73 traps taken. Three runs with `CLM_RECENT=1` and one without gave the same counts.
+2026-12-30, clm at `54746be` plus the Deno and pnpm holds, `CLM_RECENT=1`, macOS 27.3.1: 55 of 63 junk cases in the plan, 0 of 75 traps taken. A run without `CLM_RECENT=1` took no trap either.
 
 No real-home total is current: the last measured ones are older than the rules.
 

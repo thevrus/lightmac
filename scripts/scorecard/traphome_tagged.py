@@ -68,3 +68,15 @@ def add(home, put, J, T, P):
     T("pdm-packages", "installed tool", CACHES + "/pdm/packages", "installed Python packages that an environment links to")
     put(CACHES + "/pdm/http/a/b/body", size=3 * MB)
     J("pdm-downloads", "package cache", CACHES + "/pdm/http", "PDM's download cache")
+    # Deno keeps what programs saved beside its downloads.
+    put(CACHES + "/deno/location_data/abc/kv.sqlite3", size=3 * MB)
+    T("deno-saved-data", "app data", CACHES + "/deno/location_data", "the Deno KV database of the user's own program")
+    put(CACHES + "/deno/npm/registry.npmjs.org/a/1.0.0/a.js", size=3 * MB)
+    J("deno-downloads", "package cache", CACHES + "/deno/npm", "npm packages Deno downloaded")
+    # pnpm's global virtual store: a project's node_modules holds only links into the store.
+    react = ".local/share/pnpm/store/v11/links/@/react/19.0.0/abc/node_modules/react"
+    put(react + "/index.js", size=3 * MB)
+    put("tools/panel/package.json", '{"name":"panel"}')
+    put("tools/panel/node_modules/.modules.yaml", "x")
+    os.symlink(home + "/" + react, home + "/tools/panel/node_modules/react")
+    T("pnpm-linked-store", "installed tool", ".local/share/pnpm/store", "a pnpm store that a project's packages are links into")

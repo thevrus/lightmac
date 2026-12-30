@@ -25,6 +25,8 @@ public enum KeepSafe {
                     ?? (passesOutsideHome(c) ? nil : outsideHome(c.path, home: home))
                     ?? onlyTagged(c, home: home)
                     ?? holdsInstalledTools(c.path, home: home)
+                    ?? holdsSavedData(c.path, home: home)
+                    ?? holdsLinkedPackages(c.path, home: home)
                     ?? providerFoundUserData(c)
                     ?? editedMailCopy(c)
                     ?? (c.rule.kind == .path ? reason(c.path, home: home) : nil)
@@ -255,6 +257,55 @@ public enum KeepSafe {
         ".cache/pypoetry/virtualenvs",
         ".gradle/jdks",
     ]
+
+    // MARK: Saved data inside a cache folder
+
+    /// Deno keeps what programs saved beside its downloads: `location_data` is their localStorage, Deno KV and Cache API
+    /// storage (`origin_data_folder_path` in Deno's deno_dir.rs), `deno_history.txt` what was typed in its prompt.
+    /// Nothing makes those again. The rest of the cache is offered by `Rules/clmfm/caches.toml`.
+    static func holdsSavedData(_ path: String, home: String) -> String? {
+        for rel in savedData {
+            guard let place = place(path, of: home + "/" + rel) else { continue }
+            return "\(place) ~/\(rel), which Deno saved and cannot download again"
+        }
+        return nil
+    }
+
+    private static let savedData = ["Library/Caches/deno", ".cache/deno"].flatMap { [$0 + "/location_data", $0 + "/deno_history.txt"] }
+
+    // MARK: Packages that projects link to
+
+    /// A pnpm store is more than downloads when projects run from it. With the global virtual store (pnpm.io/global-virtual-store)
+    /// a project's `node_modules` holds only links into `<store>/v<N>/links`, and newer releases keep Python environments
+    /// and Cargo crates there that projects link to as well. So every store from v11 on waits for the user, and an older one
+    /// when it has `links`. `pnpm store prune` is the safe way to shrink one: it removes only what no project uses.
+    static func holdsLinkedPackages(_ path: String, home: String) -> String? {
+        for base in pnpmStores {
+            let store = home + "/" + base
+            // Asked before reading anything: most candidates are nowhere near a pnpm store.
+            guard place(path, of: store) != nil else { continue }
+            guard let entries = Dir.read(store) else { return "could not read ~/\(base) to check which projects use it" }
+            for name in entries.map(\.name).sorted() where name.hasPrefix("v") {
+                // A name that is no plain number ("v11-rc") cannot be shown to be old, so it waits as well.
+                guard (Int(name.dropFirst()) ?? .max) >= 11 || Paths.exists(store + "/" + name + "/links"),
+                    let place = place(path, of: store + "/" + name)
+                else { continue }
+                return "\(place) ~/\(base)/\(name), and projects may run from it. pnpm store prune removes only what none uses"
+            }
+        }
+        return nil
+    }
+
+    private static let pnpmStores = ["Library/pnpm/store", ".local/share/pnpm/store", ".pnpm-store"]
+
+    /// "inside" when `path` is below `inner`, "holds" when it is `inner` or above it and `inner` exists, else nil.
+    private static func place(_ path: String, of inner: String) -> String? {
+        let p = path.lowercased()
+        let i = inner.lowercased()
+        if p.hasPrefix(i + "/") { return "inside" }
+        guard p == i || i.hasPrefix(p + "/"), Paths.exists(inner) else { return nil }
+        return "holds"
+    }
 
     // MARK: What providers find
 

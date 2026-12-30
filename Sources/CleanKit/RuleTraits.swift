@@ -27,6 +27,7 @@ struct RuleTraits: Sendable {
     static let byRule: [String: RuleTraits] = [
         "clmfm.coursier.downloads": RuleTraits(partOfCache: true),
         "clmfm.pdm.caches": RuleTraits(partOfCache: true),
+        "clmfm.deno.caches": RuleTraits(partOfCache: true),
         "system.homebrew-cache": RuleTraits(wayBack: "Homebrew downloads what it needs at the next install"),
         "clmfm.simulator.system-data": RuleTraits(partOf: "simulator.devices"),
         "system.mail-downloads": RuleTraits(mailCopy: true, mailException: true),

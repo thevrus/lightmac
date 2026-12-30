@@ -15,12 +15,12 @@ Open it and drag LightMac to Applications. Apple has not notarized this version 
 
 A cleaner deletes files on your Mac. You should not have to take its word for it.
 
-**It finds the junk and leaves your files.** We built a test home folder with 62 kinds of junk and 73 traps: things that look like junk and are not, such as a database inside a cache folder or a project with unsaved work.
+**It finds the junk and leaves your files.** We built a test home folder with 63 kinds of junk and 75 traps: things that look like junk and are not, such as a database inside a cache folder or a project with unsaved work.
 
-| Our test, December 22, 2026 | Result |
+| Our test, December 30, 2026 | Result |
 | --- | --- |
-| Kinds of junk found | **54 of 62** |
-| Traps taken | **0 of 73** |
+| Kinds of junk found | **55 of 63** |
+| Traps taken | **0 of 75** |
 
 It is our own test, so do not trust it blindly: the traps and the scoring are in [`scripts/scorecard`](scripts/scorecard), and you can run it yourself.
 

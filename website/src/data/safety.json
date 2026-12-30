@@ -5048,6 +5048,19 @@
       "afterDays" : 3,
       "autoClean" : true,
       "category" : "caches",
+      "comesBack" : "Refilled the next time Deno runs the program",
+      "id" : "clmfm.deno.caches",
+      "name" : "Deno caches",
+      "places" : [
+        "~/Library/Caches/deno",
+        "~/.cache/deno"
+      ],
+      "tier" : "by-age"
+    },
+    {
+      "afterDays" : 3,
+      "autoClean" : true,
+      "category" : "caches",
       "comesBack" : "deno install / deno cache",
       "id" : "deno.cache",
       "name" : "Deno cache",
