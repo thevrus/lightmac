@@ -224,7 +224,24 @@ function aiTools(): string {
   ].join("");
 }
 
+/** Five apps side by side on one shelf, each a different size; one of them is ours. */
+function compared(): string {
+  const shelf: Box = { x: 0, y: 0, z: 0, w: 250, d: 60, h: 8, r: 9 };
+  const heights = [58, 34, 42, 26, 50];
+  const s = scene({ ...shelf, h: 66 });
+  const [W, D] = [34, 34];
+  const at = (i: number) => 14 + i * 47;
+  return [
+    s.slab(shelf),
+    ...heights.map((h, i) => {
+      const box: Box = { x: at(i), y: 13, z: 8, w: W, d: D, h, r: 8 };
+      return s.slab(box, i === heights.length - 1 ? "hot" : "") + s.lay([at(i) + W / 2, 13 + D / 2, 8 + h], `<circle class="etch" r="8"/>`);
+    }),
+  ].join("");
+}
+
 const DRAWINGS: Record<string, () => string> = {
+  "mac-cleaners-compared": compared,
   "a-full-disk-is-only-one-reason-a-mac-is-slow": fiveReasons,
   "what-starts-with-your-mac-besides-apple": startsWithMac,
   "what-system-data-on-your-mac-is-made-of": systemData,
