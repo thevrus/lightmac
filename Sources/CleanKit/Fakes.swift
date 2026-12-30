@@ -77,10 +77,17 @@ extension Fakes {
     /// The sample report as the scan before might have found it: its biggest item 6 GB smaller, or gone.
     public static var beforeGrowth: Report {
         var before = report
-        before.scope = "fake"
         guard let i = before.items.indices.max(by: { before.items[$0].bytes < before.items[$1].bytes }) else { return before }
         before.items[i].measure.bytes -= min(before.items[i].bytes, 6_000_000_000)
-        return before
+        return comparable(before)
+    }
+
+    /// `report` with what a real scan writes beside its items, so two fakes can be compared.
+    static func comparable(_ report: Report, scope: String? = "fake") -> Report {
+        var r = report
+        r.scope = scope
+        r.totals = Dictionary(r.items.map { ($0.rule, $0.bytes) }, uniquingKeysWith: +)
+        return r
     }
 }
 
@@ -92,7 +99,7 @@ public struct FakeScanService: ScanService {
         // A scan just ran: it is dated now, not when the sample was written.
         var fresh = report
         fresh.scannedAt = Int64(Date().timeIntervalSince1970)
-        fresh.scope = fresh.scope ?? "fake"
+        if fresh.scope == nil { fresh = Fakes.comparable(fresh) }
         return fresh
     }
 }

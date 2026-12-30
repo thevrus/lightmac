@@ -148,6 +148,7 @@ private let mixed = [cache("g", 2_000_000_000), cache("g/old", 600_000_000, .col
     #expect(app.clean.chosenBytes == 100_000_000 && app.clean.chosen.map(\.path) == [home + "/j"])
     #expect(app.clean.items(.clean).map(\.path) == [home + "/j"])
     await app.deep.undo()
+    #expect(app.removals.undos == 1, "Clean is told, and what stays in the Trash is not deleted by itself")
     #expect(app.clean.chosenBytes == 2_700_000_000 && app.clean.chosen.count == 2, "Undo brings Clean’s items back")
     #expect(app.deep.bytes == 2_000_000_000)
 }

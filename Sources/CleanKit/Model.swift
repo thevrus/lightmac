@@ -78,6 +78,9 @@ public struct Report: Codable, Sendable {
     public var items: [Item]
     /// What the scan looked at and left out (`Scanner.scope`). Two reports with the same one can be compared; nil with none.
     public var scope: String? = nil
+    /// Bytes by rule, over all the scan measured but what is hidden or in the Trash: also what is too small or too new to
+    /// list. For `Growth`: the items alone would seem to grow when one passes such a line.
+    public var totals: [String: UInt64]? = nil
 
     public func bytes(upTo plan: Plan) -> UInt64 {
         items.filter { $0.tier <= plan.maxTier }.reduce(0) { $0 + $1.bytes }

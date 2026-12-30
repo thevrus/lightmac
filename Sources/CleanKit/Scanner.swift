@@ -155,12 +155,16 @@ public struct Scanner: Sendable {
         items += expansion.items
         Self.holdAtFloor(&items, rules: catalog.enabled)
         let ignore = options.ignore ?? IgnoreList.load()
-        items = ignore.apply(items).filter { !young.contains($0.path) }
+        items = ignore.apply(items)
+        // Summed plainly: what is listed by itself was taken off the folder around it.
+        let totals = Dictionary(items.lazy.filter { !CleanPlanner.inTrash($0) }.map { ($0.rule, $0.bytes) }, uniquingKeysWith: +)
+        items = items.filter { !young.contains($0.path) }
         items.sort { $0.bytes > $1.bytes }
         let seconds = Date().timeIntervalSince(start)
         let scope = Self.scope(catalog, minBytes: options.minBytes, ignore: ignore, home: home)
-        let all = Report(scannedAt: options.now, seconds: seconds, items: items, scope: scope)
-        let report = Report(scannedAt: options.now, seconds: seconds, items: items.filter { shown.contains($0.path) }, scope: scope)
+        let all = Report(scannedAt: options.now, seconds: seconds, items: items, scope: scope, totals: totals)
+        let report = Report(
+            scannedAt: options.now, seconds: seconds, items: items.filter { shown.contains($0.path) }, scope: scope, totals: totals)
         var stats = measured.stats
         if var index = measured.index, let url = options.index.url {
             index.report = report
@@ -196,14 +200,16 @@ public struct Scanner: Sendable {
         min(options.minBytes, rule.min_bytes.map { UInt64(max(0, $0)) } ?? .max)
     }
 
-    /// Changes when a scan would find or show something else on the same disk: other rules, another size floor, another
+    /// Changes when a scan would find or show something else on the same disk: other rules or another version, another size floor, another
     /// hidden list, or Full Disk Access given or taken away. Nil when the hidden list cannot be read.
     static func scope(_ catalog: Catalog, minBytes: UInt64, ignore: IgnoreList, home: String) -> String? {
         guard !ignore.damaged else { return nil }
         // Every field of every rule: what a rule finds depends on nearly all of them.
         let rules = Data(catalog.enabled.map(Self.written).joined(separator: "\n").utf8)
+        // The app's version: an update can also change what the code finds for a rule.
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
         let rest = [
-            "\(minBytes)", "\(ProblemReport.diskAccess(home: home))", ignore.paths.sorted().joined(separator: "\n"),
+            version, "\(minBytes)", "\(ProblemReport.diskAccess(home: home))", ignore.paths.sorted().joined(separator: "\n"),
             ignore.rules.sorted().joined(separator: "\n"),
         ]
         // Hashed: the report is saved and printed as JSON, and the hidden list is nobody else's business.

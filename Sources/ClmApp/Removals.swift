@@ -65,12 +65,20 @@ final class Removals {
         }
     }
 
-    /// Puts a removal back, behind the gate, with the remover the screen chose.
-    func undo(_ id: String, with remover: any Remover, name: String? = nil) async throws -> UndoResult {
-        if let late = tooLate(id) { return late }
+    /// Puts a removal back, behind the gate, with the remover the screen chose. `ended` runs before anyone waiting is woken.
+    func undo(
+        _ id: String, with remover: any Remover, name: String? = nil, ended: @MainActor () -> Void = {}
+    ) async throws -> UndoResult {
+        if let late = tooLate(id) {
+            ended()
+            return late
+        }
         onUndo?(id)
         undos += 1
-        return try await exclusive(name: name) { try await remover.undo(id) }
+        return try await exclusive(name: name) {
+            defer { ended() }
+            return try await remover.undo(id)
+        }
     }
 
     /// The same with the uninstall remover, which may reach a Homebrew Caskroom. It is not a `Remover`.

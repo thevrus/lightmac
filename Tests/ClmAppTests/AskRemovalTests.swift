@@ -151,7 +151,7 @@ private struct Fixed: Asker {
     let removed = chat.removal.removals(in: chat.turn)[0]
     #expect(AskRemoval.line(removed).contains("moved to the Trash") && chat.removal.canUndo(removed))
     await chat.removal.undo(removed)
-    #expect(chat.remover.history()[0].undone && !chat.removal.isMoved("/h/models"))
+    #expect(chat.remover.history()[0].undone && !chat.removal.isMoved("/h/models") && chat.removal.work == nil)
     #expect(AskRemoval.line(chat.removal.removals[0]) == "Put back" && chat.removal.canPick(chat.picked("models")[0]))
 }
 

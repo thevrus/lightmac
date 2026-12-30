@@ -204,7 +204,7 @@ final class DeepCleanModel {
         guard let record, canUndo, !working else { return }
         working = true
         do {
-            let result = try await removals.exclusive(name: "deep") { try await services.remover.undo(record.id) }
+            let result = try await removals.undo(record.id, with: services.remover, name: "deep")
             notBack = result.failed
             back.formUnion(result.restored)
             if !result.restored.isEmpty { services.sounds.play(.undone) }

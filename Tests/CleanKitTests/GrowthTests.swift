@@ -9,10 +9,13 @@ private func item(_ path: String, _ rule: String, _ bytes: UInt64) -> Item {
     var m = Measure()
     m.bytes = bytes
     return Item(
-        path: path, rule: rule, name: rule, group: "g", bucket: "caches", cost: .rebuild, tier: .cold, reasons: [], rebuild: nil, measure: m)
+        path: path, rule: rule, name: rule, group: "g", bucket: "caches", cost: .rebuild, tier: .cold, reasons: [], rebuild: nil,
+        measure: m)
 }
 
-private func report(_ items: [Item], scope: String? = "s") -> Report { Report(scannedAt: 1, seconds: 0, items: items, scope: scope) }
+private func report(_ items: [Item], scope: String? = "s") -> Report {
+    Fakes.comparable(Report(scannedAt: 1, seconds: 0, items: items), scope: scope)
+}
 
 @Test func theRuleThatGrewMostIsNamedWithItsBiggestItem() {
     let old = report([item("/h/x/a", "xcode", 2 * gb), item("/h/n/a", "npm", gb)])
@@ -28,21 +31,52 @@ private func report(_ items: [Item], scope: String? = "s") -> Report { Report(sc
 
 /// A rule an update added, or a folder macOS did not let us read before: found now is not grown since.
 @Test func whatTheEarlierScanHadNoRuleForDidNotGrow() {
-    #expect(Growth.most(from: report([item("/h/a", "a", gb)]), to: report([item("/h/a", "a", gb), item("/h/m", "models", 40 * gb)])) == nil)
+    let old = report([item("/h/a", "a", gb)])
+    let new = report([item("/h/a", "a", gb), item("/h/m", "models", 40 * gb)])
+    #expect(Growth.most(from: old, to: new) == nil)
 }
 
+/// The scanner takes an entry off its cache: while the cache's tool runs, the same bytes are listed whole again.
 @Test func aCacheListedEntryByEntryIsStillTheSameCache() {
     let whole = report([item("/h/c", "bun", 9 * gb)])
-    let entries = report([item("/h/c/1", "bun", 4 * gb), item("/h/c/2", "bun", 5 * gb)])
+    let entries = report([item("/h/c", "bun", 2 * gb), item("/h/c/1", "bun", 4 * gb), item("/h/c/2", "bun", 3 * gb)])
     #expect(Growth.most(from: whole, to: entries) == nil)
     #expect(Growth.most(from: entries, to: whole) == nil)
-    // Listed both ways at once, it is counted once.
-    #expect(Growth.most(from: whole, to: report(whole.items + entries.items)) == nil)
 }
 
-@Test func whatIsInTheTrashDidNotGrow() {
-    let trash = Paths.home + "/.Trash/x"
-    #expect(Growth.most(from: report([item(trash, "t", gb)]), to: report([item(trash, "t", 9 * gb)])) == nil)
+/// An item that got old enough or big enough to be listed was there before.
+@Test func whatIsNewlyListedDidNotGrow() {
+    var old = report([item("/h/a", "a", gb)])
+    old.totals = ["a": 5 * gb]
+    #expect(Growth.most(from: old, to: report([item("/h/a", "a", gb), item("/h/b", "a", 4 * gb)])) == nil)
+}
+
+/// The real scanner writes both: totals hold what the size floor leaves out of the list, and hidden things are in neither.
+@Test func aScanSavesTotalsOfAllItMeasured() throws {
+    let t = Tree()
+    t.file(".npm/_cacache/a", String(repeating: "x", count: 200_000))
+    var options = ScanOptions()
+    options.index = .off
+    options.home = t.root
+    options.minBytes = 1 << 40
+    options.ignore = IgnoreList()
+    var npm = try #require(Catalog.load(from: rulesRoot).rules.first { $0.id == "npm.cache" })
+    npm.paths = npm.paths?.map { $0.replacingOccurrences(of: "~", with: t.root) }
+    npm.min_bytes = nil
+    let catalog = Catalog(rules: [npm])
+    let scan = Scanner(catalog: catalog, options: options).runAll(progress: nil)
+    #expect(scan.report.items.isEmpty && scan.report.scope != nil)
+    #expect((scan.report.totals?["npm.cache"] ?? 0) >= 200_000)
+    let read = try JSONDecoder().decode(Report.self, from: JSONEncoder().encode(scan.report))
+    #expect(read.totals == scan.report.totals && read.scope == scan.report.scope)
+    options.ignore = IgnoreList(rules: ["npm.cache"])
+    #expect(Scanner(catalog: catalog, options: options).runAll(progress: nil).report.totals?["npm.cache"] == nil)
+}
+
+/// A report saved before there was a scope still opens.
+@Test func anOlderSavedReportOpensAndIsNotCompared() throws {
+    let old = try JSONDecoder().decode(Report.self, from: Data(#"{"version":1,"scannedAt":1,"seconds":0,"items":[]}"#.utf8))
+    #expect(old.scope == nil && Growth.most(from: old, to: report([item("/h/a", "a", 9 * gb)])) == nil)
 }
 
 @Test func scansThatLookedAtDifferentThingsAreNotCompared() {

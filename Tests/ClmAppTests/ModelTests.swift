@@ -266,7 +266,7 @@ private final class SteppedScanner: ScanService, @unchecked Sendable {
 }
 
 @MainActor @Test func cleanSaysWhatGrewSinceTheLastScanAndWhichListHoldsIt() async throws {
-    let was = Report(scannedAt: 1, seconds: 1, items: [item("/h/a", 1_000_000_000)], scope: "fake")
+    let was = Fakes.comparable(Report(scannedAt: 1, seconds: 1, items: [item("/h/a", 1_000_000_000)]))
     let now = Report(scannedAt: 2, seconds: 1, items: [item("/h/a", 1_000_000_000), item("/h/r", 6_000_000_000, .review)])
     let services = Services.fakes(scanner: FakeScanService(report: now), lastReport: was)
     let model = CleanModel(services: services, removals: Removals(), settings: settings())
@@ -287,6 +287,15 @@ private final class SteppedScanner: ScanService, @unchecked Sendable {
     _ = try? await undone.undo("x", with: services.remover)
     await after.scan()
     #expect(after.grewLine == nil && after.report?.scope != nil)
+    // An undo made with `clm`: the journal tells.
+    let remover = RecordingRemover()
+    let moved = try await remover.execute(RemovalPlan(items: [item("/h/r", 1)], refused: []))
+    let journaled = Services.fakes(scanner: FakeScanService(report: now), remover: remover, lastReport: was)
+    let other = CleanModel(services: journaled, removals: Removals(), settings: settings())
+    await other.showPrevious()
+    _ = try await remover.undo(moved.id)
+    await other.scan()
+    #expect(other.grewLine == nil && other.report?.scope != nil)
     after.applyIgnores(IgnoreList(paths: ["/h/r"]))
     #expect(after.report?.scope == nil)
 }

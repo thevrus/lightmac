@@ -93,6 +93,12 @@ final class CleanModel {
     /// What grew most since then, by a gigabyte or more. Worked out once, when a scan ends.
     private(set) var growth: Growth?
     @ObservationIgnored private var undosSeen = 0
+    @ObservationIgnored private var undoneSeen: Set<String>?
+
+    private func undoneNow() async -> Set<String> {
+        let remover = services.remover
+        return await Background.run { Set(remover.history().filter(\.undone).map(\.id)) }
+    }
 
     /// "Xcode build files grew by 6 GB since the last scan", and the list that holds it.
     var grewLine: (text: String, list: DetailsFilter, search: String)? {
@@ -530,6 +536,7 @@ final class CleanModel {
         let last = services.lastReport
         let saved = await Background.run { last() }
         if report == nil { previous = saved }
+        if undoneSeen == nil { undoneSeen = await undoneNow() }
         await refreshUndoable()
     }
 
@@ -581,9 +588,11 @@ final class CleanModel {
         everything = scan.all
         earlier = before
         let now = scan.report
-        // What an undo put back since is bigger again, but it did not grow.
-        let putBack = removals.undos != undosSeen
-        undosSeen = removals.undos
+        // What an undo put back since is bigger again, but it did not grow. `Removals` counts the app's own undos, also those
+        // that only half worked; the journal tells of one made with `clm`.
+        let undone = await undoneNow()
+        let putBack = removals.undos != undosSeen || !undone.isSubset(of: undoneSeen ?? undone)
+        (undosSeen, undoneSeen) = (removals.undos, undone)
         growth = putBack ? nil : await Background.run { before.flatMap { Growth.most(from: $0, to: now) } }
         if let report { onScanned?(report) }
         phase = .planning

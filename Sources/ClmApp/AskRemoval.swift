@@ -383,10 +383,8 @@ final class AskRemoval {
         guard !isBusy, let i = removals.firstIndex(where: { $0.id == removal.id }), canUndo(removals[i]) else { return }
         work = .undoing(removal.turn)
         do {
-            let result = try await shared.exclusive(name: Self.name) {
-                defer { work = nil }
-                return try await services.remover.undo(removal.id)
-            }
+            // Cleared at the end of the gate, never out here: that could wipe the next press's.
+            let result = try await shared.undo(removal.id, with: services.remover, name: Self.name) { work = nil }
             if result.failed.isEmpty {
                 removals[i].undone = true
             } else {
