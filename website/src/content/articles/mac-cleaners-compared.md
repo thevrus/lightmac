@@ -36,7 +36,7 @@ Our own row has limits too:
 
 - A setting, off by default, empties the Trash after each clean. With it on, there is no undo.
 - Files waiting in the Trash still take up space until they leave it.
-- Outside Clean, removing Docker data, Homebrew's old downloads or an Ollama model uses that tool's own delete. LightMac asks first, and it cannot be undone.
+- Outside Clean, removing Docker data, Homebrew's old downloads, an Ollama model or Time Machine's local snapshots uses that tool's own delete. LightMac asks first, and it cannot be undone.
 
 Deleting a cache for good is a fair choice. It frees the space at once, and the cache comes back by itself. It is only a problem when something in that cache was not a cache.
 
